@@ -1,0 +1,120 @@
+## PART 1
+
+01 | 2 | 3 | yes | Two panes, cubes, JSON on the right. Good that you show the JSON. The arrows mean nothing to me yet, which I assume is the point.
+02 | 2 | 1 | yes | "NO becomes false." Yes, I have been burned by that. Good hook, and short.
+03 | 2 | 1 | yes | Space splits key from value. Then "runs to the next tab, spaces and all." That last part is what would bite me in an editor.
+04 | 2 | 2 | yes | 555 becomes "555", fine. But admin true is the string "true", so every consumer converts it. "Simplicity" is simple for the writer, not for me.
+05 | 2 | 2 | yes | Clear character list. Commas and spaces allowed in values but not keys. I'll have to remember the rules differ by side of the space.
+06 | 2 | 2 | yes | A key alone is {}. Fine. But a key I forget to fill in silently becomes an empty dict. Nobody gets an error for that.
+07 | 2 | 2 | yes | One tab, one level. My editor turns tabs into spaces by default. That's the whole YAML problem again.
+08 | 2 | 1 | yes | Nesting. Count the tabs, done.
+09 | 3 | 2 | yes | Merging is useful: a second block adds a pet. The title promises a reason for "Delta" but I'd want the use case (defaults file plus override file). Not stated.
+10 | 2 | 2 | yes | Later line wins. That is a silent override. Slide 11 says shape errors are loud. Values are silent. I need to know that's intentional.
+11 | 2 | 3 | yes | Red error box. Good, loud. But the JSON panel shows the old version with no error. Which one is the real config?
+12 | 3 | 1 | yes | Simple baseline. Easy to follow, slow to watch.
+13 | 3 | 2 | yes | Horizontal form. The tab after "cube" is invisible in most editors. This is where I'd want a visible tab marker.
+14 | 4 | 1 | yes | Same data as 12, deeper. I checked my phone here. Nothing new.
+15 | 3 | 4 | no | Slide 13 said each tab steps one level deeper. Here a tab after a value moves to a sibling. Same character, different meaning depending on what came before. Not set up. This is where I stopped trusting the rules.
+16 | 2 | 3 | yes | Merge again, shown horizontally. "You trade width for height" is a useful line. I'd want a real example, not x/y/z.
+17 | 2 | 2 | yes | bob,billy fan-out is clear. But slide 5 says commas in values are literal. The comma changes meaning by position, and this slide doesn't say so.
+18 | 2 | 3 | yes | Lone comma list. It looks like an empty key with a value, and slide 25 says that's a comment. They look identical at the start of the line.
+19 | 2 | 3 | yes | Error for mixing list and named keys. "dtab won't guess" is the best line so far.
+20 | 3 | 2 | no | Titled "Comments" and there is no comment on it. Going from errors straight to comments with no link.
+21 | 3 | 3 | yes | Space turns a line off, greyed out. Clear visual. I didn't know why it works until slide 25.
+22 | 3 | 4 | yes | Turn off position and x and y land in cube. Surprising. This needs a warning on the slide, not a grey caption.
+23 | 3 | 2 | yes | Line by line, Cmd+/ in VS Code and Vim. Tooling matters. Does the editor put the space after the tabs or before? I'd need to test it.
+24 | 3 | 3 | yes | The same space makes a note. A reader can't tell a note from a disabled line by looking.
+25 | 3 | 3 | yes | "Why it works" is where the mechanism finally clicked. It should come before slide 21. I saw the trick before I knew the rule.
+26 | 3 | 4 | yes | Comments after a value and between path steps. Three rules stacked on one slide. Where does a comment end? Not said.
+27 | 1 | 2 | yes | A 3D cube. Finally something I can see, and I was relieved. It should come much earlier. I'd been reading tabs for 26 slides with no payoff.
+28 | 2 | 1 | yes | color tomato, the app decides. Clear.
+29 | 2 | 3 | yes | The app turns "1" and ".5" into numbers. So the JSON isn't the typed value. What does the app do with " .5", with the space?
+30 | 2 | 2 | yes | Rotation in degrees "because this app says so." So keys are app-defined. The talk never lists which keys exist.
+31 | 2 | 2 | yes | click is JavaScript that runs when you click. Security alarm. A teammate's config could run code. The slide says it's reassuring, but I want that spelled out.
+32 | 2 | 3 | yes | Indented lines become the string. Good. How much indent is stripped? The JSON shows one tab removed, the slide doesn't say.
+33 | 2 | 2 | yes | js to txt, tag is not data. Good. I'd have asked this.
+34 | 2 | 2 | yes | "This app ignores keys it doesn't know." That's the silent failure I hate. A typo in "colour" goes nowhere, with no error.
+35 | 2 | 1 | yes | Four cubes, one line each. Looks like a table.
+36 | 3 | 3 | yes | "x  1" is " 1", a leading space. That's the YAML trap I came here to avoid. And two spaces are very hard to see on screen.
+37 | 3 | 3 | yes | Comma fan-out sizing four cubes. Good payoff. The JSON is cut off at the bottom, so I can't check the full result.
+38 | 3 | 3 | yes | x,y,z .5 sets twelve values. Clear arithmetic, but it repeats 37. One of them could go.
+39 | 4 | 1 | yes | Recap of slide 1. I zoned out. "Every character explained" is a claim I'd test myself, not trust.
+40 | 2 | 2 | yes | Cheat sheet. Useful to have on one page.
+41 | 2 | 2 | yes | Three names: dtab (pip), deltatab (npm), DeltaTab (talk). I'd want the exact package name before I install anything.
+42 | 2 | 1 | yes | "Press e on any slide" does nothing on a JPEG. The play page is a good ending. I'd try that.
+
+## PART 2
+
+The spec says "Q1..Q7" but the quiz lists Q1 to Q10. I answered all ten.
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+`ports` holds only comma entries, so it becomes a list.
+
+**Q2.** `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+The lone `a` merges into the same `a`. The tab after `a` puts `e,f→g 3` under `a`, and the comma writes to both `e` and `f`.
+
+**Q3.** `name→first Bob` tries to turn `name`, which already holds the string "Bob", into a dictionary. dtab refuses to change a string into a container, so it errors.
+
+**Q4.** `{"x": {}}`. The space after the tab makes the entry's key empty, so " hello" is a comment. `x` is left with nothing inside, so it's an empty dictionary.
+
+**Q5.**
+```
+script python
+→print("hi")
+→print("bye")
+```
+The tag `python` is not data. The indented lines become the string.
+
+**Q6.** `db→user→name admin`
+
+**Q7.** String.
+
+**Q8.**
+```
+cube
+→color red
+→ size 2
+```
+A space after the tab turns the `size` line off.
+
+**Q9.** `{"cube": {"color": "red", "x": "1"}}`. `position` is commented out, so its child `x` lands in `cube`.
+
+**Q10.** `" 1"`, a string with one leading space. The first space is the separator. The second belongs to the value.
+
+## PART 3
+
+**Three unanswered questions:**
+1. Typos: "colour red" or any misspelled key is silently ignored (slide 34). Is there a strict mode or a validator?
+2. Whitespace: what does a trailing space do ("name Bob ")? Does the editor keep my tabs as tabs?
+3. Code in config: can a shared config run JavaScript? Who decides the app allows it, and can I turn `click` off?
+
+**Lost or bored:**
+- Slide 15. Slide 13 said each tab steps deeper. Slide 15 says a tab after a value is a sibling. That's a rule change without a warning.
+- Slide 20. Titled "Comments," no comment shown.
+- Slides 22 and 26. Rules stacked without explanation.
+- Slide 14 (phone) and slide 39 (zoned out). Both repeat things I'd already seen.
+
+**Order:**
+- Move the cube app (27 to 30) to right after 13. I didn't know why I was reading arrows until 27.
+- Move 25 ("why it works") before 21.
+- Move 19 (errors) next to 11 so both error slides sit together.
+- Give the tab-after-value rule (15) its own slide after 13, and fix 13's wording.
+
+**Cut:** 14 (repeats 12), 39 (recap), and one of 37 or 38 (same fan-out twice).
+
+**Missing:**
+- One table of special characters and where each one is special: tab, leading space, comma in a key, comma in a value.
+- What happens with unknown keys and typos, and any validation tool.
+- Trailing whitespace behavior.
+- How to get a literal tab into an ordinary value. Slide 32 says only multiline strings can do it.
+
+**Overall:** Maybe, for a local scene file or a small generated config. Not for shared config until I know what a stray space or a typo does. YAML burned me the same way: a quiet value change, not an error.

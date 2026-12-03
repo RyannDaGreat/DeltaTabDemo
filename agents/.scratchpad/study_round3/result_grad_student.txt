@@ -1,0 +1,131 @@
+PART 1
+
+01 | boredom 2 | confusion 3 | follows yes | Good hook. I can't read the tabs or the gaps in the cube1 line yet, but the talk says it will explain them.
+02 | boredom 2 | confusion 1 | follows yes | Quick and clear. I want to check the claim that YAML guesses types.
+03 | boredom 2 | confusion 2 | follows yes | Clear. I'm not sure whether a trailing space in the value is kept.
+04 | boredom 2 | confusion 2 | follows yes | "Everything is a string" is clear. Slide 29 later says the app converts some strings, so I'm unsure where the line is.
+05 | boredom 3 | confusion 2 | follows yes | Useful character list. It repeats slide 3 a bit. Doesn't say what to do if I need a space in a key.
+06 | boredom 3 | confusion 2 | follows yes | "Empty, for now" is a tease. Fine, but I can't see the point yet.
+07 | boredom 2 | confusion 3 | follows yes | Tabs make the tree. Unclear what happens with spaces for indentation, or a deeper line with no key above it.
+08 | boredom 3 | confusion 2 | follows yes | Same rule as 7, one level deeper. I started to zone out, but the layout is easy to follow.
+09 | boredom 3 | confusion 2 | follows yes | The merge is clear. The title promises "why Delta," but the answer only comes on slide 10.
+10 | boredom 2 | confusion 2 | follows yes | "Later lines win" is clear.
+11 | boredom 2 | confusion 4 | follows yes | Good error box. But the JSON pane shows "age": "25". The last good version of this dtab would be "24." I'm confused by that.
+12 | boredom 3 | confusion 1 | follows yes | Plain. Nothing new. I only looked twice because it repeats 7.
+13 | boredom 3 | confusion 2 | follows yes | The tab after "cube" is faint and hard to see. The rule is simple once I read it.
+14 | boredom 4 | confusion 2 | follows no | Repeat of 12 with one more level. No new rule. It goes back to vertical right after horizontal. I checked my phone here.
+15 | boredom 3 | confusion 4 | follows no | A new rule with no setup: a tab after a value moves to the next sibling. I had to re-read the slide. Dense.
+16 | boredom 3 | confusion 3 | follows yes | Repeated paths merging is clear. "Trade width for height" gives a good reason for the format.
+17 | boredom 2 | confusion 2 | follows yes | Commas fanning out is clear. I'd want to know whether that works in a value too.
+18 | boredom 3 | confusion 3 | follows yes | Lists are clear. I wasn't sure whether the space after a lone comma makes an empty key. Slide 25 says that would be a comment, and that comes later.
+19 | boredom 2 | confusion 3 | follows yes | The error message is helpful. "dtab won't guess" is a clear principle.
+20 | boredom 3 | confusion 2 | follows yes | The title says "Comments," but nothing here is a comment yet. It's setup.
+21 | boredom 2 | confusion 2 | follows yes | Clear. The greyed-out line makes the effect easy to see.
+22 | boredom 2 | confusion 4 | follows no | The rules I learned don't predict this. Slide 7 says a deeper line belongs to the last key above it. With position off, x lands in cube, not in color. That's a surprise.
+23 | boredom 2 | confusion 3 | follows yes | Block commenting is practical. The spaces after the tabs are small but readable.
+24 | boredom 2 | confusion 2 | follows yes | Using a space as a note is a good idea. I'd want the mechanism before seeing it.
+25 | boredom 2 | confusion 3 | follows yes | "Why it works" helps. The slide shows the output, not the parser's rule for empty keys.
+26 | boredom 3 | confusion 3 | follows yes | Comments after values follow from slide 3, since a tab ends a value. Dense, but consistent.
+27 | boredom 2 | confusion 2 | follows yes | Good change of pace. I'm not told where the app is or how to run it.
+28 | boredom 2 | confusion 2 | follows yes | Clear. Colors are an app rule, which the slide says.
+29 | boredom 2 | confusion 3 | follows yes | The app converts "1" and ".5" to numbers. That's fine, but I'm unsure where the app's conversions stop.
+30 | boredom 2 | confusion 2 | follows yes | Rotation in degrees. "Because this app says so" is honest.
+31 | boredom 2 | confusion 3 | follows no | Code in a string is a strong idea, and the safety note helps. But "which language?" isn't answered until slide 33.
+32 | boredom 3 | confusion 3 | follows yes | Multiline strings are useful. I can't tell how many tabs get removed. The JSON text is too small to read.
+33 | boredom 3 | confusion 3 | follows yes | "The tag is not data" is a good point. But then which part of the parser reads "js"? Not explained.
+34 | boredom 3 | confusion 3 | follows yes | Python and SQL in one file is nice. The "\t" shows an inner tab is kept, but I can't tell which tabs are stripped.
+35 | boredom 2 | confusion 2 | follows yes | Good payoff for the cubes.
+36 | boredom 2 | confusion 3 | follows yes | "Extra spaces are kept" is an important rule, buried here. "Extra tabs are free" isn't defined.
+37 | boredom 2 | confusion 2 | follows yes | The size line is a good payoff for the fan-out.
+38 | boredom 2 | confusion 2 | follows yes | Clear. Twelve values, counted correctly.
+39 | boredom 2 | confusion 2 | follows yes | Payoff. But the JSON is cut off, so "background sky" never appears. The promise "every character explained" fails there.
+40 | boredom 3 | confusion 2 | follows yes | Useful recap. The "a→b→c deep" example helps.
+41 | boredom 3 | confusion 2 | follows yes | Practical. Showing the code as one JSON string is clear.
+42 | boredom 2 | confusion 1 | follows yes | Good ending. The "press e to edit" tip is useful.
+
+PART 2
+
+Q1
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2
+```
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+Reason: `a` alone adds nothing, and `e,f` fans out under `a`.
+
+Q3
+Because `name` already holds the string "Bob", and the second line tries to turn it into a dictionary, and dtab doesn't allow a string to become a container.
+
+Q4
+```
+{"x": {}}
+```
+After the tab, the text starts with a space, so the key is empty. An empty key is a comment, so nothing is written, and `x` stays an empty dictionary.
+
+Q5
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+Q6
+`db→user→name admin`
+
+Q7
+String.
+
+Q8
+```
+cube
+→color red
+→ size 2
+```
+The space after the tab makes the key empty, so the line is a comment.
+
+Q9
+```
+{"cube": {"color": "red", "x": "1"}}
+```
+With position commented out, x lands in its parent, cube.
+
+Q10
+" 1". The first space separates key from value, and the second space is kept as part of the value.
+
+I answered all ten questions, since the list runs to Q10.
+
+PART 3
+
+Three questions the talk left open for me:
+- How is depth counted? For a multiline block, how many leading tabs get stripped, and relative to what? For horizontal lines, what is the depth of a tab after an empty tab?
+- Where does the tag rule live? If `js` is "not data," which part of the parser reads it, and what tags are valid?
+- What does `background sky` do? It's on slide 39, and the JSON cut-off hides it. I can't tell the rule for it.
+
+Where I got lost or bored: 14 (repeat), 15 (new sibling rule with no setup), 22 (the x-to-parent surprise), 31–34 (code strings and tags), and 39 (the cut-off JSON).
+
+Order problems and a better order:
+- Slides 12–15 alternate vertical and horizontal. Slide 14 repeats 12. I'd go 12 vertical, 13 horizontal, then 15 horizontal with the sibling rule, then 16. Cut 14.
+- Slide 15 introduces the sibling rule with no setup. Put the rule before the example.
+- Slide 20 is called "Comments" but has no comment. Rename it to "A cube to try it on."
+- Slide 22 breaks the depth rule from slide 7. Either explain it right there, or move it after the "parent" idea is set up.
+- Slide 31 shows code in a string, but the tag that says the language comes at 33. Move 32–33 before 31, or put the tag in 31.
+- Slide 36 has the rule "extra spaces are kept," which matters for every value. Move it up to slide 3 or 5.
+- Slide 9 title promises "why," but the answer is on 10. Merge 9 and 10.
+
+What I would cut: 14 (repeat), 12 (repeat of 7), and maybe 8. What is missing:
+- A rule table: tabs, spaces, commas, comments, tags, all on one page.
+- Multiline indentation rules, with an example of stripping.
+- How to write a key that needs a comma or a space. It looks impossible.
+- How a duplicate scalar key behaves, and how two list deltas combine.
+- Where to find the app, or a link on the slide.
+- The JSON panes should be large enough to read on slides 32–34 and 39.
+
+Overall: I would try dtab for a small config file. The rules are short and the errors are loud. I'd want the tab-stripping rule and the list-merge rule pinned down before I used it on anything I cared about.

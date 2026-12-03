@@ -26,6 +26,6 @@
 - [x] Escaping answer slide ("What can go where")
 - [x] Comments section rebuilt (turn lines off first); playground shares the slides' layout
 - [x] User study round 2 and fixes
-- [ ] User study round 3 (running): verify fixes
+- [x] User study round 3 and fixes
 - [ ] Consider a one-page rule table slide (asked by 4 of 6 in round 2)
 - [ ] Deploy, open in browser, notify

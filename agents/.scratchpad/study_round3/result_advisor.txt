@@ -1,0 +1,110 @@
+**PART 1**
+
+```text
+01 | boredom 2 | confusion 2 | follows yes | Dense cold open. I can't read the left column yet, which is the point, and it works as a hook. "Every character" is a strong promise; I'll check it at 39.
+02 | boredom 2 | confusion 1 | follows yes | Right place for motivation, but thin. "NO becomes false" is one example. I want one real case where JSON or YAML actually hurts.
+03 | boredom 2 | confusion 1 | follows yes | Clean. The first-space rule is stated plainly.
+04 | boredom 2 | confusion 2 | follows yes | "Every value is a string, for simplicity" is a claim, not an argument. Show what you lose (ports as numbers, booleans) or it reads as a hidden cost.
+05 | boredom 2 | confusion 2 | follows yes | Key rules live only in the footer. Nothing says what happens to a key with a space or a colon.
+06 | boredom 3 | confusion 2 | follows yes | An empty dictionary is a weak example. It could sit inside 07.
+07 | boredom 2 | confusion 2 | follows yes | Tabs as nesting, the core idea, shown clearly.
+08 | boredom 3 | confusion 3 | follows yes | Same idea one level deeper. The double arrows start to look like clutter. Repeats 07.
+09 | boredom 3 | confusion 3 | follows yes | Title asks "Why Delta" and never answers it. It shows merging, which answers a different question.
+10 | boredom 3 | confusion 2 | follows yes | Same behavior as 09 with a replaced value. These should be one slide. "A delta" is never shown on the slide.
+11 | boredom 2 | confusion 3 | follows yes | First time the language refuses something. The error box makes the design choice visible. Good.
+12 | boredom 4 | confusion 1 | follows no | No reason for a second layout yet. The talk moves from errors to layout styles with no problem stated.
+13 | boredom 2 | confusion 3 | follows yes | Same data as 12, on one line. Good comparison. The arrow after "cube" reads like part of the value.
+14 | boredom 3 | confusion 1 | follows yes | Deeper vertical example, parallel to 15. The title repeats 12 exactly, so the deck looks like it repeats itself.
+15 | boredom 3 | confusion 4 | follows yes | The tab-after-value rule is the hardest thing so far. One footer sentence explains it. I had to count arrows.
+16 | boredom 3 | confusion 3 | follows yes | "Repeated paths merge into one tree" is the core idea, shown in three lines. Clear.
+17 | boredom 3 | confusion 3 | follows yes | Comma fan-out saves repetition. The reason (don't repeat bob and billy) is never stated; the footer does the slide's job.
+18 | boredom 3 | confusion 3 | follows yes | Clean rule, good shopping list. Fine.
+19 | boredom 2 | confusion 3 | follows yes | Second error, good example. "dtab won't guess" is a design decision, and the talk never says why it chose a loud error over a default.
+20 | boredom 2 | confusion 2 | follows no | Errors to comments with no reason given to turn lines off. The motivation arrives at 23.
+21 | boredom 2 | confusion 3 | follows yes | Grey-out is clear. But I'm asked to trust that a space turns a line off before I know why. 25 explains it.
+22 | boredom 2 | confusion 4 | follows yes | This is where I stopped. Turning off position moves x and y up to cube, with no rule stated. A gotcha the talk should name before the reader hits it.
+23 | boredom 2 | confusion 2 | follows yes | Turning off a block line by line, with the Cmd+/ payoff. Practical. It's about editing, not the language.
+24 | boredom 3 | confusion 2 | follows yes | "The same space makes a note" is the right idea. Third comment slide in a row with nearly the same picture. Clutter.
+25 | boredom 2 | confusion 2 | follows yes | Best slide in the comments section. The reason (an entry with an empty key) should come before 20.
+26 | boredom 3 | confusion 3 | follows yes | Useful corner case. Fold it into 25. Dense on its own.
+27 | boredom 2 | confusion 2 | follows yes | First time the strings have a purpose. Good pivot, but it's slide 27. I spent 26 slides on syntax without knowing what it was for.
+28 | boredom 3 | confusion 1 | follows yes | One attribute per slide. "Color means something to this app, not to dtab" is the best line here. 28 to 30 should be one slide.
+29 | boredom 4 | confusion 2 | follows yes | Third build step in a row. Connect it to 4: the app converts the strings, dtab doesn't.
+30 | boredom 4 | confusion 2 | follows yes | Degrees "because this app says so." Good line, but I had already stopped looking.
+31 | boredom 2 | confusion 3 | follows yes | The most important safety point in the talk is in a footer. A config that runs JavaScript on click needs its own slide.
+32 | boredom 3 | confusion 4 | follows yes | Rule is correct, but I read it twice. Two kinds of indentation in one picture. "Only way to put a tab in a value" is asserted and not shown until 34.
+33 | boredom 3 | confusion 2 | follows yes | Changing js to txt, same JSON. Good proof that the tag is not data. Merge with 32.
+34 | boredom 2 | confusion 3 | follows yes | "This app ignores keys it doesn't know" is a good claim with no example of another consumer. Three blocks at once is dense.
+35 | boredom 3 | confusion 3 | follows yes | Four cubes, complete JSON. Nearly the same slide as 36.
+36 | boredom 4 | confusion 3 | follows no | Repeat of 35 with alignment spaces. Its footer ("x  1" is " 1") is the most important space rule in the talk. It belongs on 3 or 5 as a callout.
+37 | boredom 3 | confusion 3 | follows yes | Commas fan out to size. JSON is cropped at the bottom, so "one line sizes all four cubes" can't be checked here.
+38 | boredom 3 | confusion 3 | follows yes | One line sets all three. This makes 37 redundant. Keep 38, cut 37.
+39 | boredom 3 | confusion 2 | follows yes | The payoff: the opening scene is readable now. "Every character explained" isn't quite true. "background sky" is never explained.
+40 | boredom 2 | confusion 2 | follows yes | The whole language on one slide. Best map in the deck, and it arrives at 40. Move it up.
+41 | boredom 2 | confusion 3 | follows yes | Install and usage. The JSON panel nests Python inside JSON. Too many layers for a closing.
+42 | boredom 2 | confusion 1 | follows yes | Clean close with a runnable example. "Press e" is a UI aside, not a message.
+```
+
+**PART 2**
+
+(Answered all ten questions; the list runs to Q10.)
+
+Q1.
+```text
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2. `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+Q3. The second line tries to turn `name`, which already holds the string "Bob", into a dictionary, and dtab refuses to replace a string with a container.
+
+Q4. `{"x": {}}`. The tab after `x` steps into an entry with an empty key, because the space before `hello` makes it a comment. The comment produces nothing, so `x` is an empty dictionary.
+
+Q5.
+```text
+script python
+→print("hi")
+→print("bye")
+```
+JSON: `{"script": "print(\"hi\")\nprint(\"bye\")"}`
+
+Q6. `db→user→name admin`
+
+Q7. String.
+
+Q8.
+```text
+cube
+→color red
+→ size 2
+```
+
+Q9. `{"cube": {"color": "red", "x": "1"}}`. With `position` commented out, `x` lands in its parent, `cube`.
+
+Q10. `" 1"`: a single leading space, then 1. The first space splits key from value; the second is kept.
+
+**PART 3**
+
+Three unanswered questions:
+1. Why is "every value is a string" worth it? Show what I give up and what I gain.
+2. If a config holds JavaScript and comes from someone else, who checks it? Slide 31's footer is not an answer.
+3. What are the escape rules? Can I put a key with a space in it, or a value with a deliberate leading space?
+
+Where I got lost or bored: 12–16 (the layout switching; I was at confusion 4 by 15), 20–22 (comments arrive with no reason, and 22 is where I'd have stopped), 24–26 (a third comment slide), 28–30 (one attribute per slide), 35–37 (the same four cubes again, with JSON cropped).
+
+Order, and what I'd change:
+- Reverse 25 and 20. The reason comes before the examples.
+- Move 40 to just before 27. The rules are complete there, and 27 becomes the use.
+- Move 36's space rule to slide 3 or 5, where it's a rule, not an alignment tip.
+- Put 27's sentence "your program decides what the strings mean" before the layout section, so the reader knows what the strings are for.
+
+What I'd cut: 6 and 8 (into 7), 10 (into 9), 12 (into 13), 24 and 26 (into 25), 28–30 (one slide), 33 (into 32), 36 (become a callout), 37 (keep 38).
+
+What's missing: a YAML or TOML comparison with one real example to justify the language; a plain statement that a comment is an entry with an empty key; a safety note on code-in-strings before 31; and the escape rules.
+
+Would I try dtab? Not yet. For a small flat config I'd try it, but the all-strings rule and code-in-strings would stop me from using it for anything another person has to maintain until the talk shows the failure modes.

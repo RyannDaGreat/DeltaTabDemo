@@ -1,0 +1,116 @@
+PART 1
+
+01 | 2 | 2 | yes | Good hook. The cubes keep me looking while I work out what the two columns are doing.
+02 | 2 | 1 | yes | Clear motivation. The JSON side-by-side is the case for the language, made in one glance.
+03 | 2 | 2 | yes | The rule "first space splits key from value" is clean. I'd like to know what a key with a space in it does.
+04 | 3 | 2 | yes | "Everything is a string" is a defensible design choice. I accept it, but I'll be watching what it costs later.
+05 | 3 | 2 | yes | Key alphabet is clear. Note that commas appear here inside values only. Slide 17 gives them a second job.
+06 | 2 | 2 | yes | An empty dictionary. Small step, and it reads correctly.
+07 | 2 | 2 | yes | Indentation as tree depth. This is the first slide that feels like the real idea.
+08 | 2 | 2 | yes | The rule stated once, then applied at depth. Tidy.
+09 | 3 | 3 | yes | Merging on repeated keys follows from nesting. The title says "Delta" but the slide doesn't yet say why that name fits.
+10 | 2 | 2 | yes | "Later lines win" is clear. The word "delta" now makes sense.
+11 | 2 | 3 | yes | The error is a useful surprise. "Shapes can't change" is a formal rule I can respect.
+12 | 3 | 1 | yes | Vertical form. Obvious, and I'm a little bored by how obvious it is.
+13 | 3 | 3 | yes | Horizontal with a tab after a key. I follow it, though the tab now means "go deeper" and I'm still holding that.
+14 | 3 | 2 | no | This is a deeper vertical example, sitting between two horizontal slides. I'd rather see 15 right after 13. The order alternates when it should finish one form first.
+15 | 3 | 4 | yes | A tab after a key steps in. A tab after a value steps to the sibling. The same character doing two jobs is the hardest rule so far. I had to reread it.
+16 | 2 | 2 | yes | "You trade width for height" is a good line. The three-line equivalence is clear.
+17 | 3 | 3 | yes | Commas fan out to several keys. But slide 5 said commas in values are literal. I no longer know when a comma is special.
+18 | 3 | 2 | yes | A lone comma makes a list entry. Clever reuse of the empty key, though I'm noting that a comma now does three things.
+19 | 3 | 3 | yes | The error is well placed. "Is it a list or a dictionary? dtab won't guess" is a good principle.
+20 | 2 | 2 | yes | Comments as turned-off lines. The cube gives me something to aim at.
+21 | 3 | 2 | yes | A leading space disables a line. Simple, and the grey text makes it visible.
+22 | 3 | 4 | yes | Turning off `position` makes `x` and `y` fall into `cube`. That reads as a trap, not a feature. I'd want a warning before this slide.
+23 | 3 | 2 | yes | One space per line, block-wise. Practical. The editor shortcut is an implementation detail I don't need here.
+24 | 2 | 3 | yes | The same space makes a note. Disabled lines and notes now share one mechanism. I'm not sure the reader can tell them apart.
+25 | 3 | 3 | yes | "A comment is an entry with an empty key." This is the cleanest idea in the talk, and I like it. It needs a moment to land.
+26 | 3 | 3 | yes | Comments after a value, after a tab. Consistent with the rule, but the trailing grey text is easy to misread as data.
+27 | 4 | 2 | no | Jump to a 3D app. The talk has been pure notation and now it is an application. I would have checked my phone here. The premise that a program decides what strings mean belongs earlier, near slide 4.
+28 | 3 | 2 | yes | `color` means something to the app, not to dtab. That point was needed, and it's made plainly.
+29 | 3 | 2 | yes | The app turns "1" and ".5" into numbers. Good, but it repeats the earlier point that the app decides.
+30 | 3 | 2 | yes | Rotation in degrees "because this app says so." Fair, and short.
+31 | 3 | 3 | yes | `click` as JavaScript in a string. The line "Code in a config runs only if the app chooses to" is the right safety note. I'd like it stated sooner.
+32 | 4 | 4 | yes | Multiline strings. The rule that indented lines become text is clear, but the tab stripping isn't explained. I'm unsure how much leading whitespace is kept.
+33 | 2 | 2 | yes | "The tag is not data." Clear, and it answers a question I'd already formed.
+34 | 3 | 3 | yes | Any language in a block. Useful to show that dtab doesn't care what the text is. I'd want to know what happens to unknown keys.
+35 | 2 | 1 | yes | Four cubes, one line each. Easy. A little redundant with 39.
+36 | 3 | 3 | yes | Extra spaces are kept, so `x  1` is " 1". "Stylistically, I like it" is opinion, but the consequence is a real data surprise.
+37 | 3 | 3 | yes | Commas fan out in a path. Follows from 17, but adds one more meaning to the comma.
+38 | 3 | 2 | yes | "One line, twelve values." A clear summary of the comma rule.
+39 | 2 | 2 | yes | The full scene, read back. Good closure. `background sky` appears here and is never explained.
+40 | 2 | 2 | yes | The whole language on one slide. A useful reference I'd keep.
+41 | 3 | 2 | yes | Install commands and the code-in-JSON display. Practical, but it reads as a product pitch.
+42 | 2 | 2 | yes | Ending with a link to try it. Fine.
+
+PART 2
+
+Q1
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+The comma in `e,f` writes `g 3` under both `e` and `f`. Line 3 (`a` alone) adds nothing.
+
+Q3
+Line 2 tries to turn `name`, which already holds the string "Bob", into a dictionary. dtab refuses to change a value's shape, so it reports an error.
+
+Q4
+{"x": {}}
+
+The tab after `x` steps inside it. Then ` hello` starts with a space, so it is an entry with an empty key, which is a comment. `x` becomes an empty dictionary and "hello" is ignored.
+
+Q5
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+The indented lines are the string's text. The tag `python` is for the editor and does not appear in the JSON.
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+Q8
+```
+cube
+→color red
+→ size 2
+```
+
+A space after the tab turns the line into a comment.
+
+Q9
+{"cube": {"color": "red", "x": "1"}}
+
+`position` is commented out, so `x 1` lands in its parent, `cube`. It is not nested under `color`, because the comment is an entry, and the line depth is what places `x`.
+
+Q10
+The value of x is " 1", a string with one leading space. The first space is the separator. The second space is part of the value.
+
+PART 3
+
+Three questions the talk left open:
+1. When is a comma special? Slide 5 says values are literal. Slides 17, 18 and 37 make commas structural in keys and in lists. I need the exact rule.
+2. Is there a formal grammar? Slides give me examples and rules by example. I would want a short grammar with the exceptions written down.
+3. What does a value with a leading tab or a leading space look like outside a multiline block? Slide 32 says multiline is the only way to put a tab in a value, but I don't see the rule for a space.
+
+Where I got lost or bored: 14-15 (the ping-pong between vertical and horizontal), 15 (tab as step-in versus step-to-sibling), 22 (commented parent sends children to grandparent), 27 (jump to the 3D app), 32 (multiline stripping rules), 36 (spaces as data).
+
+Order I would try: move the "a program decides what strings mean" point up to slide 4. Then 27 is not a jump. Finish vertical (12, 14) before horizontal (13, 15). Put a warning before 22 so the trap is named first. Put the comma rule in one place, with 5, 17, 18 and 37 following it.
+
+What I would cut: 35 (it repeats 39). Merge 41 into 42. What is missing: the grammar, the comma rule in one place, what happens with unknown keys, and what a leading space does in a value outside multiline.
+
+Overall: Maybe. For a small hand-written scene file, the tab tree is easier to read than JSON, and I would try it. I would not trust it for anything with commas, lists, or tabs until I had a written grammar.

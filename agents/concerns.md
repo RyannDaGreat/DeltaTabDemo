@@ -38,3 +38,12 @@
 - Still open after round 2 (not addressed): a one-page grammar/rule table (asked by 4), the security model for `click` (now one sentence), TOML/S-expression comparison (PL professor), padding spaces in "Line it up" being data (3 flagged; the user chose that style; the note says it).
 - `deltatab` on npm rejects `?` in keys although the dtab README allows it: the package lags the repo. Slides follow the installed parser.
 - Using one `scratchpad.py` for several jobs nearly re-ran a deck edit; the stacker now lives in `stack.py`.
+
+## 2026-12-03, user study round 3 (~night EST)
+- Screenshots now wait for settled panes: no participant reported mismatched JSON or half-animated slides (round 2 had 6 of 6 on slide 9).
+- Remaining flags and fixes:
+  - Tab after a value = next sibling arrived without setup (5 of 6). The repeated "Vertical" position slide was the most-skipped slide (4 of 6). Replaced both with "After a value, a tab moves on" (`cube→color red→size 2`) and "Both rules on one line". This drops the vertical position step of the user's spec #4; the study backed it strongly.
+  - "Extra spaces are data" taught on the layout slide (4 of 6 wanted it early): now on "What can go where" with `x  1`, and "Line it up" points back to it.
+  - "Careful with parents" read as an unannounced trap: retitled "Careful: lines under it stay on".
+  - A comma in a key looked like a contradiction of the key rule: the key note now says a comma means something else, coming up. The multiline note now says `js` is a tag before the tag slide.
+- Not addressed: silent comments vs "errors are loud" (two participants), the app's number coercion rule, TOML comparison.

@@ -1,0 +1,121 @@
+## PART 1
+
+01 | boredom 1 | confusion 2 | follows yes | Cubes on slide one. The "read every character" promise is why I stayed.
+02 | boredom 4 | confusion 1 | follows yes | Three lines of text, nothing moving. Checked my phone. The slide never answers the question I have: why should I care about dtab over YAML?
+03 | boredom 4 | confusion 1 | follows yes | Obvious. Zoned out a bit. "Runs to the next tab" is hanging, so I'll wait for it.
+04 | boredom 3 | confusion 2 | follows yes | Everything is a string? Fine for 555, but the slide says "few rules" and never shows what I lose.
+05 | boredom 2 | confusion 3 | follows yes | Keys have rules, values take commas. The key list has no comma. Remembering that for slide 17.
+06 | boredom 4 | confusion 2 | follows yes | An empty dictionary. Why would I write that? Feels like filler. Phone check.
+07 | boredom 2 | confusion 2 | follows yes | Tabs matter now. Finally. The arrows are faint, but I got it.
+08 | boredom 4 | confusion 2 | follows yes | Same rule as 7, one level deeper. Redundant. I'd skip it.
+09 | boredom 3 | confusion 3 | follows yes | Title says "why Delta," slide shows merging. The second "people" block made me think it was a second file. Stayed confused until 10.
+10 | boredom 2 | confusion 2 | follows yes | Clear. Bob's age gets replaced. Now "delta" makes sense.
+11 | boredom 2 | confusion 3 | follows yes | The error box is nice. "Shapes can't change" I only half get.
+12 | boredom 4 | confusion 1 | follows yes | Tiny example. Title is a label, not a hook. Zoned out.
+13 | boredom 3 | confusion 2 | follows yes | Same data on one line. The tab after "cube" is faint. I couldn't tell tab from space at first.
+14 | boredom 4 | confusion 1 | follows no | Second "Vertical" with the same title, one level deeper. Same idea as 12. Should be one slide. Phone check.
+15 | boredom 3 | confusion 4 | follows no | A tab after a value suddenly means "next sibling." Nothing before set that up. Lost here, and the arrows are too faint to tell apart.
+16 | boredom 4 | confusion 3 | follows yes | Repeated paths merge. Clear, but 9 already said that. Boredom creeping in.
+17 | boredom 3 | confusion 4 | follows no | A comma in a key. Slide 5 listed the allowed key characters with no comma. Nobody warned me. This is a new meaning with no setup.
+18 | boredom 2 | confusion 3 | follows yes | Lists are useful. ", eggs" with a comma and a space is easy to miss.
+19 | boredom 2 | confusion 3 | follows yes | Errors are loud, I like that. "dtab won't guess" is a good line.
+20 | boredom 2 | confusion 2 | follows yes | Comments. "Here is a cube to try it on." I'd rather try it myself than be told to.
+21 | boredom 2 | confusion 2 | follows yes | A space in front turns the line grey. Clear.
+22 | boredom 3 | confusion 3 | follows yes | Turn off "position," and x and y land in cube. Surprise. I had to reread. At least it warned me.
+23 | boredom 2 | confusion 2 | follows yes | The editor shortcut is practical. Useful.
+24 | boredom 2 | confusion 2 | follows yes | Same trick as notes. Okay, but it feels repeated.
+25 | boredom 3 | confusion 4 | follows yes | "Why it works: delete the key's letters." The mechanism comes after I already used the rule. Confusing.
+26 | boredom 3 | confusion 4 | follows yes | A comment after a value after a tab. Dense, faint arrows. I lost the tab/space difference.
+27 | boredom 1 | confusion 2 | follows yes | A cube app! Finally. Everything from here is more fun. Hooked.
+28 | boredom 1 | confusion 1 | follows yes | Tomato cube. Clear.
+29 | boredom 2 | confusion 2 | follows yes | Position moves the cube. The app turns strings into numbers. I want the list of keys the app reads.
+30 | boredom 2 | confusion 2 | follows yes | Rotation in degrees "because this app says so." That belongs in a reference page.
+31 | boredom 1 | confusion 3 | follows yes | `click` runs JavaScript. Config runs code? "Only if the app chooses to" is the first thing I'd ask the presenter about.
+32 | boredom 2 | confusion 3 | follows yes | Multiline strings are cool. The tab-in-a-value rule took me a second.
+33 | boredom 2 | confusion 2 | follows yes | The tag is for the editor, not data. Clear.
+34 | boredom 3 | confusion 2 | follows yes | Python, SQL, JS. Neat. The SQL block adds nothing new. Cut or keep one.
+35 | boredom 2 | confusion 2 | follows yes | Four cubes, one line each. Clean.
+36 | boredom 3 | confusion 4 | follows no | "x  1 is ' 1'." The layout I just saw is now full of spaces that count as data. This warning has to come before this layout. Confusing.
+37 | boredom 2 | confusion 3 | follows yes | Comma fan-out. "One line sizes all four cubes." Payoff. The JSON scroll is long; I'd stop reading.
+38 | boredom 2 | confusion 3 | follows yes | Commas in the last key too. Twelve values in one line. I read it twice.
+39 | boredom 3 | confusion 2 | follows yes | Recap. Feels like a rerun. It says "every character explained," but nothing is annotated.
+40 | boredom 2 | confusion 2 | follows yes | The summary slide. This is the one I'd screenshot.
+41 | boredom 3 | confusion 1 | follows yes | Install commands and a code sample. Clear. The link is what I need.
+42 | boredom 2 | confusion 1 | follows yes | Editable example and a link. Good ending. I'd open it.
+
+## PART 2
+
+The PART 2 header says Q1..Q7, but the body asks Q1..Q10. I answered all ten.
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+Under `ports`, only comma entries, so it becomes a list.
+
+**Q2.** `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+**Q3.** `name Bob` makes `name` a string. The second line steps inside `name` to make it a dictionary, and dtab won't replace a string with a container.
+
+**Q4.** `{"x": {}}`. The tab after `x` steps inside it. The space after the tab makes ` hello` a comment (an empty key), so `x` holds nothing.
+
+**Q5.**
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+**Q6.** `db→user→name admin`
+
+**Q7.** String.
+
+**Q8.**
+```
+cube
+→color red
+→ size 2
+```
+
+**Q9.** `{"cube": {"color": "red", "x": "1"}}`. `position` is commented out, so its child `x` lands in `cube`.
+
+**Q10.** `" 1"`, a string with one leading space. The first space is the separator, and the second is part of the value.
+
+## PART 3
+
+**Three biggest unanswered questions:**
+1. Can a dtab file run code on my machine? Slide 31 says "only if the app chooses to." What does that mean for a file I download?
+2. What keys does the app actually read? Color, position, rotation, click, background. Where is the list?
+3. How do I type a tab or a leading space in a normal editor without the multiline trick?
+
+**Where I got lost or bored:**
+- Boredom: 2, 6, 8, 12, 14, 16. Nothing moved and I had the point by then.
+- Confusion: 15 (tab after a value, with no setup), 17 (comma in a key, but slide 5 said keys don't allow commas), 25 and 26 (faint arrows, comment after a tab), 36 (spaces become data right after I'd seen the layout).
+
+**Out of order:**
+- 36 should come before 35. The "spaces are data" warning must appear before the aligned layout.
+- 17 needs the comma rule set up in slide 5, or a line of its own before 17.
+- 15 needs a line about tabs after a value before it appears.
+- 25 should explain the mechanism before 21 uses it.
+- The cube demo (27 to 31) is the only part that hooked me. Show a cube by slide 5, then go back to the text rules. Then the text rules have a reason.
+
+**What to cut:**
+- 6 and 8: empty dictionary and the second nesting example add nothing.
+- 14: second "Vertical" is a repeat of 12. Merge them.
+- 16: a repeat of 9.
+- 34: keep one language example, not three.
+- 35: duplicate of the layout without the warning.
+- 39: either annotate it or drop the "every character explained" claim.
+
+**What's missing:**
+- A reason to care on slide 2. A real pain example would do it.
+- A key reference for the app.
+- A safety note on code in config, before slide 31.
+- A tab and space cheat sheet. The faint arrows made tabs and spaces hard to tell apart on 13, 15, and 26. Bigger or colored markers would help.
+
+**Would I try dtab?** Maybe. The cube demo is fun and I'd open the playground. But the tab and space rules scare me, and I want to know the code-in-config question is answered before I trust a file I downloaded.
