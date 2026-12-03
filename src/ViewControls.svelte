@@ -23,7 +23,11 @@
   {#each TOGGLES as [label, get, set]}
     <label><input type="checkbox" checked={get()} onchange={(event) => set(event.currentTarget.checked)} /> {label}</label>
   {/each}
-  <select title="Language of the right pane" value={lang} onchange={(event) => onlang(event.currentTarget.value)}>
+  <select title="Language of the right pane" value={lang} onchange={(event) => {
+      event.currentTarget.blur(); // the arrows go back to the slides
+      onlang(event.currentTarget.value);
+    }}
+  >
     {#if follow}<option value="">as slides ({LANG_NAMES[follow]})</option>{/if}
     {#each PREVIEW_LANGS as option}<option value={option}>{LANG_NAMES[option]}</option>{/each}
   </select>

@@ -1,14 +1,15 @@
 <!--
   HoverBar: a row of top bar controls, hidden until the mouse is over the top bar (the <header> it sits in).
   Mousedown is cancelled so the controls never take focus: Space and the arrows keep driving the slides, and the
-  playground editor keeps its caret. Styles its icon buttons and checkbox labels alike everywhere.
+  playground editor keeps its caret. A <select> is the exception: cancelling its mousedown keeps it from opening
+  (it gives focus back itself once a choice is made). Styles its icon buttons and checkbox labels alike everywhere.
 -->
 <script>
   let { children } = $props();
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="bar" onmousedown={(event) => event.preventDefault()}>
+<div class="bar" onmousedown={(event) => event.target.closest("select") || event.preventDefault()}>
   {@render children()}
 </div>
 
