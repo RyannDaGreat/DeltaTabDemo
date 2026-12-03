@@ -160,6 +160,10 @@ error in the scene pane instead of being silently dropped.
 44. "I see no tutorial link anywhere on here. Should probably be a tutorial link directly below the picture, or well, below the caption for the picture. Called 'View the Tutorial'."
 45. "Go push it." (the dtab repo)
 46. "There's a certain place when slide 11 goes to 12 where we finally have bobs and then unindent them, but honestly that unindentation could have been an animation."
+47. "I'd like another appendix thing, talking about vertical vs horizontal trade-off. Come up with some dictionary thing and show the vertical version, like entirely vertical vs entirely horizontal version. And basically, entirely horizontal means that every single string is... like all the previous keys are just in one line as much as possible. Does that make sense? And animate the differences between those two."
+48. "When I go into edit mode from a slide, whether or not the cube pane is shown should be inherited from that slide. And there should be something to enable or disable it next to show spaces. And the check marks for that should be in theme by the way, they're not right now."
+49. "The fact that this deck is a dtab file is actually kind of ironic. Is there any way we can recursively show it inside the website?" Then: "In the appendix."
+50. (pasted) "shopping / item1 eggs / item2 milk / item3 bread" next to "shopping / , eggs / , milk / , bread": "Maybe that should be the transition that leads into lists somehow."
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).

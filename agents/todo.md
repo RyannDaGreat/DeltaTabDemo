@@ -29,3 +29,9 @@
 - [x] User study round 3 and fixes
 - [ ] Consider a one-page rule table slide (asked by 4 of 6 in round 2)
 - [ ] Deploy, open in browser, notify
+
+## 2026-12-04 early morning
+- [x] Appendix "Vertical or horizontal" section (vertical, horizontal, between, one-line override) with a meaning-keeping animation (anim restructure)
+- [x] Playground inherits the scene pane (lsplit) from the slide it was opened from; "show cube" toggle next to "show spaces"; checkboxes in theme
+- [x] Appendix slide showing the deck's own dtab source (recursive: the slide shows its own entry)
+- [x] Lists intro: show shopping item1/item2/item3 first, then turn the names into commas (the transition that leads into lists)
