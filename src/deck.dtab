@@ -498,21 +498,28 @@ slides
 		lsplit 1
 		json expanded
 		zoom 1.4
+		jsonzoom .95
 		dtab dtab
 			 comments start with a space
+			
 			name Bob	 key, space, string value
+			
 			person	 a key alone holds a dictionary
 				age 24	 a tab goes inside
+			
 			a	b	c deep	 tabs step along a path
+			
 			bob,billy hi	 commas write to several keys
+			
 			list
 				, first	 a lone comma appends
+			
 			code js
+				//Multiline Strings
 				console.log("deeper lines are its text")
 	,
 		title Use it
 		note pip install dtab, npm install deltatab, plus Vim and VS Code. github.com/RyannDaGreat/dtab
-		jsonzoom .95
 		dtab dtab
 			 pip install dtab
 			python py
