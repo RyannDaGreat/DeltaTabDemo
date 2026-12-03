@@ -270,7 +270,7 @@ slides
 		title Notes
 		note The same space makes a note for the next reader.
 		dtab dtab
-			 the hero of this talk
+			 a cube with dice faces
 			cube
 				color red
 				 size 2
@@ -281,7 +281,7 @@ slides
 		title An empty key is a comment
 		note Why it works: delete a key's letters and the entry starts with a space. A comment is an entry with an empty key.
 		dtab dtab
-			 the hero of this talk
+			 a cube with dice faces
 			cube
 				 red
 				 size 2
@@ -293,7 +293,7 @@ slides
 		note A comment is an entry, so it can follow a value after a tab, or sit between the steps of a path.
 		anim edit
 		dtab dtab
-			 the hero of this talk
+			 a cube with dice faces
 			cube
 				color red	 brand color, keep it
 				 in meters	size 2
