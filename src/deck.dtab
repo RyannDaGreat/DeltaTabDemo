@@ -632,9 +632,40 @@ appendix
 		preview toml
 		note Every string quoted, server moved into a [server] table, the message escaped. A key cannot be set twice, so files that share keys do not stack.
 	,
+		title dtab folds branches onto one line
+		preview yaml
+		zoom 1.5
+		tabs show
+		note A tab after a value moves on, so a branch fits on one line without braces. YAML can inline too, with [ ] and { }.
+		dtab dtab
+			 web app settings
+			server	host 0.0.0.0	port 8080	debug false
+			country NO
+			version 1.10
+			admins	, alice	, bob
+			motd txt
+				Welcome!
+				Say "hi".
+	,
 		title NestedText: all strings, like dtab
 		preview nestedtext
 		note Every value is a string, as in dtab: NO and 1.10 stay as written, no quotes, no escapes. A colon ends a key, > starts a line of text, - a list item.
+		zoom 1.6
+		tabs hide
+		dtab dtab
+			 web app settings
+			server
+				host 0.0.0.0
+				port 8080
+				debug false
+			country NO
+			version 1.10
+			admins
+				, alice
+				, bob
+			motd txt
+				Welcome!
+				Say "hi".
 	,
 		title NestedText's own example
 		note From nestedtext.org, in dtab. NestedText keys may hold spaces (additional roles); dtab keys cannot, so names are values here.
@@ -663,7 +694,7 @@ appendix
 					, accounting task force
 	,
 		title Comments: anywhere, or whole lines only
-		note dtab: a tab and a space start a comment, even after a value. NestedText: only on a line of its own; # after a value is part of the value.
+		note dtab: a tab and a space start a comment, even after a value. NestedText: only on a line of its own; # after a value is part of the value, so a # in a URL or a color is safe.
 		dtab dtab
 			 Contact information for our officers
 			katheryn
@@ -696,7 +727,7 @@ appendix
 				print(f"Hello, {name}!")
 	,
 		title Files that stack
-		note dtab merges a repeated key: later lines win, so a second file can override the first. NestedText rejects it: Duplicate key 'server'.
+		note dtab merges a repeated key: later lines win, so a second file can override the first. The right pane is the merged result; NestedText rejects this file: Duplicate key 'server'. That error catches typos, which dtab cannot.
 		dtab dtab
 			 defaults
 			server
@@ -707,25 +738,11 @@ appendix
 				debug true
 	,
 		title One line, or many
-		note dtab writes a path on one line. NestedText has [alice, bob] and {port: 8080}, but only on a line of their own, and no paths: server and port are always two lines.
+		note dtab writes server, port and debug on one line. NestedText gives every key its own line.
 		tabs show
 		dtab dtab
 			server	port 8080	debug true
 			admins	, alice	, bob
-	,
-		title dtab folds branches onto one line
-		preview yaml
-		zoom 1.5
-		note A tab after a value moves on, so a branch fits on one line without braces. YAML can inline too, with [ ] and { }.
-		dtab dtab
-			 web app settings
-			server	host 0.0.0.0	port 8080	debug false
-			country NO
-			version 1.10
-			admins	, alice	, bob
-			motd txt
-				Welcome!
-				Say "hi".
 	,
 		section Inside the parser
 		title A comma is a key with no name
