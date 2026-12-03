@@ -451,6 +451,17 @@ slides
 				await cube.sleep(0.5)
 				cube.spin()
 	,
+		title A label for the cube
+		note label is just another key. Its lines float above the cube in 3D, one line each.
+		dtab dtab
+			cube1	color tomato
+			cube1	position	x 1	y .5
+			cube1	rotation	x 30	y 45
+			cube1	label txt
+				Hello there!
+				I'm the tomato cube
+				How are you doing?
+	,
 		title A tab in a value
 		note Inside a multiline string, a tab after the indent is just text. The JSON has to write it as \t. dtab has no escapes because it never needs one.
 		dtab dtab
