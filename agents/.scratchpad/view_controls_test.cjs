@@ -1,0 +1,46 @@
+// Hover bar: highlighting off makes both panes one color; the language menu switches the right pane to YAML and
+// keeps it across slides; "as slides" returns. Playground: same controls. Screenshots into shots_play/.
+const puppeteer = require("puppeteer");
+const path = require("path");
+const SETTLE_MS = 2500, FADE_MS = 700;
+(async () => {
+  const browser = await puppeteer.launch({ headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1920, height: 1080 });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const colors = () => page.evaluate(() => [...document.querySelectorAll(".pane pre")].map((pre) => new Set([...pre.querySelectorAll("span")].filter((s) => s.textContent.trim() && !s.children.length).map((s) => getComputedStyle(s).color)).size));
+  const label = () => page.evaluate(() => [...document.querySelectorAll(".label, .pane-label")].map((e) => e.textContent).join("|"));
+  const rightText = () => page.evaluate(() => [...document.querySelectorAll(".pane pre")].at(-1).textContent.slice(0, 40));
+  await page.goto("http://localhost:47311/#/12", { waitUntil: "networkidle0" });
+  await page.reload({ waitUntil: "networkidle0" });
+  await wait(SETTLE_MS);
+  await page.mouse.move(1500, 36);
+  await wait(FADE_MS);
+  const before = await colors();
+  const hl = (await page.$$("header .bar label")).at(-1);
+  await hl.click();
+  await wait(SETTLE_MS);
+  const plain = await colors();
+  await page.screenshot({ path: path.join(__dirname, "shots_play/plain.png"), clip: { x: 0, y: 0, width: 1920, height: 500 } });
+  await hl.click();
+  await page.select("header select", "yaml");
+  await wait(SETTLE_MS);
+  const yaml = await rightText();
+  await page.keyboard.press("ArrowRight");
+  await wait(SETTLE_MS);
+  const yamlNext = await rightText();
+  await page.screenshot({ path: path.join(__dirname, "shots_play/yaml.png"), clip: { x: 0, y: 0, width: 1920, height: 500 } });
+  await page.select("header select", "");
+  await wait(SETTLE_MS);
+  const back = await rightText();
+  await page.keyboard.press("e");
+  await wait(SETTLE_MS);
+  await page.mouse.move(1500, 36);
+  await page.select("header select", "toml");
+  await wait(SETTLE_MS);
+  const playToml = await rightText();
+  console.log({ before, plain, yaml, yamlNext, back, playToml, errors });
+  await browser.close();
+})();

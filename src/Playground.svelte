@@ -10,6 +10,7 @@
   import ViewControls from "./ViewControls.svelte";
   import { tween } from "./tween.js";
   import HoverBar from "./HoverBar.svelte";
+  import { previewText } from "./preview.js";
   import { untrack } from "svelte";
 
   const SCENE_SPLIT = 0.5; // scene boundary when the scene is shown and no slide gave one
@@ -28,6 +29,9 @@
   let lastGood = $state(parseResult(""));
   let showSpaces = $state(true);
   let showTabs = $state(true);
+  let showHighlight = $state(true);
+  let previewLang = $state("json"); // the right pane's language (top bar menu)
+  let previewCode = $derived(previewText(previewLang, lastGood.text, lastGood.data, 0));
   let splitL = $state([0.5]);
   let splitS = $state([initialLsplit]);
   let showScene = $state(initialLsplit < SCENE_HIDDEN);
@@ -68,16 +72,16 @@
     </span>
     <h1>{title}</h1>
     <span class="right">
-      <ViewControls cube={showScene} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (showSpaces = v)} ontabs={(v) => (showTabs = v)} />
+      <ViewControls cube={showScene} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (showSpaces = v)} ontabs={(v) => (showTabs = v)} highlight={showHighlight} onhighlight={(v) => (showHighlight = v)} lang={previewLang} onlang={(v) => (previewLang = v)} />
     </span>
   </header>
   <main>
-    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS}>
+    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS} previewLabel={previewLang.toUpperCase()}>
       {#snippet dtab()}
-        <CodeEditor bind:value={text} {showSpaces} {showTabs} zoom={DTAB_ZOOM} />
+        <CodeEditor bind:value={text} {showSpaces} {showTabs} highlight={showHighlight} zoom={DTAB_ZOOM} />
       {/snippet}
       {#snippet json()}
-        <AnimatedCode code={lastGood.json} lang="json" mode="move" zoom={JSON_ZOOM} durationMs={TRANSITION_MS} dim={!!result.error} />
+        <AnimatedCode code={previewCode} lang={previewLang} mode="move" zoom={JSON_ZOOM} durationMs={TRANSITION_MS} dim={!!result.error} plain={!showHighlight} />
       {/snippet}
     </Panels>
   </main>

@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS = {
   cursor: "on", // on: big deletions and block comments are drag-selected first, as in an editor | off
   tabs: "hide", // tab glyphs in the dtab pane: show | hide
   spaces: "hide", // space glyphs in the dtab pane: show | hide
+  highlight: "on", // syntax colors in the code panes: on | off (plain text)
   preview: "json", // right pane language: json (dtab's output) | yaml | toml (for comparison)
   scalars: "strings", // JSON preview values: strings (what dtab gives the program) | native (numbers and booleans typed)
   json: "expanded", // JSON layout: expanded (every entry on its own line) | compact (short containers on one line)
@@ -22,7 +23,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
-const CHOICES = { anim: ["edit", "type", "restructure", "retype", "move", "snap"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
+const CHOICES = { anim: ["edit", "type", "restructure", "retype", "move", "snap"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], highlight: ["on", "off"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
 const PER_SLIDE = new Set(["title", "note", "dtab", "section", "source"]);
 const FREE_TEXT = new Set(["scroll"]); // settings whose value is any text (checked against the slide's dtab)
 

@@ -23,6 +23,7 @@
    cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
+   highlight   on or off: syntax colors in the code panes (off: plain text)
    preview     json, yaml or toml: the language of the right pane. json is dtab's own output (every value a
                string); yaml and toml show the same data the way those languages write it, for comparison.
    scalars     strings or native. JSON preview only: strings is what dtab gives the program; native types

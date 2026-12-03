@@ -62,6 +62,9 @@
   let showNotes = $state(true);
   let tabsOverride = $state(null); // the top bar's show tabs checkbox; null = follow each slide's tabs setting
   let spacesOverride = $state(null); // same for show spaces
+  let highlightOverride = $state(null); // same for highlighting
+  let langOverride = $state(null); // the top bar's language menu; null = each slide's preview setting
+  let showHighlight = $derived(highlightOverride ?? slide.settings.highlight === "on");
   let showTabs = $derived(tabsOverride ?? slide.settings.tabs === "show");
   let showSpaces = $derived(spacesOverride ?? slide.settings.spaces === "show");
   let mode = $state("edit"); // how the dtab pane animates the current step
@@ -86,12 +89,17 @@
     if (!parsed.error) lastGood = parsed;
     settled = text;
     if (text !== slide.dtab) return;
-    if (previewLang !== slide.settings.preview) jsonMode = "retype"; // a new language shares nothing with the old
-    previewLang = slide.settings.preview;
+    setPreviewLang(langOverride ?? slide.settings.preview);
     nativeScalars = slide.settings.scalars === "native";
     jsonCompact = slide.settings.json === "compact";
     jsonZoom = slide.settings.jsonzoom;
   }
+  /** Command (sets previewLang, jsonMode). The right pane switches language, erasing and retyping (the texts share nothing). */
+  function setPreviewLang(next) {
+    if (next !== previewLang) jsonMode = "retype";
+    previewLang = next;
+  }
+
   let splitL = $state([start.settings.split]);
   let splitS = $state([start.settings.lsplit]);
   let sceneShown = $derived(splitS[0] < SCENE_SHOWN_BELOW);
@@ -205,7 +213,16 @@
       </HoverBar>
     </span>
     <span class="corner">
-      <ViewControls cube={sceneShown} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (spacesOverride = v)} ontabs={(v) => (tabsOverride = v)}>
+      <ViewControls cube={sceneShown} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (spacesOverride = v)} ontabs={(v) => (tabsOverride = v)}
+        highlight={showHighlight}
+        onhighlight={(v) => (highlightOverride = v)}
+        lang={langOverride ?? ""}
+        follow={slide.settings.preview}
+        onlang={(v) => {
+          langOverride = v || null;
+          setPreviewLang(langOverride ?? slide.settings.preview);
+        }}
+      >
         {#snippet before()}
           <button title="Previous slide (←)" aria-label="Previous slide" onclick={() => go(index - 1)}><Icon icon={previousIcon} /></button>
           <button title="Next slide (→)" aria-label="Next slide" onclick={() => go(index + 1)}><Icon icon={nextIcon} /></button>
@@ -224,6 +241,7 @@
           zoom={slide.settings.zoom}
           {showTabs}
           {showSpaces}
+          plain={!showHighlight}
           durationMs={flicking ? 0 : TRANSITION_MS}
           onsettle={onDtabSettle}
           {meaning}
@@ -231,7 +249,7 @@
         />
       {/snippet}
       {#snippet json()}
-        <AnimatedCode code={jsonText} lang={previewLang} mode={jsonMode} zoom={jsonZoom} durationMs={flicking ? 0 : JSON_MORPH_MS} dim={!!result.error} />
+        <AnimatedCode code={jsonText} lang={previewLang} mode={jsonMode} zoom={jsonZoom} durationMs={flicking ? 0 : JSON_MORPH_MS} dim={!!result.error} plain={!showHighlight} />
       {/snippet}
     </Panels>
   </main>

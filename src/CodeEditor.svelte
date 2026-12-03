@@ -3,11 +3,11 @@
   Editing as in an editor: undo/redo, Cmd+[ and Cmd+] indent and outdent, Alt+Up/Down move lines, Cmd+F find.
   Multiple cursors: Cmd+click adds one, Cmd+Alt+Up/Down adds one above/below, Alt+drag selects a column,
   Cmd+D adds the next match, Cmd+Shift+L every match. Tab types a real tab (dtab needs them); with a selection it indents.
-  Tab and space glyphs show or hide separately, with the same glyphs and colors as the slides.
+  Tab and space glyphs show or hide separately, with the same glyphs and colors as the slides. highlight false: plain text.
 -->
 <script>
   import { onMount } from "svelte";
-  import { EditorState } from "@codemirror/state";
+  import { EditorState, Compartment } from "@codemirror/state";
   import { EditorView, keymap, drawSelection, highlightWhitespace, rectangularSelection, crosshairCursor } from "@codemirror/view";
   import { history, historyKeymap, defaultKeymap, insertTab, indentLess } from "@codemirror/commands";
   import { search, searchKeymap, highlightSelectionMatches } from "@codemirror/search";
@@ -16,7 +16,7 @@
   import { COLORS } from "./textanim/theme.js";
   import { dtabHighlight } from "./editor/dtabHighlight.js";
 
-  let { value = $bindable(""), showTabs = true, showSpaces = false, zoom = 1 } = $props(); // zoom: as on the slides
+  let { value = $bindable(""), showTabs = true, showSpaces = false, highlight = true, zoom = 1 } = $props(); // zoom: as on the slides
 
   const TAB_SIZE = 4;
   const THEME = EditorView.theme(
@@ -40,11 +40,15 @@
 
   let host;
   let view;
+  let highlighter;
+  const colors = new Compartment(); // syntax colors, swapped out when highlighting is off
+  const colorsFor = (on) => (on ? dtabHighlight(highlighter) : []);
 
   onMount(() => {
     let alive = true;
-    getHighlighter().then((highlighter) => {
+    getHighlighter().then((loaded) => {
       if (!alive) return;
+      highlighter = loaded;
       view = new EditorView({
         parent: host,
         state: EditorState.create({
@@ -61,7 +65,7 @@
             EditorState.tabSize.of(TAB_SIZE),
             indentUnit.of("\t"), // indenting adds tabs: dtab's structure
             keymap.of([...TAB_KEYS, ...defaultKeymap, ...historyKeymap, ...searchKeymap]),
-            dtabHighlight(highlighter),
+            colors.of(colorsFor(highlight)),
             THEME,
             EditorView.updateListener.of((update) => {
               if (update.docChanged) value = update.state.doc.toString();
@@ -75,6 +79,11 @@
       alive = false;
       view?.destroy();
     };
+  });
+
+  $effect(() => {
+    const on = highlight;
+    view?.dispatch({ effects: colors.reconfigure(colorsFor(on)) });
   });
 
   // A value set from outside (not typed here) replaces the text.

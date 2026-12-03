@@ -38,6 +38,7 @@
     zoom = 1.6,
     showTabs = false,
     showSpaces = false,
+    plain = false, // no syntax colors: every token in the text color
     durationMs = 500,
     typeCharsPerSecond = 40,
     maxTypeMs = 2500,
@@ -90,6 +91,7 @@
   function decorate(info, caret, selection) {
     let tokens = info.tokens;
     if (lang === "json") tokens = recolorJsonContainerKeys(tokens, COLORS.keyLeaf, COLORS.keyObject);
+    if (plain) tokens = tokens.map((token) => ({ ...token, color: COLORS.fg }));
     if (caret !== undefined) tokens = insertCaret(tokens, caret);
     if (selection) tokens = markSelection(tokens, selection[0], selection[1], SELECTED_STYLE);
     return { ...info, tokens: markWhitespace(tokens, TAB_SIZE, TAB_GLYPH, SPACE_GLYPH).map(classToStyle) };
@@ -353,6 +355,12 @@
     const target = code;
     void zoom; // a zoom-only change also goes through transition, which applies it after any text change
     untrack(() => highlighter && transition(target));
+  });
+
+  // Highlighting switched on or off: redraw the text as it is (a transition in progress picks it up by itself).
+  $effect(() => {
+    void plain;
+    untrack(() => highlighter && !busy && show(shown.code));
   });
 
   // A new pinned line with the same text glides there (a transition in progress lands on it by itself).
