@@ -7,7 +7,9 @@
  Settings carry forward to later slides until a slide changes them:
    split       left/right boundary, 0 to 1
    rsplit      right pane top/bottom boundary, 0 to 1. 1 hides the 3D scene.
-   anim        move or type. How the dtab text changes into this slide.
+   anim        edit, type or move. How the dtab text changes into this slide.
+               edit: line by line, top to bottom, like a person editing. type: the same steps, typed.
+               move: one morph of the whole text (use when the point is that the same tokens rearrange).
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
  json        expanded or compact. Compact keeps short dictionaries on one line.
@@ -16,7 +18,7 @@
 defaults
 	split .5
 	rsplit 1
-	anim move
+	anim edit
 	tabs hide
 	spaces hide
 	json expanded
@@ -42,8 +44,8 @@ slides
 			admin true
 	,
 		title A key alone is a dictionary
+		anim edit
 		note No value means this key holds a dictionary. Empty, for now.
-		anim move
 		spaces hide
 		dtab dtab
 			person
@@ -58,8 +60,8 @@ slides
 				age 24
 	,
 		title Dictionaries nest
+		anim edit
 		note Same rule again. Strings at the leaves, dictionaries everywhere else.
-		anim move
 		dtab dtab
 			people
 				bob
@@ -85,8 +87,8 @@ slides
 					pet cat
 	,
 		title Commas write to several keys
+		anim edit
 		note bob,billy means: do this under bob and under billy.
-		anim move
 		dtab dtab
 			people
 				bob,billy
@@ -158,6 +160,7 @@ slides
 			cube	position	x 3	y 2	z 4
 	,
 		title Comments
+		anim edit
 		note Watch the key color. Delete its letters and see what is left.
 		spaces show
 		dtab dtab
@@ -177,8 +180,8 @@ slides
 			cube	position	x 3	y 2	z 4
 	,
 		title Strings can hold code
+		anim edit
 		note click is just a string. Here it is one line of JavaScript.
-		anim move
 		spaces hide
 		dtab dtab
 			cube	color red
@@ -228,6 +231,7 @@ slides
 				WHERE size > 1
 	,
 		title Lists
+		anim edit
 		split .5
 		note A lone comma appends a new entry. Only comma keys: it becomes a list.
 		dtab dtab
@@ -247,12 +251,13 @@ slides
 	,
 		title Errors are loud
 		note A string can't turn into a dictionary. Changing a value's type is an error, never a silent override.
-		anim move
+		anim edit
 		dtab dtab
 			cube	color red
 			cube	color	r 1
 	,
 		title Let's make it physical
+		anim edit
 		note Same text. Now a 3D scene reads the same JSON.
 		rsplit .45
 		json compact
@@ -260,6 +265,7 @@ slides
 			cube1
 	,
 		title Color
+		anim type
 		note Any CSS color name.
 		anim type
 		dtab dtab
@@ -286,8 +292,8 @@ slides
 			cube1	wireframe true
 	,
 		title Click it
+		anim edit
 		note The click text runs as JavaScript. Try it.
-		anim move
 		dtab dtab
 			cube1	color tomato
 			cube1	position	x 1	y .5
@@ -343,8 +349,8 @@ slides
 			background sky
 	,
 		title The whole language
+		anim edit
 		note That is all of it. Press e to edit any slide yourself.
-		anim move
 		rsplit 1
 		json expanded
 		dtab dtab
