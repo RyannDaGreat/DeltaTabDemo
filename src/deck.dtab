@@ -555,6 +555,17 @@ slides
 			cube1,cube2,cube3,cube4	size	x,y,z .5
 			background sky
 	,
+		title Spaces after a comma are fine
+		note Spaces may follow a comma, so the list reads like a sentence. Same scene, same data.
+		dtab dtab
+			 the scene
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
+			cube3	color mediumpurple	position	x -1	y -.9
+			cube4	color gold			position	x  1	y -.9
+			cube1, cube2, cube3, cube4	size	x, y, z .5
+			background sky
+	,
 		section Wrap-up
 		title The whole language
 		note That is all of it. Everything else is your program deciding what the strings mean.
@@ -787,6 +798,14 @@ appendix
 				size 2
 				color red
 	,
+		title A comma can end a line
+		note A line break may follow a comma too, so a long list of targets goes one key per line. The lines under cube2 land in both.
+		dtab dtab
+			cube1,
+			cube2
+				size 2
+				color red
+	,
 		section Combining files
 		title cat is a merge
 		json compact
@@ -973,6 +992,12 @@ appendix
 				pets
 					, cat
 					, dog
+	,
+		title Not an error: a comma before the value
+		note A comma says another key follows, so .5 becomes a fourth key and x, y, z stay empty. No error, just wrong data. No comma before the value.
+		dtab dtab
+			cube
+				size	x, y, z, .5
 	,
 		section This deck
 		title This deck is a dtab file
