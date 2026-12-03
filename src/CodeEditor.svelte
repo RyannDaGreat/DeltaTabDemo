@@ -4,10 +4,8 @@
 -->
 <script>
   import { onMount } from "svelte";
-  import { getHighlighter } from "./textanim/highlighter.js";
-  import { THEME, COLORS } from "./textanim/theme.js";
-  import { markWhitespace } from "./textanim/tokens.js";
-  import { toKeyedTokens } from "shiki-magic-move/core";
+  import { getHighlighter, dtabHtml } from "./textanim/highlighter.js";
+  import { COLORS } from "./textanim/theme.js";
 
   let { value = $bindable(""), showTabs = true, showSpaces = false, zoom = 1 } = $props(); // zoom: as on the slides
 
@@ -20,21 +18,7 @@
     getHighlighter().then((h) => (highlighter = h));
   });
 
-  const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-  let html = $derived.by(() => {
-    if (!highlighter) return escape(value);
-    const { tokens } = highlighter.codeToTokens(value, { lang: "dtab", theme: THEME.name });
-    const marked = markWhitespace(toKeyedTokens(value, tokens).tokens, TAB_SIZE, "→", "·");
-    return marked
-      .map((t) => {
-        if (t.content === "\n") return "\n";
-        const cls = t.htmlClass ? ` class="${t.htmlClass}"` : "";
-        const style = t.color ? ` style="color:${t.color}"` : "";
-        return `<span${cls}${style}>${escape(t.content)}</span>`;
-      })
-      .join("") + "\n";
-  });
+  let html = $derived(dtabHtml(highlighter, value, TAB_SIZE));
 
   function onkeydown(event) {
     if (event.key !== "Tab") return;
