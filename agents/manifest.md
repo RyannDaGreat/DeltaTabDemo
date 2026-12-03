@@ -201,6 +201,7 @@ error in the scene pane instead of being silently dropped.
 85. "Wait, are enter and tab special in JSON? Is space even?"
 86. (Pasted the special characters slide: dtab special tab, space, enter, comma / all strings; json special enter tab { } [ ] " : , \ ; yaml special space enter tab : - ? , ... ; nestedtext special space enter tab # - > : [ ] { } , ; a blank line between languages.)
 87. "What about TOML's special chars etc?"
+88. (Screenshot of the "as slides (JSON)" menu.) "This dropdown doesn't work."
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
