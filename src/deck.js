@@ -22,7 +22,8 @@ export const DEFAULT_SETTINGS = {
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
 const CHOICES = { anim: ["edit", "type", "restructure", "retype", "move"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
-const PER_SLIDE = new Set(["title", "note", "dtab", "section"]);
+const PER_SLIDE = new Set(["title", "note", "dtab", "section", "source"]);
+const SELF_LINE = "\t\tsource self"; // a slide entry line: show this entry's own text as its dtab
 
 /**
  * Pure function. Validates and converts one setting from its dtab string.
@@ -62,13 +63,37 @@ export function settingValue(key, value, where) {
  *
  * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3").map(s => [s.dtab, s.settings.split, s.sets]) // [["name Bob", 0.5, []], ["name Bob", 0.3, ["split"]]]
  */
+/**
+ * Pure function. The raw text of every slide entry that holds a `source self` line, in file order, each under
+ * its part's header line (slides or appendix): exactly what that slide shows as its dtab.
+ *
+ * @param {string} text - Contents of deck.dtab
+ * @returns {string[]}
+ *
+ * @example selfSources("slides\n\t,\n\t\ttitle A\n\t,\n\t\ttitle Me\n\t\tsource self\nappendix") // ["slides\n\t,\n\t\ttitle Me\n\t\tsource self"]
+ */
+export function selfSources(text) {
+  const lines = text.split("\n");
+  return lines.flatMap((line, i) => {
+    if (line !== SELF_LINE) return [];
+    let start = i;
+    while (lines[start] !== "\t,") start--;
+    let end = i + 1;
+    while (end < lines.length && lines[end].startsWith("\t\t")) end++;
+    let header = start;
+    while (lines[header].startsWith("\t")) header--;
+    return [[lines[header], ...lines.slice(start, end)].join("\n")];
+  });
+}
+
 export function parseDeck(text) {
   const deck = dtab.parse(text);
   if (!Array.isArray(deck.slides)) throw new Error("deck: needs a `slides` list (lines of `,` entries)");
   if (deck.appendix !== undefined && !Array.isArray(deck.appendix)) throw new Error("deck: `appendix` must be a list like `slides`");
   const defaults = { ...DEFAULT_SETTINGS };
   for (const [key, value] of Object.entries(deck.defaults || {})) defaults[key] = settingValue(key, value, "defaults");
-  return [...parsePart(deck.slides, "main", defaults), ...parsePart(deck.appendix || [], "appendix", defaults)];
+  const sources = selfSources(text); // consumed in order by the slides that show their own source
+  return [...parsePart(deck.slides, "main", defaults, sources), ...parsePart(deck.appendix || [], "appendix", defaults, sources)];
 }
 
 /**
@@ -77,11 +102,12 @@ export function parseDeck(text) {
  * @param {object[]} list - Raw slides from the deck's dtab
  * @param {string} part - "main" or "appendix"
  * @param {object} defaults - Settings in effect before the first slide
+ * @param {string[]} [sources=[]] - Texts for slides with `source self`, in order (see selfSources); used up here
  * @returns {object[]} Slides as parseDeck describes, each with its part and its 1-based number in it
  *
  * @example parsePart([{title: "A", dtab: "x 1"}, {title: "B"}], "appendix", DEFAULT_SETTINGS).map(s => [s.part, s.number, s.dtab]) // [["appendix", 1, "x 1"], ["appendix", 2, "x 1"]]
  */
-export function parsePart(list, part, defaults) {
+export function parsePart(list, part, defaults, sources = []) {
   let settings = defaults;
   let code = "";
   let section = "";
@@ -95,6 +121,11 @@ export function parsePart(list, part, defaults) {
       sets.push(key);
     }
     if ("dtab" in slide) code = slide.dtab;
+    if ("source" in slide) {
+      if (slide.source !== "self") throw new Error(`${where}: source must be "self"`);
+      if (!sources.length) throw new Error(`${where}: source self needs its own line "source self", two tabs deep`);
+      code = sources.shift();
+    }
     if ("section" in slide) section = slide.section;
     return { title: slide.title || "", note: slide.note || "", dtab: code, section, settings, sets, part, number: i + 1 };
   });
