@@ -44,3 +44,7 @@
 - [x] Lists can hold dictionaries slide, milk with a brand (user #61)
 - [x] Undo/redo in the playground editor (user #63)
 - [ ] Slide 30 -> 31: snap, or a fresh keyless line? waiting on user (#62)
+- [x] Real editor in the playground: CodeMirror, Cmd+[ ] indent (user #64)
+- [x] Equivalent forms at the end of Vertical and horizontal (user #65)
+- [x] Shift+Left/Right flick with no animation (user #66)
+- [x] Valid JavaScript in The whole language; items separated (users #67-69)

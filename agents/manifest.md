@@ -177,6 +177,12 @@ error in the scene pane instead of being silently dropped.
 61. "In the lists example, it might, after the error, be worth showing that dicts can be parts of lists too. I don't know what kind of grocery item would be like that, though... maybe milk of a certain brand?"
 62. "Between slides 30 and 31, why does it erase anything?"
 63. "Why can't I undo or redo when editing text? WTF."
+64. "Command + [ and ] don't indent... what editor is this?"
+65. (Pasted five equivalent forms of `cube position x 3 y 2 z 4`: wrapped after the path; x on its own line; one per line; all vertical; vertical x and y then `cube	position	z 4` on a later line.) "I was thinking of putting these in the end of horizontal/vertical (well animated) to show all the equivalent forms."
+66. "Shift + left or right arrow key should flick without transition."
+67. (Quoting `code js` / `deeper lines under a string are its text`.) "Why not use console.print(deeper lines), make it valid?"
+68. "Nicer when they're separated." (Pasted The whole language with a blank line between items.)
+69. (Pasted it again with `//Multiline Strings` as the first line of the js block.)
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
