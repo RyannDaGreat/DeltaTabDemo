@@ -5,5 +5,5 @@
 - [x] Create AGENTS.md, manifest, concerns, todo
 - [x] Look at SvelteLib for the Svelte + Pages setup
 - [x] Svelte scaffold with a simple index.html, top-level `src/`
-- [ ] Push as GitHub repo DeltaTabDemo and enable Pages
+- [x] Push as GitHub repo DeltaTabDemo and enable Pages (live: https://ryanndagreat.github.io/DeltaTabDemo/)
 - [ ] Confirm with user: right Lab-In-A-Cube repo? (picked `Lab-In-A-Cube`; others: `Lab-In-A-Cube-New`, `LabInACube_BatteriesIncluded`, `LabInACubeDist`, `LabInACube`)
