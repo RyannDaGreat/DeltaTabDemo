@@ -77,25 +77,22 @@ slides
 			dtab tabs make the tree, values are strings
 	,
 		title Four special characters
-		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more. YAML and NestedText also use space and enter, and a tab in an indent is an error. NestedText marks line starts with # - > : and its one-line lists with [ ] { } ,
+		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. The others have many more.
 		tabs show
 		spaces show
-		zoom 1.3
-		jsonzoom 1.1
+		zoom 1.1
+		jsonzoom 1
 		dtab dtab
 			dtab
 				special tab, space, enter, comma
 			json
-				special { } [ ] " : , \
-				whitespace enter and tab break a string
+				special enter tab { } [ ] " : , \
 				types . - + e true false null
 			yaml
-				special : - ? , [ ] { } # & * ! | > ' " % @ `
-				whitespace space, enter; tab breaks an indent
+				special space enter tab : - ? , [ ] { } # & * ! | > ' " % @ `
 				types guessed from spelling: NO, 1e3, 0o17, ~
 			nestedtext
-				special # - > : [ ] { } ,
-				whitespace space, enter; tab breaks an indent
+				special space enter tab # - > : [ ] { } ,
 				types all strings, like dtab
 	,
 		section Strings and dictionaries
