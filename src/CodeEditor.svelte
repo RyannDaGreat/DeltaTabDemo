@@ -1,13 +1,14 @@
 <!--
   CodeEditor: a CodeMirror editor colored exactly like the slides (same highlighter), at the slides' size and padding.
-  Editing as in an editor: undo/redo, Cmd+[ and Cmd+] indent and outdent, Alt+Up/Down move lines, Cmd+F find,
-  Cmd+D next match, Alt+click more cursors. Tab types a real tab (dtab needs them); with a selection it indents.
+  Editing as in an editor: undo/redo, Cmd+[ and Cmd+] indent and outdent, Alt+Up/Down move lines, Cmd+F find.
+  Multiple cursors: Cmd+click adds one, Cmd+Alt+Up/Down adds one above/below, Alt+drag selects a column,
+  Cmd+D adds the next match, Cmd+Shift+L every match. Tab types a real tab (dtab needs them); with a selection it indents.
   Tab and space glyphs show or hide separately, with the same glyphs and colors as the slides.
 -->
 <script>
   import { onMount } from "svelte";
   import { EditorState } from "@codemirror/state";
-  import { EditorView, keymap, drawSelection, highlightWhitespace } from "@codemirror/view";
+  import { EditorView, keymap, drawSelection, highlightWhitespace, rectangularSelection, crosshairCursor } from "@codemirror/view";
   import { history, historyKeymap, defaultKeymap, insertTab, indentLess } from "@codemirror/commands";
   import { search, searchKeymap, highlightSelectionMatches } from "@codemirror/search";
   import { indentUnit } from "@codemirror/language";
@@ -51,6 +52,8 @@
           extensions: [
             history(),
             drawSelection(),
+            rectangularSelection(), // Alt+drag: a cursor on every line of a column
+            crosshairCursor(), // the pointer shows when Alt is down
             highlightWhitespace(),
             search({ top: true }),
             highlightSelectionMatches(),

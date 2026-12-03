@@ -1,0 +1,41 @@
+// Multiple cursors in the playground editor: Cmd+click, Cmd+Alt+Down, Alt+drag, Cmd+D. Each then types one character.
+const puppeteer = require("puppeteer");
+const TEXT = "aa 1\nbb 2\ncc 3\naa 4";
+const WAIT_MS = 500;
+(async () => {
+  const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1920, height: 1080 });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const wait = () => new Promise((r) => setTimeout(r, WAIT_MS));
+  const text = () => page.evaluate(() => localStorage.getItem("dtab-playground"));
+  const reset = async () => {
+    await page.evaluate((t) => localStorage.setItem("dtab-playground", t), TEXT);
+    await page.reload({ waitUntil: "networkidle0" });
+    await wait();
+  };
+  const lineStart = (n) => page.evaluate((n) => { const r = document.querySelectorAll(".cm-line")[n].getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; }, n);
+  const chord = async (mods, key) => { for (const m of mods) await page.keyboard.down(m); await page.keyboard.press(key); for (const m of [...mods].reverse()) await page.keyboard.up(m); };
+  await page.goto("http://localhost:47311/#play", { waitUntil: "networkidle0" });
+  const out = {};
+  await reset();
+  let [x, y] = await lineStart(0); await page.mouse.click(x, y);
+  [x, y] = await lineStart(2); await page.keyboard.down("Meta"); await page.mouse.click(x, y); await page.keyboard.up("Meta");
+  await page.keyboard.type("#"); await wait(); out.cmdClick = await text();
+  await reset();
+  [x, y] = await lineStart(0); await page.mouse.click(x, y);
+  await chord(["Meta", "Alt"], "ArrowDown"); await chord(["Meta", "Alt"], "ArrowDown");
+  await page.keyboard.type("#"); await wait(); out.cmdAltDown = await text();
+  await reset();
+  const [x0, y0] = await lineStart(0), [, y3] = await lineStart(3);
+  await page.keyboard.down("Alt"); await page.mouse.move(x0, y0); await page.mouse.down(); await page.mouse.move(x0, y3, { steps: 8 }); await page.mouse.up(); await page.keyboard.up("Alt");
+  await page.keyboard.type("#"); await wait(); out.altDrag = await text();
+  await reset();
+  [x, y] = await lineStart(0); await page.mouse.click(x, y);
+  await chord(["Shift"], "ArrowRight"); await chord(["Shift"], "ArrowRight");
+  await chord(["Meta"], "KeyD");
+  await page.keyboard.type("zz"); await wait(); out.cmdD = await text();
+  console.log(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, JSON.stringify(v)])), errors);
+  await browser.close();
+})();
