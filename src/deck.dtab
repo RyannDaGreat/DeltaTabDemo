@@ -6,6 +6,7 @@
    title       short headline at the top
    note        one tiny narration line at the bottom (key n toggles it)
    dtab dtab   then the slide's dtab text, one tab deeper. Leave it out to keep the previous text.
+   source self instead of dtab: the slide shows its own entry from this file, this line included.
  Settings are deltas: they carry forward until a slide changes them, so set only what changes.
  A dragged split stays until a slide on the way sets split or lsplit.
    split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
@@ -673,3 +674,12 @@ appendix
 				, tabs and trailing spaces are invisible, and they matter
 				, no empty list
 				, few tools, and few people know it
+	,
+		section This deck
+		title This deck is a dtab file
+		split .5
+		tabs show
+		zoom 1.2
+		jsonzoom 1.1
+		source self
+		note It shows its own entry, this line included.
