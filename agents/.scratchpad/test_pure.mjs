@@ -4,9 +4,9 @@ import { typingFrames } from "../../src/textanim/typing.js";
 import { textExtent, firstChangedLine, followScroll } from "../../src/textanim/fit.js";
 import { prettyJson, inlineJson } from "../../src/prettyjson.js";
 import { editSteps, alignLines, pairScore, lineSimilarity, effectiveMode } from "../../src/textanim/steps.js";
-import { parseDeck, crossesSetting, settingValue } from "../../src/deck.js";
+import { parseDeck, crossesSetting, settingValue, groupSections } from "../../src/deck.js";
 import fs from "fs";
-const mods = { markWhitespace, insertCaret, recolorJsonContainerKeys, typingFrames, textExtent, firstChangedLine, followScroll, prettyJson, inlineJson, editSteps, alignLines, pairScore, lineSimilarity, effectiveMode, parseDeck, crossesSetting, settingValue };
+const mods = { markWhitespace, insertCaret, recolorJsonContainerKeys, typingFrames, textExtent, firstChangedLine, followScroll, prettyJson, inlineJson, editSteps, alignLines, pairScore, lineSimilarity, effectiveMode, parseDeck, crossesSetting, settingValue, groupSections };
 let fails = 0, n = 0;
 for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js", "textanim/steps.js", "deck.js"]) {
   const lines = fs.readFileSync(new URL("../../src/" + f, import.meta.url), "utf8").split("\n");

@@ -19,7 +19,7 @@ export const DEFAULT_SETTINGS = {
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
 const CHOICES = { anim: ["edit", "type", "retype", "move"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
-const PER_SLIDE = new Set(["title", "note", "dtab"]);
+const PER_SLIDE = new Set(["title", "note", "dtab", "section"]);
 
 /**
  * Pure function. Validates and converts one setting from its dtab string.
@@ -49,10 +49,11 @@ export function settingValue(key, value, where) {
  * Pure function. Parses the deck text into slides, folding settings and dtab text forward
  * (a slide that sets nothing keeps the previous slide's values; a slide without `dtab` keeps the previous text).
  *
- * Each slide also lists `sets`: the setting keys it writes itself (its deltas).
+ * Each slide also lists `sets`: the setting keys it writes itself (its deltas), and its `section`
+ * (a slide's `section` starts a new one; later slides stay in it).
  *
  * @param {string} text - Contents of deck.dtab
- * @returns {{title: string, note: string, dtab: string, settings: object, sets: string[]}[]}
+ * @returns {{title: string, note: string, dtab: string, section: string, settings: object, sets: string[]}[]}
  *
  * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3").map(s => [s.dtab, s.settings.split, s.sets]) // [["name Bob", 0.5, []], ["name Bob", 0.3, ["split"]]]
  */
@@ -62,6 +63,7 @@ export function parseDeck(text) {
   let settings = { ...DEFAULT_SETTINGS };
   for (const [key, value] of Object.entries(deck.defaults || {})) settings[key] = settingValue(key, value, "defaults");
   let code = "";
+  let section = "";
   return deck.slides.map((slide, i) => {
     const where = `slide ${i + 1}`;
     const sets = [];
@@ -72,7 +74,8 @@ export function parseDeck(text) {
       sets.push(key);
     }
     if ("dtab" in slide) code = slide.dtab;
-    return { title: slide.title || "", note: slide.note || "", dtab: code, settings, sets };
+    if ("section" in slide) section = slide.section;
+    return { title: slide.title || "", note: slide.note || "", dtab: code, section, settings, sets };
   });
 }
 
@@ -95,4 +98,21 @@ export function crossesSetting(slides, from, to, key) {
   const [lo, hi] = from < to ? [from + 1, to] : [to + 1, from];
   for (let i = lo; i <= hi; i++) if (slides[i].sets.includes(key)) return true;
   return false;
+}
+
+/**
+ * Pure function. Groups slides into consecutive sections, keeping each slide's deck index.
+ *
+ * @param {{section: string}[]} slides - Parsed deck
+ * @returns {{name: string, slides: {index: number, slide: object}[]}[]}
+ *
+ * @example groupSections([{section: "A"}, {section: "A"}, {section: "B"}]).map(g => [g.name, g.slides.map(s => s.index)]) // [["A", [0, 1]], ["B", [2]]]
+ */
+export function groupSections(slides) {
+  const groups = [];
+  slides.forEach((slide, index) => {
+    if (!groups.length || groups.at(-1).name !== slide.section) groups.push({ name: slide.section, slides: [] });
+    groups.at(-1).slides.push({ index, slide });
+  });
+  return groups;
 }

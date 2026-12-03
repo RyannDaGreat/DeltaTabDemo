@@ -1,6 +1,7 @@
  DeltaTab talk. This file IS the slideshow. Edit it and the page hot-reloads.
  SEMANTIC BINDING: deck-format
  Format: `slides` is a list. Each `,` line starts a slide. A slide may set:
+   section     starts a new section (for the overview: Escape). Later slides stay in it.
    title       short headline at the top
    note        one tiny narration line at the bottom (key n toggles it)
    dtab dtab   then the slide's dtab text, one tab deeper. Leave it out to keep the previous text.
@@ -31,6 +32,7 @@ defaults
 	jsonzoom 1.6
 slides
 	,
+		section The idea
 		title This scene is a text file
 		note By the end of this talk you will be able to read every character of it.
 		lsplit .5
@@ -59,6 +61,7 @@ slides
 			yaml guesses types: NO becomes false
 			dtab tabs make the tree, values are strings
 	,
+		section Strings and dictionaries
 		title Key, space, value
 		note The first space splits the key from the value. The value runs to the end of the line, or to the next tab, spaces and all.
 		spaces show
@@ -117,6 +120,7 @@ slides
 				billy
 					age 30
 	,
+		section Deltas
 		title Why "Delta": later lines merge in
 		note Write people again further down. What it says merges into what is already there.
 		anim type
@@ -151,6 +155,7 @@ slides
 				age
 					years 25
 	,
+		section Vertical and horizontal
 		title Vertical
 		note One entry per line, every level indented.
 		anim move
@@ -182,6 +187,7 @@ slides
 			cube	position	y 2
 			cube	position	z 4
 	,
+		section Commas and lists
 		title Commas write to several keys
 		note bob,billy means: do this under bob, and under billy.
 		anim edit
@@ -207,6 +213,7 @@ slides
 				, milk
 				first bread
 	,
+		section Comments
 		title Comments
 		note The most common comment turns a line off. Here is a cube to try it on.
 		spaces show
@@ -280,6 +287,7 @@ slides
 				color red	 brand color, keep it
 				 in meters	size 2
 	,
+		section A real program
 		title Let's make it physical
 		note Your program decides what the strings mean. So here is a program: a small 3D app that reads this JSON. Each top-level key is a cube.
 		spaces hide
@@ -360,6 +368,7 @@ slides
 			cube1	query sql
 				SELECT color FROM cubes
 	,
+		section Many cubes
 		title Four cubes
 		note One line per cube.
 		zoom 1.3
@@ -411,6 +420,7 @@ slides
 			cube1,cube2,cube3,cube4	size	x,y,z .5
 			background sky
 	,
+		section Wrap-up
 		title The whole language
 		note That is all of it. Everything else is your program deciding what the strings mean.
 		lsplit 1
