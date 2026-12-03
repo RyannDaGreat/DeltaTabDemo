@@ -5,7 +5,7 @@
   When the text is taller than the pane, it scrolls to keep the changed line in view, and the wheel scrolls it.
 
   mode "edit":   editSteps, one line per step, top to bottom. New and rewritten lines are typed with a caret;
-                 a deleted line glides away (shiki-magic-move token morph).
+                 a deleted line glides away (shiki-magic-move token morph), and so do lines that only reindent.
   mode "type":   the same steps, deletions backspaced too.
   mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
@@ -23,7 +23,7 @@
   import { THEME, COLORS } from "./theme.js";
   import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
   import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
-  import { editSteps, effectiveMode } from "./steps.js";
+  import { editSteps, effectiveMode, onlyMoves } from "./steps.js";
   import { firstChangedLine, followScroll, clampScroll } from "./fit.js";
 
   let {
@@ -274,7 +274,9 @@
         const steps = cursor ? mergeDeletions(shown.code, planned) : planned;
         const before = (i) => (i ? steps[i - 1] : shown.code);
         // New and rewritten lines are typed, as a person would. In edit mode a deleted line is selected and glides away.
-        const typed = steps.map((text, i) => how === "type" || lineCount(text) >= lineCount(before(i)));
+        // Code that only moves (a run of reindents) glides in either mode, over a full transition.
+        const moves = steps.map((text, i) => onlyMoves(before(i), text));
+        const typed = steps.map((text, i) => !moves[i] && (how === "type" || lineCount(text) >= lineCount(before(i))));
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
         const typedChars = steps.reduce((n, text, i) => n + (typed[i] ? typingFrames(before(i), text).length : 0), 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
@@ -283,8 +285,8 @@
             if (!(await typeTo(text, typingFrames(shown.code, text).length * msPerChar, gen))) return;
           } else {
             if (lineCount(text) < lineCount(shown.code) && !(await selectAndDelete(text, gen))) return;
-            morph(text, stepMs * STEP_MORPH_SHARE);
-            await wait(stepMs);
+            morph(text, moves[i] ? durationMs : stepMs * STEP_MORPH_SHARE);
+            await wait(moves[i] ? durationMs : stepMs);
           }
           if (gen !== generation) return;
           onsettle(text);

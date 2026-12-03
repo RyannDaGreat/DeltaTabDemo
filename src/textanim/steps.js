@@ -62,9 +62,26 @@ export function alignLines(a, b) {
 }
 
 /**
+ * Pure function. True when two lines differ only in their leading tabs. A comment's leading space is not a tab,
+ * so commenting a line is not a reindent.
+ *
+ * @param {string} a - Old line
+ * @param {string} b - New line
+ * @returns {boolean}
+ *
+ * @example reindentOnly("\t\tage 24", "\tage 24") // true
+ * @example reindentOnly("\tage 24", "\t age 24") // false
+ * @example reindentOnly("age 24", "age 24") // false
+ */
+export function reindentOnly(a, b) {
+  return a !== b && a.replace(/^\t+/, "") === b.replace(/^\t+/, "");
+}
+
+/**
  * Pure function. Breaks an edit into the steps a person would make: first delete what goes (each run of
  * deleted lines is one step), then change or insert one line per step, top to bottom. Every step is a small
- * change, so an animation between consecutive steps never sends text far away.
+ * change, so an animation between consecutive steps never sends text far away. A run of lines that only change
+ * their leading tabs (nothing typed between them) is one step, so the lines can glide together.
  *
  * With `openLines`, a new line is first opened empty and then filled, as a person types it: otherwise typing it
  * character by character would push the line below sideways until the newline arrives.
@@ -78,6 +95,8 @@ export function alignLines(a, b) {
  * @example editSteps("person\n\tname Bob\n\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston")
  * // ["person\n\tage 24", "people\n\tage 24", "people\n\tbob\n\tage 24", "people\n\tbob\n\t\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston"]
  * @example editSteps("a", "a") // []
+ * @example editSteps("people\n\tbob\n\t\tage 24\n\tbob", "bob\n\tage 24\nbob\n\tage 25", true)
+ * // ["\tbob\n\t\tage 24\n\tbob", "bob\n\tage 24\nbob", "bob\n\tage 24\nbob\n", "bob\n\tage 24\nbob\n\tage 25"]
  */
 export function editSteps(from, to, openLines = false) {
   if (from === to) return [];
@@ -100,14 +119,23 @@ export function editSteps(from, to, openLines = false) {
     else steps.push(current.join("\n"));
     lastWasDelete = true;
   }
-  // Pass 2: changes and insertions, top to bottom, one line per step.
+  // Pass 2: changes and insertions, top to bottom, one line per step (a run of reindents is one step).
   pos = 0;
+  let lastWasReindent = false;
   for (const op of ops) {
     if (op.op === "delete") continue;
     if (op.op === "keep") {
       pos++;
       continue;
     }
+    if (op.op === "change" && reindentOnly(current[pos], b[op.b])) {
+      current[pos++] = b[op.b];
+      if (lastWasReindent) steps[steps.length - 1] = current.join("\n");
+      else steps.push(current.join("\n"));
+      lastWasReindent = true;
+      continue;
+    }
+    lastWasReindent = false;
     if (op.op === "change") current[pos++] = b[op.b];
     else if (openLines && b[op.b] !== "") {
       current.splice(pos, 0, "");
@@ -120,22 +148,6 @@ export function editSteps(from, to, openLines = false) {
   return steps;
 }
 
-/**
- * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
- * no line, and "move" does when they share no word (nothing would carry over, so erasing and writing from
- * scratch reads better than a crossfade). "edit" and "type" become "move" when the code only moves around.
- *
- * @param {string} mode - Requested mode: edit | type | retype | move | snap
- * @param {string} from - Old text
- * @param {string} to - New text
- * @returns {string}
- *
- * @example effectiveMode("edit", "hello world", "name Bob Smith") // "retype"
- * @example effectiveMode("edit", "person\n\tage 24", "people\n\t\tage 24") // "edit"
- * @example effectiveMode("edit", "server\n\thost a\n\tport 1", "server\thost a\tport 1") // "move"
- * @example effectiveMode("move", "bob\n\tage 24", "cube\n\tcolor red") // "retype"
- * @example effectiveMode("move", "cube\n\tcolor red", "cube\tcolor red") // "move"
- */
 /**
  * Pure function. True when two texts hold the same words and differ only in tabs, spaces and line breaks:
  * the code just moves around. Words on a commented line (a space after the leading tabs) count as different
@@ -162,6 +174,22 @@ export function onlyMoves(from, to) {
   return JSON.stringify(words(from)) === JSON.stringify(words(to));
 }
 
+/**
+ * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
+ * no line, and "move" does when they share no word (nothing would carry over, so erasing and writing from
+ * scratch reads better than a crossfade). "edit" and "type" become "move" when the code only moves around.
+ *
+ * @param {string} mode - Requested mode: edit | type | retype | move | snap
+ * @param {string} from - Old text
+ * @param {string} to - New text
+ * @returns {string}
+ *
+ * @example effectiveMode("edit", "hello world", "name Bob Smith") // "retype"
+ * @example effectiveMode("edit", "person\n\tage 24", "people\n\t\tage 24") // "edit"
+ * @example effectiveMode("edit", "server\n\thost a\n\tport 1", "server\thost a\tport 1") // "move"
+ * @example effectiveMode("move", "bob\n\tage 24", "cube\n\tcolor red") // "retype"
+ * @example effectiveMode("move", "cube\n\tcolor red", "cube\tcolor red") // "move"
+ */
 export function effectiveMode(mode, from, to) {
   if (!from.trim() || !to.trim()) return mode;
   if (mode === "move") {
