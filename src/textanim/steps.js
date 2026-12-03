@@ -66,15 +66,20 @@ export function alignLines(a, b) {
  * changes or inserts one line. Consecutive deletions are one step. Every step is a small change, so an
  * animation between consecutive steps never sends text far away.
  *
+ * With `openLines`, a new line is first opened empty and then filled, as a person types it: otherwise typing it
+ * character by character would push the line below sideways until the newline arrives.
+ *
  * @param {string} from - Old text
  * @param {string} to - New text
+ * @param {boolean} [openLines=false] - Insert each new line as an empty line first (for typing)
  * @returns {string[]} Intermediate texts, ending with `to` ([] if equal)
  *
+ * @example editSteps("cube", " note\ncube", true) // ["\ncube", " note\ncube"]
  * @example editSteps("person\n\tname Bob\n\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston")
  * // ["people\n\tname Bob\n\tage 24", "people\n\tage 24", "people\n\tbob\n\tage 24", "people\n\tbob\n\t\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston"]
  * @example editSteps("a", "a") // []
  */
-export function editSteps(from, to) {
+export function editSteps(from, to, openLines = false) {
   if (from === to) return [];
   const a = from.split("\n"), b = to.split("\n");
   const current = [...a];
@@ -95,7 +100,11 @@ export function editSteps(from, to) {
       continue;
     }
     if (op.op === "change") current[pos++] = b[op.b];
-    else current.splice(pos++, 0, b[op.b]);
+    else if (openLines && b[op.b] !== "") {
+      current.splice(pos, 0, "");
+      steps.push(current.join("\n"));
+      current[pos++] = b[op.b];
+    } else current.splice(pos++, 0, b[op.b]);
     steps.push(current.join("\n"));
     lastWasDelete = false;
   }

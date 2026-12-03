@@ -170,7 +170,7 @@
         if (!(await typeTo(target, Math.min(maxTypeMs, target.length * (1000 / typeCharsPerSecond)), gen))) return;
         onsettle(target);
       } else {
-        const steps = editSteps(shown.code, target);
+        const steps = editSteps(shown.code, target, how === "type");
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
         const typedChars = steps.reduce((n, text, i) => n + typingFrames(i ? steps[i - 1] : shown.code, text).length, 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
