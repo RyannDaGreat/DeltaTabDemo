@@ -19,7 +19,7 @@
   let settledText = $state(text);
   let result = $derived(parseResult(settledText));
   let lastGood = $state(parseResult(""));
-  let showSpaces = $state(false);
+  let showSpaces = $state(true);
   let splitL = $state([0.5]);
   let splitS = $state([0.5]);
 
@@ -32,7 +32,15 @@
   $effect(() => {
     if (!result.error) lastGood = result;
   });
+
+  function onkeydown(event) {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    onback();
+  }
 </script>
+
+<svelte:window {onkeydown} />
 
 <div class="play">
   <header>
