@@ -10,9 +10,11 @@
  A dragged split stays until a slide on the way sets split or lsplit.
    split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
    lsplit      left column top/bottom boundary, 0 to 1. 1 hides the 3D scene.
-   anim        edit, type, retype or move. How the dtab text changes into this slide.
+   anim        edit, type, restructure, retype or move. How the dtab text changes into this slide.
                edit: like a person editing. Deleted lines go first, then new and changed lines are typed,
                top to bottom. type: the same, but deletions are backspaced too.
+               restructure: edit in the order that keeps the meaning: new lines first, then changed lines,
+               then deletions (vertical to horizontal: paths are typed in before the header lines go).
                retype: erase everything, then type from scratch. edit and type become retype by
                themselves when the old and new text share no line, and move does when they share no word.
                move: one morph of the whole text (use when the point is that the same tokens rearrange).
@@ -607,9 +609,58 @@ appendix
 			shopping
 				, milk
 	,
+		section Vertical or horizontal
+		title All vertical
+		tabs show
+		json expanded
+		note Every key is written once, and the indentation draws the tree. But a line like y 1.5 means nothing on its own.
+		dtab dtab
+			scene
+				camera
+					fov 60
+					position
+						x 0
+						y 1.5
+						z 4
+				light
+					color white
+					intensity 2
+	,
+		title All horizontal
+		anim restructure
+		note Every line carries its whole path, so each line stands alone: you can grep it, sort it, or delete it without touching its neighbors. The cost is repetition.
+		dtab dtab
+			scene	camera	fov 60
+			scene	camera	position	x 0
+			scene	camera	position	y 1.5
+			scene	camera	position	z 4
+			scene	light	color white
+			scene	light	intensity 2
+	,
+		title Usually, somewhere between
+		note Stack the branches, fold the small leaves onto one line. The JSON is the same every time.
+		dtab dtab
+			scene
+				camera
+					fov 60
+					position	x 0	y 1.5	z 4
+				light	color white	intensity 2
+	,
+		title One line, one change
+		note A horizontal line is a complete delta. Added at the end of the file, or in a second file, it changes one value and nothing else.
+		dtab dtab
+			scene
+				camera
+					fov 60
+					position	x 0	y 1.5	z 4
+				light	color white	intensity 2
+			scene	camera	position	y 3
+	,
 		section The trade
 		title The trade
+		anim edit
 		split 1
+		tabs hide
 		note Few rules, and what they cost.
 		dtab dtab
 			better
