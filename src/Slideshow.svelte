@@ -1,7 +1,7 @@
 <!--
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
-  Escape: overview of all slides by section.
+  Escape: overview of all slides by section. Shift+Left/Right: previous/next slide with no animation at all.
   Hovering the top bar shows controls. Left: view all slides (as Escape), enter playground (as e). Right
   (ViewControls, shared with the playground): previous / next slide, show cube,
   show spaces, show tabs, GitHub. A ticked box overrides the deck from then on; show cube acts like dragging the split.
@@ -67,6 +67,7 @@
   let mode = $state("edit"); // how the dtab pane animates the current step
   let overviewOpen = $state(false);
   let origin = $state("50% 50%"); // the deck recedes toward / returns from this point (the picked card)
+  let flicking = $state(false); // the last move was a Shift+arrow flick: panes, zoom and scene change at once
   let jsonMode = $state("move"); // the JSON follows dtab's steps with short morphs, or erases and retypes with it
   // The JSON layout (compact/expanded) switches only when the dtab text has reached the slide, like zoom.
   let jsonCompact = $state(start.settings.json === "compact");
@@ -116,6 +117,7 @@
     const [first, last] = partRange(slides, slide.part);
     const next = Math.min(last, Math.max(first, to));
     if (next === index) return;
+    flicking = false;
     // Going back replays the transition of the slide we leave, in reverse; typing backwards would be slow, so it becomes edit.
     const anim = next > index ? slides[next].settings.anim : slides[index].settings.anim;
     mode = next > index ? anim : anim === "type" ? "edit" : anim;
@@ -128,16 +130,27 @@
     tweenSplits(toL, toS);
   }
 
-  /** Command (sets index, mode). Jumps straight to slide `to`, no text animation (used by the overview). */
-  function jump(to) {
+  /**
+   * Command (sets index, mode, flicking, splits). Jumps straight to slide `to`, no text animation (used by the
+   * overview). `instant` also skips every other animation: panes, zoom, scroll and the 3D scene (Shift+arrows).
+   */
+  function jump(to, instant = false) {
     if (to === index) return;
+    flicking = instant;
     mode = "snap";
     jsonMode = "snap";
     const otherPart = slides[to].part !== slide.part; // a new part starts from its own settings
     const toL = otherPart || crossesSetting(slides, index, to, "split") ? slides[to].settings.split : splitL[0];
     const toS = otherPart || crossesSetting(slides, index, to, "lsplit") ? slides[to].settings.lsplit : splitS[0];
     index = to;
-    tweenSplits(toL, toS);
+    if (instant) (splitL = [toL]), (splitS = [toS]);
+    else tweenSplits(toL, toS);
+  }
+
+  /** Command (calls jump). Flicks `step` slides along this part, with no animation at all. */
+  function flick(step) {
+    const [first, last] = partRange(slides, slide.part);
+    jump(Math.min(last, Math.max(first, index + step)), true);
   }
 
   /** Command (sets origin, overviewOpen). Opens the overview of all slides, zooming out from the middle. */
@@ -153,6 +166,11 @@
 
   function onkeydown(event) {
     if (overviewOpen || event.metaKey || event.ctrlKey || event.altKey) return;
+    const flicks = { ArrowRight: 1, ArrowLeft: -1 }; // Shift+arrow: straight to the next or previous slide, no animation
+    if (event.shiftKey && flicks[event.key]) {
+      event.preventDefault();
+      return flick(flicks[event.key]);
+    }
     const actions = {
       ArrowRight: () => go(index + 1),
       PageDown: () => go(index + 1),
@@ -197,7 +215,7 @@
   </header>
 
   <main>
-    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS} previewLabel={previewLang.toUpperCase()}>
+    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={flicking ? 0 : TRANSITION_MS} previewLabel={previewLang.toUpperCase()}>
       {#snippet dtab()}
         <AnimatedCode
           code={slide.dtab}
@@ -206,14 +224,14 @@
           zoom={slide.settings.zoom}
           {showTabs}
           {showSpaces}
-          durationMs={TRANSITION_MS}
+          durationMs={flicking ? 0 : TRANSITION_MS}
           onsettle={onDtabSettle}
           {meaning}
           scrollTo={slide.scrollLine}
         />
       {/snippet}
       {#snippet json()}
-        <AnimatedCode code={jsonText} lang={previewLang} mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
+        <AnimatedCode code={jsonText} lang={previewLang} mode={jsonMode} zoom={jsonZoom} durationMs={flicking ? 0 : JSON_MORPH_MS} dim={!!result.error} />
       {/snippet}
     </Panels>
   </main>

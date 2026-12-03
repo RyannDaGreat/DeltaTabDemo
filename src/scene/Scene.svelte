@@ -167,7 +167,7 @@
     renderer.setAnimationLoop(() => {
       if (!active) return; // hidden: skip the frame entirely
       const now = performance.now();
-      const t = easeInOut((now - startTime) / durationMs);
+      const t = durationMs > 0 ? easeInOut((now - startTime) / durationMs) : 1; // 0: change at once (a flick)
       shown = blendCubes(from, target.cubes, t);
       apply(shown, now);
       stepParticles(particles, scene, (now - lastNow) / 1000);
