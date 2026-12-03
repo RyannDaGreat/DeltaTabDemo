@@ -229,6 +229,46 @@ slides
 			cube	position	y 2
 			cube	position	z 4
 	,
+		title Wrap after the path
+		note x, y and z go on the next line, one tab in: deeper lines belong to the last key above them.
+		dtab dtab
+			cube	position
+				x 3		y 2		z 4
+	,
+		title Any tab can be a line break
+		note Between two siblings, a tab and a line break mean the same thing.
+		dtab dtab
+			cube	position
+				x 3
+				y 2		z 4
+	,
+		title One per line
+		note Each coordinate on its own line.
+		dtab dtab
+			cube	position
+				x 3
+				y 2
+				z 4
+	,
+		title Everything vertical
+		note Every key on its own line. Still the same JSON.
+		dtab dtab
+			cube
+				position
+					x 3
+					y 2
+					z 4
+	,
+		title Or come back later
+		note Repeat the path to add to it later: deltas merge. Every form in this section is the same data.
+		anim restructure
+		dtab dtab
+			cube
+				position
+					x 3
+					y 2
+			cube	position	z 4
+	,
 		section Commas and lists
 		title Commas write to several keys
 		note bob,billy means: do this under bob, and under billy.
