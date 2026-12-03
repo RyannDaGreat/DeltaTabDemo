@@ -54,19 +54,37 @@ export function settingValue(key, value, where) {
  * (a slide's `section` starts a new one; later slides stay in it).
  *
  * @param {string} text - Contents of deck.dtab
- * @returns {{title: string, note: string, dtab: string, section: string, settings: object, sets: string[]}[]}
+ * The optional `appendix` list has the same format; its slides follow the main ones, marked part "appendix".
+ *
+ * @returns {{title: string, note: string, dtab: string, section: string, settings: object, sets: string[], part: string, number: number}[]}
  *
  * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3").map(s => [s.dtab, s.settings.split, s.sets]) // [["name Bob", 0.5, []], ["name Bob", 0.3, ["split"]]]
  */
 export function parseDeck(text) {
   const deck = dtab.parse(text);
   if (!Array.isArray(deck.slides)) throw new Error("deck: needs a `slides` list (lines of `,` entries)");
-  let settings = { ...DEFAULT_SETTINGS };
-  for (const [key, value] of Object.entries(deck.defaults || {})) settings[key] = settingValue(key, value, "defaults");
+  if (deck.appendix !== undefined && !Array.isArray(deck.appendix)) throw new Error("deck: `appendix` must be a list like `slides`");
+  const defaults = { ...DEFAULT_SETTINGS };
+  for (const [key, value] of Object.entries(deck.defaults || {})) defaults[key] = settingValue(key, value, "defaults");
+  return [...parsePart(deck.slides, "main", defaults), ...parsePart(deck.appendix || [], "appendix", defaults)];
+}
+
+/**
+ * Pure function. Parses one list of slides (the main talk or the appendix); each starts from the defaults.
+ *
+ * @param {object[]} list - Raw slides from the deck's dtab
+ * @param {string} part - "main" or "appendix"
+ * @param {object} defaults - Settings in effect before the first slide
+ * @returns {object[]} Slides as parseDeck describes, each with its part and its 1-based number in it
+ *
+ * @example parsePart([{title: "A", dtab: "x 1"}, {title: "B"}], "appendix", DEFAULT_SETTINGS).map(s => [s.part, s.number, s.dtab]) // [["appendix", 1, "x 1"], ["appendix", 2, "x 1"]]
+ */
+export function parsePart(list, part, defaults) {
+  let settings = defaults;
   let code = "";
   let section = "";
-  return deck.slides.map((slide, i) => {
-    const where = `slide ${i + 1}`;
+  return list.map((slide, i) => {
+    const where = (part === "main" ? "slide " : "appendix slide ") + (i + 1);
     const sets = [];
     for (const [key, value] of Object.entries(slide)) {
       if (PER_SLIDE.has(key)) continue;
@@ -76,8 +94,21 @@ export function parseDeck(text) {
     }
     if ("dtab" in slide) code = slide.dtab;
     if ("section" in slide) section = slide.section;
-    return { title: slide.title || "", note: slide.note || "", dtab: code, section, settings, sets };
+    return { title: slide.title || "", note: slide.note || "", dtab: code, section, settings, sets, part, number: i + 1 };
   });
+}
+
+/**
+ * Pure function. First and last deck index of a part.
+ *
+ * @param {{part: string}[]} slides - Parsed deck
+ * @param {string} part - "main" or "appendix"
+ * @returns {[number, number]}
+ *
+ * @example partRange([{part: "main"}, {part: "main"}, {part: "appendix"}], "appendix") // [2, 2]
+ */
+export function partRange(slides, part) {
+  return [slides.findIndex((s) => s.part === part), slides.findLastIndex((s) => s.part === part)];
 }
 
 /**

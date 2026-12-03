@@ -2,12 +2,13 @@
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
   Escape: overview of all slides by section.
-  The slide number lives in the URL hash (#/3), so a reload (or a deck hot-reload) stays on the slide.
+  The slide number lives in the URL hash (#/3, or #/a2 for the appendix), so a reload (or a deck hot-reload) stays on the slide.
+  Arrows stay within the current part (main talk or appendix); the overview (Escape) switches between them.
 -->
 <script>
   import { fade } from "svelte/transition";
   import deckText from "./deck.dtab?raw";
-  import { parseDeck, crossesSetting } from "./deck.js";
+  import { parseDeck, crossesSetting, partRange } from "./deck.js";
   import { parseResult } from "./parse.js";
   import { prettyJson } from "./prettyjson.js";
   import { effectiveMode } from "./textanim/steps.js";
@@ -23,10 +24,17 @@
   const COMPACT_JSON_WIDTH = 44; // columns a one-line container may use in compact JSON
 
   const slides = parseDeck(deckText);
-  const indexFromHash = () => Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.replace("#/", ""), 10) || 1) - 1));
+  /** Query (reads location.hash). Deck index named by the hash: #/3 is main slide 3, #/a2 appendix slide 2. */
+  const indexFromHash = () => {
+    const [, appendix, number] = location.hash.match(/^#\/(a?)(\d+)/) || [, "", "1"];
+    const [first, last] = partRange(slides, appendix ? "appendix" : "main");
+    if (first < 0) return 0;
+    return Math.min(last, first + Math.max(0, parseInt(number, 10) - 1));
+  };
 
   let index = $state(indexFromHash());
   let slide = $derived(slides[index]);
+  let partSize = $derived(slides.filter((s) => s.part === slide.part).length);
   let settled = $state(slides[indexFromHash()].dtab);
   let result = $derived(parseResult(settled));
   let lastGood = $state(parseResult(slides[indexFromHash()].dtab)); // last error-free parse; error slides keep it
@@ -55,7 +63,7 @@
 
 
   $effect(() => {
-    history.replaceState(null, "", `#/${index + 1}`);
+    history.replaceState(null, "", `#/${slide.part === "appendix" ? "a" : ""}${slide.number}`);
   });
 
   /** Command (animates the split state). Tweens both boundaries to the slide's settings. */
@@ -72,7 +80,8 @@
   }
 
   function go(to) {
-    const next = Math.min(slides.length - 1, Math.max(0, to));
+    const [first, last] = partRange(slides, slide.part);
+    const next = Math.min(last, Math.max(first, to));
     if (next === index) return;
     // Going back replays the transition of the slide we leave, in reverse; typing backwards would be slow, so it becomes edit.
     const anim = next > index ? slides[next].settings.anim : slides[index].settings.anim;
@@ -90,8 +99,9 @@
     if (to === index) return;
     mode = "snap";
     jsonMode = "snap";
-    const toL = crossesSetting(slides, index, to, "split") ? slides[to].settings.split : splitL[0];
-    const toS = crossesSetting(slides, index, to, "lsplit") ? slides[to].settings.lsplit : splitS[0];
+    const otherPart = slides[to].part !== slide.part; // a new part starts from its own settings
+    const toL = otherPart || crossesSetting(slides, index, to, "split") ? slides[to].settings.split : splitL[0];
+    const toS = otherPart || crossesSetting(slides, index, to, "lsplit") ? slides[to].settings.lsplit : splitS[0];
     index = to;
     tweenSplits(toL, toS);
   }
@@ -104,8 +114,8 @@
       " ": () => go(index + 1),
       ArrowLeft: () => go(index - 1),
       PageUp: () => go(index - 1),
-      Home: () => go(0),
-      End: () => go(slides.length - 1),
+      Home: () => go(partRange(slides, slide.part)[0]),
+      End: () => go(partRange(slides, slide.part)[1]),
       n: () => (showNotes = !showNotes),
       e: () => onplay(slide.dtab),
       f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
@@ -153,7 +163,7 @@
     <span class="note" class:off={!showNotes}>
       {#key slide.note}<span in:fade={{ duration: TRANSITION_MS }}>{slide.note}</span>{/key}
     </span>
-    <span class="count">{index + 1} / {slides.length}</span>
+    <span class="count">{slide.part === "appendix" ? "Appendix " : ""}{slide.number} / {partSize}</span>
   </footer>
 </div>
 
