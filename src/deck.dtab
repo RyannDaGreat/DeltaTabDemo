@@ -508,7 +508,7 @@ slides
 			list
 				, first	 a lone comma appends
 			code js
-				deeper lines under a string are its text
+				console.log("deeper lines are its text")
 	,
 		title Use it
 		note pip install dtab, npm install deltatab, plus Vim and VS Code. github.com/RyannDaGreat/dtab
