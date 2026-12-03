@@ -1,0 +1,9 @@
+[submodule "repos/Lab-In-A-Cube"]
+	path = repos/Lab-In-A-Cube
+	url = https://github.com/RyannDaGreat/Lab-In-A-Cube.git
+[submodule "repos/dtab"]
+	path = repos/dtab
+	url = https://github.com/RyannDaGreat/dtab.git
+[submodule "repos/SvelteLib"]
+	path = repos/SvelteLib
+	url = https://github.com/RyannDaGreat/SvelteLib.git
