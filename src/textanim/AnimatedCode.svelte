@@ -10,7 +10,8 @@
   mode "type":   the same steps, deletions backspaced too.
   mode "restructure": edit in the order that keeps the meaning: editSteps (deletions first or last) or its mirror,
                  whichever leaves the fewest in-between texts meaning something else (needs the `meaning` prop).
-  mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
+  mode "retype": typewriter-erase back to the start both texts share (often nothing), then type the rest
+                 (for unrelated texts: cube1 then cube1 with more lines keeps cube1).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
   mode "snap":   no animation (jumps from the slide overview).
   cursor:        a big deletion is drag-selected, then deleted at once; a block of lines commented or
@@ -275,8 +276,9 @@
         onsettle(target);
         await wait(durationMs);
       } else if (how === "retype") {
-        const eraseMs = Math.min(maxEraseMs, shown.code.length * (500 / typeCharsPerSecond));
-        if (!(await typeTo("", eraseMs, gen))) return;
+        const kept = target.slice(0, editHunk(shown.code, target).start); // a person keeps what already matches
+        const eraseMs = Math.min(maxEraseMs, (shown.code.length - kept.length) * (500 / typeCharsPerSecond));
+        if (!(await typeTo(kept, eraseMs, gen))) return;
         onsettle(target); // panes that follow (the JSON) write their new text while this one types
         if (!(await typeTo(target, Math.min(maxTypeMs, target.length * (1000 / typeCharsPerSecond)), gen))) return;
         onsettle(target);
