@@ -25,7 +25,7 @@
   import "shiki-magic-move/dist/style.css";
   import { getHighlighter, dtabTokens } from "./highlighter.js";
   import { THEME, COLORS } from "./theme.js";
-  import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
+  import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection, exactOffsets } from "./tokens.js";
   import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
   import { editSteps, mirroredSteps, brokenSteps, effectiveMode, onlyMoves } from "./steps.js";
   import { firstChangedLine, followScroll, clampScroll } from "./fit.js";
@@ -82,7 +82,8 @@
   /** Query (reads the highlighter). Keyed tokens for a text. */
   function keyed(text) {
     const result = lang === "dtab" ? dtabTokens(highlighter, text) : highlighter.codeToTokens(text, { lang, theme: THEME.name });
-    return { ...toKeyedTokens(text, result.tokens, lang), bg: "transparent", fg: result.fg };
+    const info = toKeyedTokens(text, result.tokens, lang);
+    return { ...info, tokens: exactOffsets(info.tokens), bg: "transparent", fg: result.fg };
   }
 
   /** Pure function. Display tokens: JSON key recoloring, optional caret, whitespace marking. */
@@ -297,7 +298,12 @@
         // New and rewritten lines are typed, as a person would. In edit mode a deleted line is selected and glides away.
         // Code that only moves (a run of reindents) glides in either mode, over a full transition.
         const moves = steps.map((text, i) => onlyMoves(before(i), text));
-        const typed = steps.map((text, i) => !moves[i] && (how === "type" || lineCount(text) >= lineCount(before(i))));
+        // Opening an empty line pushes the text below down: it glides there (a morph), then the line is typed.
+        const opens = steps.map((text, i) => {
+          const { removed, added } = editHunk(before(i), text);
+          return !removed && /^\n+$/.test(added);
+        });
+        const typed = steps.map((text, i) => !moves[i] && !opens[i] && (how === "type" || lineCount(text) >= lineCount(before(i))));
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
         const typedChars = steps.reduce((n, text, i) => n + (typed[i] ? typingFrames(before(i), text).length : 0), 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));

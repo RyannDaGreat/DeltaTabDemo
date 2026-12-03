@@ -200,3 +200,22 @@ export function colorRanges(lines) {
   }
   return ranges;
 }
+
+/**
+ * Pure function. Tokens with each offset recomputed from the contents: a token starts where the previous one ended.
+ * shiki-magic-move's toKeyedTokens gives an empty line's line break the offset of the next line's first token, and its
+ * key matching goes by offset, so a new empty line made every word after it fade out and back in instead of gliding.
+ *
+ * @param {{content: string, offset: number}[]} tokens - Keyed tokens, line breaks included, spelling the text in order
+ * @returns {{content: string, offset: number}[]}
+ *
+ * @example exactOffsets([{content: "\n", offset: 1}, {content: "cube", offset: 1}]).map((t) => t.offset) // [0, 1]
+ */
+export function exactOffsets(tokens) {
+  let offset = 0;
+  return tokens.map((token) => {
+    const at = offset;
+    offset += token.content.length;
+    return { ...token, offset: at };
+  });
+}
