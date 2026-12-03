@@ -9,7 +9,7 @@
   import Scene from "./scene/Scene.svelte";
   import SplitPane from "./lib/SplitPane.svelte";
 
-  let { split = $bindable([0.5]), lsplit = $bindable([0.5]), data, error = null, durationMs = 500, dtab, json } = $props();
+  let { split = $bindable([0.5]), lsplit = $bindable([0.5]), data, error = null, durationMs = 500, previewLabel = "JSON", dtab, json } = $props();
 
   const SCENE_HIDDEN = 0.999;
 </script>
@@ -30,12 +30,12 @@
         {/snippet}
       </SplitPane>
     {:else}
-      <span class="label">JSON</span>
+      <span class="label">{previewLabel}</span>
       {@render json()}
       {#if error}
         <div class="error" transition:fade={{ duration: durationMs / 2 }}>
           {error}
-          <span class="error-hint">The JSON shows the last version without an error.</span>
+          <span class="error-hint">The {previewLabel} shows the last version without an error.</span>
         </div>
       {/if}
     {/if}

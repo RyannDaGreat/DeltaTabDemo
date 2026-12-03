@@ -5,7 +5,7 @@ import { markWhitespace } from "./tokens.js";
 import { toKeyedTokens } from "shiki-magic-move/core";
 
 /** Languages the dtab grammar may embed in multiline strings, loaded up front so highlighting stays synchronous. */
-const EMBEDDED_LANGS = ["json", "javascript", "python", "sql", "shellscript", "typescript", "yaml", "css", "html", "markdown"];
+const EMBEDDED_LANGS = ["json", "javascript", "python", "sql", "shellscript", "typescript", "yaml", "toml", "css", "html", "markdown"];
 
 let highlighterPromise;
 

@@ -10,7 +10,7 @@
   import deckText from "./deck.dtab?raw";
   import { parseDeck, crossesSetting, partRange } from "./deck.js";
   import { parseResult } from "./parse.js";
-  import { prettyJson } from "./prettyjson.js";
+  import { previewText } from "./preview.js";
   import { effectiveMode } from "./textanim/steps.js";
   import { easeInOut } from "./scene/state.js";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
@@ -54,7 +54,8 @@
   // The JSON layout (compact/expanded) switches only when the dtab text has reached the slide, like zoom.
   let jsonCompact = $state(slides[indexFromHash()].settings.json === "compact");
   let jsonZoom = $state(slides[indexFromHash()].settings.jsonzoom);
-  let jsonText = $derived(prettyJson(lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0));
+  let previewLang = $state(slides[indexFromHash()].settings.preview); // switches with layout and zoom
+  let jsonText = $derived(previewText(previewLang, lastGood.text, lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0));
 
   /** Command (sets settled and lastGood; at the slide's final text also the JSON layout and zoom). Called by the dtab pane each time a step of text is in place. */
   function onDtabSettle(text) {
@@ -63,6 +64,8 @@
     if (!parsed.error) lastGood = parsed;
     settled = text;
     if (text !== slide.dtab) return;
+    if (previewLang !== slide.settings.preview) jsonMode = "retype"; // a new language shares nothing with the old
+    previewLang = slide.settings.preview;
     jsonCompact = slide.settings.json === "compact";
     jsonZoom = slide.settings.jsonzoom;
   }
@@ -148,7 +151,7 @@
   </header>
 
   <main>
-    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS}>
+    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS} previewLabel={previewLang.toUpperCase()}>
       {#snippet dtab()}
         <AnimatedCode
           code={slide.dtab}
@@ -162,7 +165,7 @@
         />
       {/snippet}
       {#snippet json()}
-        <AnimatedCode code={jsonText} lang="json" mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
+        <AnimatedCode code={jsonText} lang={previewLang} mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
       {/snippet}
     </Panels>
   </main>

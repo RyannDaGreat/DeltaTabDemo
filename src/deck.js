@@ -13,13 +13,14 @@ export const DEFAULT_SETTINGS = {
   cursor: "on", // on: big deletions and block comments are drag-selected first, as in an editor | off
   tabs: "hide", // tab glyphs in the dtab pane: show | hide
   spaces: "hide", // space glyphs in the dtab pane: show | hide
+  preview: "json", // right pane language: json (dtab's output) | yaml | toml (for comparison)
   json: "expanded", // JSON layout: expanded (every entry on its own line) | compact (short containers on one line)
   zoom: 2, // dtab text size, times the base code size; change it only where the text changes entirely
-  jsonzoom: 1.6, // JSON text size, same unit
+  jsonzoom: 1.6, // right pane text size (any preview language), same unit
 };
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
-const CHOICES = { anim: ["edit", "type", "retype", "move"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
+const CHOICES = { anim: ["edit", "type", "retype", "move"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"] };
 const PER_SLIDE = new Set(["title", "note", "dtab", "section"]);
 
 /**

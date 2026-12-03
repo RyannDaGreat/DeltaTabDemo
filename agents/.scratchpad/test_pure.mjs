@@ -5,10 +5,11 @@ import { textExtent, firstChangedLine, followScroll, clampScroll } from "../../s
 import { prettyJson, inlineJson } from "../../src/prettyjson.js";
 import { editSteps, alignLines, pairScore, lineSimilarity, effectiveMode } from "../../src/textanim/steps.js";
 import { parseDeck, crossesSetting, settingValue, groupSections, partRange, DEFAULT_SETTINGS, parsePart } from "../../src/deck.js";
+import { nativeScalars, previewText } from "../../src/preview.js";
 import fs from "fs";
-const mods = { clampScroll, markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection, typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions, textExtent, firstChangedLine, followScroll, clampScroll, prettyJson, inlineJson, editSteps, alignLines, pairScore, lineSimilarity, effectiveMode, parseDeck, crossesSetting, settingValue, groupSections, partRange, DEFAULT_SETTINGS, parsePart };
+const mods = { nativeScalars, previewText, clampScroll, markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection, typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions, textExtent, firstChangedLine, followScroll, clampScroll, prettyJson, inlineJson, editSteps, alignLines, pairScore, lineSimilarity, effectiveMode, parseDeck, crossesSetting, settingValue, groupSections, partRange, DEFAULT_SETTINGS, parsePart };
 let fails = 0, n = 0;
-for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js", "textanim/steps.js", "deck.js"]) {
+for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js", "textanim/steps.js", "deck.js", "preview.js"]) {
   const lines = fs.readFileSync(new URL("../../src/" + f, import.meta.url), "utf8").split("\n");
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/@example (.*?)(?:\s\/\/ (.*))?$/);

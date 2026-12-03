@@ -1,0 +1,47 @@
+/*
+ * The right pane's text: the parsed dtab as JSON (dtab's own output: every leaf a string), or as YAML or TOML
+ * for comparison. YAML comes from deltatab's own toYAML (keeps comments; a leaf becomes a native number or
+ * boolean only when it would print back the same). TOML uses the same scalar rule on the data.
+ */
+import dtabTools from "deltatab-tools/tools.js";
+import { stringify as tomlStringify } from "smol-toml";
+import { prettyJson } from "./prettyjson.js";
+
+export const PREVIEW_LANGS = ["json", "yaml", "toml"];
+const YAML_INDENT = 2;
+
+/**
+ * Pure function. Leaves that print back unchanged as a number or boolean become one (deltatab toYAML's rule);
+ * all other leaves stay strings.
+ *
+ * @param {any} data - Parsed dtab (strings, objects, arrays)
+ * @returns {any}
+ *
+ * @example nativeScalars({port: "8080", debug: "false", version: "1.10", host: "0.0.0.0", x: ".5"}) // {port: 8080, debug: false, version: "1.10", host: "0.0.0.0", x: ".5"}
+ */
+export function nativeScalars(data) {
+  if (Array.isArray(data)) return data.map(nativeScalars);
+  if (data && typeof data === "object") return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, nativeScalars(v)]));
+  if (data === "true" || data === "false") return data === "true";
+  const number = Number(data);
+  return data !== "" && String(number) === data ? number : data;
+}
+
+/**
+ * Pure function. The preview text for a parsed dtab.
+ *
+ * @param {string} lang - json | yaml | toml
+ * @param {string} source - The dtab text (YAML keeps its comments)
+ * @param {any} data - Its parsed data
+ * @param {number} compactWidth - JSON only: columns a one-line container may use (0 = expanded)
+ * @returns {string}
+ *
+ * @example previewText("yaml", " note\nport 8080", {port: "8080"}, 0) // "# note\nport: 8080"
+ * @example previewText("toml", "port 8080", {port: "8080"}, 0) // "port = 8080"
+ */
+export function previewText(lang, source, data, compactWidth) {
+  if (lang === "yaml") return dtabTools.toYAML(source, { tabSize: YAML_INDENT }).trimEnd();
+  if (lang === "toml") return tomlStringify(nativeScalars(data)).trimEnd();
+  if (lang === "json") return prettyJson(data, compactWidth);
+  throw new Error(`preview: unknown language "${lang}" (use ${PREVIEW_LANGS.join(", ")})`);
+}
