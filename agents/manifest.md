@@ -152,6 +152,14 @@ error in the scene pane instead of being silently dropped.
 36. "Yeah, no, when we do YAML or something, we should be able to switch the preview language from JSON to something else like YAML and appropriately size things so that it takes up good space. We should be showing probably the same config in multiple languages. And show where dtab is nice and where it's not. I'm not sure what a good story is, come up with a good story. Don't be too verbose. Again, do your studies."
 37. "As a matter of fact, you'll find that Delta Tab even has a built-in version of its YAML thing. So we can use that for the preview engine for that." (deltatab's toYAML in tools.js; not on npm yet, so installed from GitHub as deltatab-tools.)
 38. "Oh god, the dtab branch fold into one line thing is... you could have animated that. There's no reason to animate it so lazily. Please go comb through and see where you can animate things and where you can't. We actually did a very similar animation before. When code is just moving around, it should just animate as moving around."
+39. "In some dump or git repo in CleanCode I have my personal website. It's in rp cd history probably. Can you add my cool websites recently to it, i.e. the one with SANA Sprint and this one."
+40. "It would also be good if there was a GitHub icon on this tutorial that brought you to the GitHub page for dtab. And likewise, if the dtab page had a link that brings you to this tutorial."
+41. "Are there any other recent github.io pages you think I might want to add that I made on my account?" Then: "I just confirmed. No, not really. This is it. Those are the only ones."
+42. "Open this one in my browser."
+43. "The JavaScript supporting tools: YAML should probably be an expandable accordion thing on my dtab page because honestly it's not that important. On the readme."
+44. "I see no tutorial link anywhere on here. Should probably be a tutorial link directly below the picture, or well, below the caption for the picture. Called 'View the Tutorial'."
+45. "Go push it." (the dtab repo)
+46. "There's a certain place when slide 11 goes to 12 where we finally have bobs and then unindent them, but honestly that unindentation could have been an animation."
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
