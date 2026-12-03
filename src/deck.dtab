@@ -1,51 +1,84 @@
- DeltaTab Demo deck. This file IS the slideshow. Edit it and the page hot-reloads.
+ DeltaTab talk. This file IS the slideshow. Edit it and the page hot-reloads.
  SEMANTIC BINDING: deck-format
  Format: `slides` is a list. Each `,` line starts a slide. A slide may set:
    title       short headline at the top
    note        one tiny narration line at the bottom (key n toggles it)
    dtab dtab   then the slide's dtab text, one tab deeper. Leave it out to keep the previous text.
- Settings carry forward to later slides until a slide changes them:
-   split       left/right boundary, 0 to 1
-   rsplit      right pane top/bottom boundary, 0 to 1. 1 hides the 3D scene.
-   anim        edit, type or move. How the dtab text changes into this slide.
+ Settings are deltas: they carry forward until a slide changes them, so set only what changes.
+ A dragged split stays until a slide on the way sets split or lsplit.
+   split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
+   lsplit      left column top/bottom boundary, 0 to 1. 1 hides the 3D scene.
+   anim        edit, type, retype or move. How the dtab text changes into this slide.
                edit: line by line, top to bottom, like a person editing. type: the same steps, typed.
+               retype: erase everything, then type from scratch. edit and type become retype by
+               themselves when the old and new text share no line.
                move: one morph of the whole text (use when the point is that the same tokens rearrange).
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
- json        expanded or compact. Compact keeps short dictionaries on one line.
+   json        expanded or compact. Compact keeps short dictionaries on one line.
+   zoom        dtab text size. Change it only where the text changes entirely; it applies after the edit.
+   jsonzoom    JSON text size, same rule.
  The JSON and the 3D scene are computed from the dtab text. Never write them by hand.
  A slide whose dtab has an error shows the error under the last good JSON (on purpose for error slides).
 defaults
 	split .5
-	rsplit 1
+	lsplit 1
 	anim edit
 	tabs hide
 	spaces hide
 	json expanded
+	zoom 2
+	jsonzoom 1.6
 slides
 	,
-		title DeltaTab
-		note A config language made of tabs. dtab on the left, the JSON it means on the right.
+		title This scene is a text file
+		note By the end of this talk you will be able to read every character of it.
+		lsplit .5
+		json compact
+		zoom 1.3
+		jsonzoom 1.1
+		tabs show
 		dtab dtab
-			hello world
+			 the scene
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
+			cube3	color mediumpurple	position	x -1	y -.9
+			cube4	color gold			position	x  1	y -.9
+			cube1,cube2,cube3,cube4	size	x,y,z .5
+			background sky
+	,
+		title Why another config language?
+		note JSON is noisy. YAML guesses your types. dtab: tabs make the tree, and every value is a string.
+		lsplit 1
+		json expanded
+		zoom 1.6
+		jsonzoom 1.3
+		tabs hide
+		dtab dtab
+			json braces and quotes everywhere
+			yaml guesses types: NO becomes false
+			dtab tabs make the tree, values are strings
 	,
 		title Key, space, value
-		note The first space splits the key from the value. The rest of the line is the value.
+		note The first space splits the key from the value. The rest of the line, spaces and all, is the value.
 		spaces show
+		zoom 2
+		jsonzoom 1.6
 		dtab dtab
 			name Bob Smith
 	,
-		title Every value is a string
-		note No numbers, no booleans, no null. Your program decides what 24 means.
+		title One type: string
+		note dtab has but one type: string. 555 goes to "555", 5.5 goes to "5.5". This is for simplicity. Few rules.
 		anim type
 		dtab dtab
 			name Bob Smith
-			age 24
+			room 555
+			height 5.5
 			admin true
 	,
 		title A key alone is a dictionary
+		note Nothing after the key means it holds a dictionary. Empty, for now.
 		anim edit
-		note No value means this key holds a dictionary. Empty, for now.
 		spaces hide
 		dtab dtab
 			person
@@ -60,8 +93,8 @@ slides
 				age 24
 	,
 		title Dictionaries nest
+		note The same rule again. Strings at the leaves, dictionaries everywhere else.
 		anim edit
-		note Same rule again. Strings at the leaves, dictionaries everywhere else.
 		dtab dtab
 			people
 				bob
@@ -70,8 +103,8 @@ slides
 				billy
 					age 30
 	,
-		title Why "Delta"
-		note Write people again further down. It merges into what is already there.
+		title Why "Delta": later lines merge in
+		note Write people again further down. What it says merges into what is already there.
 		anim type
 		dtab dtab
 			people
@@ -83,26 +116,26 @@ slides
 			
 			people
 				bob
-					age 25
 					pet cat
 	,
-		title Commas write to several keys
+		title Later lines win
+		note A string written again is replaced. That is a delta: a change on top of what came before.
 		anim edit
-		note bob,billy means: do this under bob and under billy.
 		dtab dtab
-			people
-				bob,billy
-					age 24
+			bob
+				age 24
+			bob
+				age 25
 	,
-		title Commas, then deltas
-		note Then billy alone gets a delta of its own.
+		title Shapes can't change
+		note Turning a string into a dictionary is an error, not a silent override. Values change, shapes don't.
 		anim type
 		dtab dtab
-			people
-				bob,billy
-					age 24
-				billy
-					pet cat
+			bob
+				age 24
+			bob
+				age
+					years 25
 	,
 		title Vertical
 		note One entry per line, every level indented.
@@ -117,7 +150,7 @@ slides
 			cube	color red
 	,
 		title Vertical
-		note The tallest way to write it, like formatted JSON.
+		note The tallest way to write it. Like formatted JSON.
 		dtab dtab
 			cube
 				position
@@ -126,48 +159,51 @@ slides
 					z 4
 	,
 		title Horizontal
-		note After a key with a space, the line stays at that level. x, y and z are siblings.
+		note After a key and its value, the next entry is a sibling. So x, y and z all land in position.
 		dtab dtab
 			cube	position	x 3	y 2	z 4
 	,
 		title Anything in between
-		note Repeat the path on each line. Repeated paths merge, so this is the same tree.
+		note Repeated paths merge into one tree. You trade width for height, line by line.
 		dtab dtab
 			cube	position	x 3
 			cube	position	y 2
 			cube	position	z 4
 	,
-		title Or mix them
-		note You trade width for height, line by line.
+		title Commas write to several keys
+		note bob,billy means: do this under bob, and under billy.
+		anim edit
 		dtab dtab
-			cube	position
-				x 3	y 2	z 4
+			people
+				bob,billy
+					age 24
 	,
-		title Same tree, two shapes
-		note Vertical...
+		title Lists
+		note A lone comma appends an entry. A dictionary of only comma entries becomes a list.
 		dtab dtab
-			cube
-				color red
-				position
-					x 3
-					y 2
-					z 4
+			shopping
+				, eggs
+				, milk
+				, bread
 	,
-		title Same tree, two shapes
-		note ...and horizontal.
+		title Errors are loud
+		note Named keys and comma entries can't share a dictionary. Is it a list or a dictionary? dtab won't guess.
+		anim type
 		dtab dtab
-			cube	color red
-			cube	position	x 3	y 2	z 4
+			shopping
+				, eggs
+				, milk
+				first bread
 	,
 		title Comments
+		note Watch the key color as its letters are deleted.
 		anim edit
-		note Watch the key color. Delete its letters and see what is left.
 		spaces show
 		dtab dtab
 			cube	color red
 	,
 		title An empty key is a comment
-		note Only " red" is left. An entry that starts with a space is a comment.
+		note Only " red" is left. An entry that starts with a space is a comment. No new symbol needed.
 		anim type
 		dtab dtab
 			cube	 red
@@ -177,19 +213,19 @@ slides
 		dtab dtab
 			 our hero
 			cube	 main	color red	 warm
-			cube	position	x 3	y 2	z 4
 	,
 		title Strings can hold code
-		anim edit
 		note click is just a string. Here it is one line of JavaScript.
+		anim edit
 		spaces hide
 		dtab dtab
 			cube	color red
 			cube	click cube.spin()
 	,
 		title Multiline strings
+		note A string can't have children, so deeper lines can only be its text. This is also how a value holds a tab.
 		split .42
-		note Lines under a string become its text. A string has no children, so deeper lines can only be text.
+		jsonzoom 1
 		dtab dtab
 			cube	color red
 			cube	click js
@@ -198,7 +234,7 @@ slides
 				cube.makeNoise()
 	,
 		title The tag is for your editor
-		note js, python, bash: the JSON stays the same. Only the highlighting changes.
+		note js or python: the JSON is identical. Only the highlighting changes. The tag is not data.
 		dtab dtab
 			cube	color red
 			cube	click python
@@ -206,17 +242,8 @@ slides
 				await cube.sleep(0.5)
 				cube.makeNoise()
 	,
-		title The tag is for your editor
-		note The tag is not data.
-		dtab dtab
-			cube	color red
-			cube	click bash
-				cube.emitParticles()
-				await cube.sleep(0.5)
-				cube.makeNoise()
-	,
 		title Any language
-		note Each block highlights in its own language. Inside, tabs are kept as text.
+		note Each block highlights in its own language.
 		dtab dtab
 			cube	color red
 			cube	click js
@@ -230,42 +257,17 @@ slides
 				SELECT color FROM cubes
 				WHERE size > 1
 	,
-		title Lists
-		anim edit
-		split .5
-		note A lone comma appends a new entry. Only comma keys: it becomes a list.
-		dtab dtab
-			shopping
-				, eggs
-				, milk
-				, bread
-	,
-		title Errors are loud
-		note Named keys and comma keys can't share a dictionary. Is it a list or a dictionary?
-		anim type
-		dtab dtab
-			shopping
-				, eggs
-				, milk
-				first bread
-	,
-		title Errors are loud
-		note A string can't turn into a dictionary. Changing a value's type is an error, never a silent override.
-		anim edit
-		dtab dtab
-			cube	color red
-			cube	color	r 1
-	,
 		title Let's make it physical
-		anim edit
-		note Same text. Now a 3D scene reads the same JSON.
-		rsplit .45
+		note Now a 3D scene reads the same JSON. Each top-level dictionary is a cube.
+		split .5
+		lsplit .5
 		json compact
+		zoom 1.5
+		jsonzoom 1.3
 		dtab dtab
 			cube1
 	,
 		title Color
-		anim type
 		note Any CSS color name.
 		anim type
 		dtab dtab
@@ -283,91 +285,92 @@ slides
 			cube1	position	x 1	y .5
 			cube1	rotation	x 30	y 45
 	,
-		title Wireframe
-		note Still a string, "true". The scene decides what it means.
-		dtab dtab
-			cube1	color tomato
-			cube1	position	x 1	y .5
-			cube1	rotation	x 30	y 45
-			cube1	wireframe true
-	,
 		title Click it
+		note dtab only hands over strings. This app chooses to run click as JavaScript.
 		anim edit
-		note The click text runs as JavaScript. Try it.
 		dtab dtab
 			cube1	color tomato
 			cube1	position	x 1	y .5
 			cube1	rotation	x 30	y 45
 			cube1	click js
 				cube.emitParticles()
-				await cube.sleep(0.5)
 				cube.makeNoise()
 				cube.spin()
 	,
-		title Another cube
-		note Back to basics. One line per cube.
+		title Four cubes
+		note One line per cube.
+		zoom 1.3
+		jsonzoom 1.1
 		dtab dtab
-			cube1	color tomato	position	x -1
-			cube2	color seagreen	position	x 1
+			cube1	color tomato	position	x -1	y .7
+			cube2	color seagreen	position	x 1	y .7
+			cube3	color mediumpurple	position	x -1	y -.9
+			cube4	color gold	position	x 1	y -.9
 	,
-		title More cubes
+		title Line it up
+		note Stylistically, I like it like this. Extra tabs are free. Extra spaces are kept: x  1 is the string " 1".
+		dtab dtab
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
+			cube3	color mediumpurple	position	x -1	y -.9
+			cube4	color gold			position	x  1	y -.9
+	,
+		title Commas fan out
+		note One line, twelve values: four cubes times x, y and z.
 		anim type
 		dtab dtab
-			cube1	color tomato	position	x -1	y .7
-			cube2	color seagreen	position	x 1	y .7
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
 			cube3	color mediumpurple	position	x -1	y -.9
-			cube4	color gold	position	x 1	y -.9
-	,
-		title Commas fan out
-		note One line, twelve values: four cubes times x, y, z.
-		dtab dtab
-			cube1	color tomato	position	x -1	y .7
-			cube2	color seagreen	position	x 1	y .7
-			cube3	color mediumpurple	position	x -1	y -.9
-			cube4	color gold	position	x 1	y -.9
+			cube4	color gold			position	x  1	y -.9
 			cube1,cube2,cube3,cube4	size	x,y,z .5
 	,
-		title Commas fan out
-		note Any part of a path can fan out.
+		title Now you can read it
+		note The scene from the start. Every character explained.
 		dtab dtab
-			cube1	color tomato	position	x -1	y .7
-			cube2	color seagreen	position	x 1	y .7
+			 the scene
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
 			cube3	color mediumpurple	position	x -1	y -.9
-			cube4	color gold	position	x 1	y -.9
+			cube4	color gold			position	x  1	y -.9
 			cube1,cube2,cube3,cube4	size	x,y,z .5
-			cube1,cube4	rotation	y,z 45
-	,
-		title The world is data too
-		note Change one string, change the sky.
-		dtab dtab
-			cube1	color tomato	position	x -1	y .7
-			cube2	color seagreen	position	x 1	y .7
-			cube3	color mediumpurple	position	x -1	y -.9
-			cube4	color gold	position	x 1	y -.9
-			cube1,cube2,cube3,cube4	size	x,y,z .5
-			cube1,cube4	rotation	y,z 45
 			background sky
 	,
 		title The whole language
+		note That is all of it. Everything else is your program deciding what the strings mean.
 		anim edit
-		note That is all of it. Press e to edit any slide yourself.
-		rsplit 1
+		lsplit 1
 		json expanded
+		zoom 1.4
 		dtab dtab
 			 comments start with a space
 			name Bob	 key, space, string value
-			person	 key alone: a dictionary
+			person	 a key alone holds a dictionary
 				age 24	 a tab goes inside
 			a	b	c deep	 tabs step along a path
 			bob,billy hi	 commas write to several keys
 			list
 				, first	 a lone comma appends
 			code js
-				deeper lines under a string are text
+				deeper lines under a string are its text
+	,
+		title Use it
+		note pip install dtab, npm install deltatab, plus Vim and VS Code. github.com/RyannDaGreat/dtab
+		dtab dtab
+			 pip install dtab
+			python py
+				import dtab
+				config = dtab.parse(open("scene.dtab").read())
+			 npm install deltatab
+			javascript js
+				const config = require("deltatab").parse(text)
 	,
 		title Try it
-		note ryanndagreat.github.io/DeltaTabDemo/#play
-		rsplit .45
+		note Press e on any slide to edit it, or open ryanndagreat.github.io/DeltaTabDemo/#play
+		lsplit .5
+		json compact
+		zoom 1.5
+		jsonzoom 1.3
 		dtab dtab
 			cube	color tomato
 			cube	rotation	x 20	y 30
