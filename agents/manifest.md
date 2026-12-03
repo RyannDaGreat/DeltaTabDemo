@@ -186,6 +186,20 @@ error in the scene pane instead of being silently dropped.
 70. "I assume this will allow for multiple cursors?"
 71. "Again, it's not that... it's why it's not more certain... it just erases the entire thing. It's, like, unnecessary. Like, it's intended. Like, 19, 20. Right? Well, I guess that's fine. Yeah. I guess that point is a problem." (voice transcription, partly garbled)
 72. (Pasted the label slide with the label text "Hello there! / I'm the tomato cube / How are you doing?") "Nicer lol."
+73. "In the appendix maybe we have a 'How to Break DTAB' section with all the ways to make syntax errors?"
+74. "Why does the text not animate down between 34 and 35?"
+75. "Another checkmark for toggling syntax highlighting please. No slide uses it right now and it's on by default." Then: "Else everything is white."
+76. (Pasted the Use it slide with a blank line between the Python and JavaScript halves.) "Put in the newline."
+77. "Language on the right should also be selectable... whether it's JSON or YAML or (custom) as a dropdown hidden next to the checkmarks (in-theme). Of course controlled by slides too. But when I switch from JSON to YAML it translates it differently so I can present chunks of the presentation in YAML lol."
+78. "NestedText is another interesting language to compare to in the appendix. NestedText https://nestedtext.org/en/latest/" (Pasted NestedText's officers example: Katheryn McDaniel and Margaret Hodge, with position, address as `>` lines, phone, email, additional roles.)
+79. "Can NestedText have comments at ends of lines that have keys? How many special chars? (Put that on an early slide.) Can it do horizontal/vertical positioning? BUT keys can have spaces (but not : I think?), and multiline strings aren't possible to copy-paste directly from because the >'s get in the way (Python is simply copy-pasteable). Am I right? Should we have a dtab-to-NestedText converter here too, to make said slides when talking we translate to NestedText? And make it a GOOD STORY with studies."
+80. "That Katheryn example is FROM their website."
+81. (Screenshot: the title "...anguage?" under the previous/next buttons.) "Oh no! They overlap! Maybe some buttons should go on the left? Be logical about it."
+82. "Isn't the enter key special and space special in NestedText too? Is tab? What about YAML?"
+83. "Huh? Are they not simply special characters?"
+84. "Why complicate it?"
+85. "Wait, are enter and tab special in JSON? Is space even?"
+86. (Pasted the special characters slide: dtab special tab, space, enter, comma / all strings; json special enter tab { } [ ] " : , \ ; yaml special space enter tab : - ? , ... ; nestedtext special space enter tab # - > : [ ] { } , ; a blank line between languages.)
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).

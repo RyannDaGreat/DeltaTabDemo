@@ -52,3 +52,11 @@
 - [x] Retype keeps the shared start (user #71; confirm this is what was meant)
 - [x] Friendly hello label slide; tall labels stay inside the pane (user #72)
 - [x] Appendix: How to break dtab (user #73)
+- [x] Text below an opened line glides down, 34 -> 35 (user #74)
+- [x] Syntax highlighting checkbox, deck setting highlight (user #75)
+- [x] Use it: blank line between the halves (user #76)
+- [x] Right pane language menu in the hover bar, slides set preview (user #77)
+- [x] NestedText: preview language, appendix slides, story from a user study (users #78-80)
+- [x] Top bar no longer overlaps the title: navigation left, view right (user #81)
+- [x] Special characters: space, enter, tab in each list; the user's version (users #82-86)
+- [ ] Optional: line-by-line dtab -> NestedText translator, so "Files that stack" shows the Duplicate key error on screen
