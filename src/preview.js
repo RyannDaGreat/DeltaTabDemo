@@ -34,14 +34,17 @@ export function nativeScalars(data) {
  * @param {string} source - The dtab text (YAML keeps its comments)
  * @param {any} data - Its parsed data
  * @param {number} compactWidth - JSON only: columns a one-line container may use (0 = expanded)
+ * @param {boolean} [native=false] - JSON only: numbers and booleans typed, as people write JSON by hand
+ *     (YAML and TOML are always typed this way)
  * @returns {string}
  *
  * @example previewText("yaml", " note\nport 8080", {port: "8080"}, 0) // "# note\nport: 8080"
  * @example previewText("toml", "port 8080", {port: "8080"}, 0) // "port = 8080"
+ * @example previewText("json", "port 8080", {port: "8080"}, 0, true) // '{\n  "port": 8080\n}'
  */
-export function previewText(lang, source, data, compactWidth) {
+export function previewText(lang, source, data, compactWidth, native = false) {
   if (lang === "yaml") return dtabTools.toYAML(source, { tabSize: YAML_INDENT }).trimEnd();
   if (lang === "toml") return tomlStringify(nativeScalars(data)).trimEnd();
-  if (lang === "json") return prettyJson(data, compactWidth);
+  if (lang === "json") return prettyJson(native ? nativeScalars(data) : data, compactWidth);
   throw new Error(`preview: unknown language "${lang}" (use ${PREVIEW_LANGS.join(", ")})`);
 }

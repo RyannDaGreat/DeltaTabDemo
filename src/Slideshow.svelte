@@ -55,7 +55,8 @@
   let jsonCompact = $state(slides[indexFromHash()].settings.json === "compact");
   let jsonZoom = $state(slides[indexFromHash()].settings.jsonzoom);
   let previewLang = $state(slides[indexFromHash()].settings.preview); // switches with layout and zoom
-  let jsonText = $derived(previewText(previewLang, lastGood.text, lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0));
+  let nativeScalars = $state(slides[indexFromHash()].settings.scalars === "native");
+  let jsonText = $derived(previewText(previewLang, lastGood.text, lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0, nativeScalars));
 
   /** Command (sets settled and lastGood; at the slide's final text also the JSON layout and zoom). Called by the dtab pane each time a step of text is in place. */
   function onDtabSettle(text) {
@@ -66,6 +67,7 @@
     if (text !== slide.dtab) return;
     if (previewLang !== slide.settings.preview) jsonMode = "retype"; // a new language shares nothing with the old
     previewLang = slide.settings.preview;
+    nativeScalars = slide.settings.scalars === "native";
     jsonCompact = slide.settings.json === "compact";
     jsonZoom = slide.settings.jsonzoom;
   }

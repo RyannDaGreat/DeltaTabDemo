@@ -30,7 +30,7 @@ let lastData = {}, lastText = "";
 slides.forEach((s, i) => {
   const r = parseResult(s.dtab);
   if (!r.error) { lastData = r.data; lastText = s.dtab; }
-  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0, s.settings.scalars === "native");
   const need = textExtent(json, 4).cols * CODE_PX * CHAR_EM * s.settings.jsonzoom + PAD_PX;
   const have = SCREEN_W * (1 - s.settings.split);
   if (have > 0 && need > have) console.log(`JSON TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
@@ -47,7 +47,7 @@ lastData = {}; lastText = "";
 slides.forEach((s, i) => {
   const r = parseResult(s.dtab);
   if (!r.error) { lastData = r.data; lastText = s.dtab; }
-  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0, s.settings.scalars === "native");
   const need = textExtent(json, 4).lines * CODE_PX * LINE_EM * s.settings.jsonzoom + PAD_V_PX;
   if (need > MAIN_H) console.log(`JSON TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${MAIN_H}px`);
 });
