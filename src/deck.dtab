@@ -73,10 +73,26 @@ slides
 			yaml guesses types: NO becomes false
 			dtab tabs make the tree, values are strings
 	,
+		title Four special characters
+		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more.
+		tabs show
+		spaces show
+		zoom 1.3
+		jsonzoom 1.1
+		dtab dtab
+			dtab
+				special tab, space, enter, comma
+			json
+				special { } [ ] " : , \
+				types . - + e true false null
+			yaml
+				special : - ? , [ ] { } # & * ! | > ' " % @ `
+				types guessed from spelling: NO, 1e3, 0o17, ~
+	,
 		section Strings and dictionaries
 		title Key, space, value
 		note The first space splits the key from the value. The value runs to the end of the line, or to the next tab, spaces and all.
-		spaces show
+		tabs hide
 		zoom 2
 		jsonzoom 1.6
 		dtab dtab
@@ -463,23 +479,10 @@ slides
 			background sky
 	,
 		section Wrap-up
-		title Four special characters
-		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more.
-		lsplit 1
-		json expanded
-		spaces show
-		dtab dtab
-			dtab
-				special tab, space, enter, comma
-			json
-				special { } [ ] " : , \
-				types . - + e true false null
-			yaml
-				special : - ? , [ ] { } # & * ! | > ' " % @ `
-				types guessed from spelling: NO, 1e3, 0o17, ~
-	,
 		title The whole language
 		note That is all of it. Everything else is your program deciding what the strings mean.
+		lsplit 1
+		json expanded
 		zoom 1.4
 		dtab dtab
 			 comments start with a space
