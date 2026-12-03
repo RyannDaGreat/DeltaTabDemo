@@ -94,6 +94,12 @@ slides
 			first_name Bob
 			file.json ready
 	,
+		title Keys can't have spaces
+		note It's one of the restrictions of the language: the first space ends the key. Here the key is first, and the value is "name Bob". No error, so watch for it.
+		dtab dtab
+			first name Bob
+			file.json ready
+	,
 		title A key alone is a dictionary
 		note No space after the key means it holds a dictionary. Empty, for now. (With a space and nothing after it, the value is the empty string.)
 		spaces hide
@@ -348,6 +354,16 @@ slides
 				cube.emitParticles()
 				await cube.sleep(0.5)
 				cube.spin()
+	,
+		title A tab in a value
+		note Inside a multiline string, a tab after the indent is just text. The JSON has to write it as \t. dtab has no escapes because it never needs one.
+		dtab dtab
+			cube1	color tomato
+			cube1	position	x 1	y .5
+			cube1	rotation	x 30	y 45
+			cube1	label txt
+				color	size
+				tomato	1
 	,
 		title Any language
 		note Each block highlights in its own language. This app ignores keys it doesn't know.
