@@ -60,4 +60,6 @@
 - [x] Top bar no longer overlaps the title: navigation left, view right (user #81)
 - [x] Special characters: space, enter, tab in each list; the user's version (users #82-86)
 - [x] TOML row on the special characters slide (user #87)
+- [x] Language menu opens on click (user #88)
+- [x] Spaces after commas slide 53; comma line breaks and the comma-before-value trap in the appendix (users #89-90)
 - [ ] Optional: line-by-line dtab -> NestedText translator, so "Files that stack" shows the Duplicate key error on screen

@@ -202,6 +202,8 @@ error in the scene pane instead of being silently dropped.
 86. (Pasted the special characters slide: dtab special tab, space, enter, comma / all strings; json special enter tab { } [ ] " : , \ ; yaml special space enter tab : - ? , ... ; nestedtext special space enter tab # - > : [ ] { } , ; a blank line between languages.)
 87. "What about TOML's special chars etc?"
 88. (Screenshot of the "as slides (JSON)" menu.) "This dropdown doesn't work."
+89. "One slide after 52: spaces are allowed in comma separation, by the way. (Or is there a better place to put it? Part of the story: it's flexible. But maybe this should go in the appendix? You can even do newlines with that. But one way to break dtab is to end a key with a comma. Where's the best place to put that...)"
+90. (Pasted the scene with spaces after the commas: `cube1, cube2, cube3, cube4	size	x, y, z .5`.)
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
