@@ -62,9 +62,9 @@ export function alignLines(a, b) {
 }
 
 /**
- * Pure function. Breaks an edit into the steps a person would make, top to bottom: each step deletes,
- * changes or inserts one line. Consecutive deletions are one step. Every step is a small change, so an
- * animation between consecutive steps never sends text far away.
+ * Pure function. Breaks an edit into the steps a person would make: first delete what goes (each run of
+ * deleted lines is one step), then change or insert one line per step, top to bottom. Every step is a small
+ * change, so an animation between consecutive steps never sends text far away.
  *
  * With `openLines`, a new line is first opened empty and then filled, as a person types it: otherwise typing it
  * character by character would push the line below sideways until the newline arrives.
@@ -76,27 +76,36 @@ export function alignLines(a, b) {
  *
  * @example editSteps("cube", " note\ncube", true) // ["\ncube", " note\ncube"]
  * @example editSteps("person\n\tname Bob\n\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston")
- * // ["people\n\tname Bob\n\tage 24", "people\n\tage 24", "people\n\tbob\n\tage 24", "people\n\tbob\n\t\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston"]
+ * // ["person\n\tage 24", "people\n\tage 24", "people\n\tbob\n\tage 24", "people\n\tbob\n\t\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston"]
  * @example editSteps("a", "a") // []
  */
 export function editSteps(from, to, openLines = false) {
   if (from === to) return [];
   const a = from.split("\n"), b = to.split("\n");
+  const ops = alignLines(a, b);
   const current = [...a];
   const steps = [];
+  // Pass 1: deletions, top to bottom; a run of deleted lines (nothing kept or changed between) is one step.
   let pos = 0; // index in `current` of the next line to visit
   let lastWasDelete = false;
-  for (const op of alignLines(a, b)) {
-    if (op.op === "keep") {
+  for (const op of ops) {
+    if (op.op === "insert") continue;
+    if (op.op !== "delete") {
       pos++;
       lastWasDelete = false;
       continue;
     }
-    if (op.op === "delete") {
-      current.splice(pos, 1);
-      if (lastWasDelete) steps[steps.length - 1] = current.join("\n");
-      else steps.push(current.join("\n"));
-      lastWasDelete = true;
+    current.splice(pos, 1);
+    if (lastWasDelete) steps[steps.length - 1] = current.join("\n");
+    else steps.push(current.join("\n"));
+    lastWasDelete = true;
+  }
+  // Pass 2: changes and insertions, top to bottom, one line per step.
+  pos = 0;
+  for (const op of ops) {
+    if (op.op === "delete") continue;
+    if (op.op === "keep") {
+      pos++;
       continue;
     }
     if (op.op === "change") current[pos++] = b[op.b];
@@ -106,7 +115,6 @@ export function editSteps(from, to, openLines = false) {
       current[pos++] = b[op.b];
     } else current.splice(pos++, 0, b[op.b]);
     steps.push(current.join("\n"));
-    lastWasDelete = false;
   }
   if (steps.at(-1) !== to) throw new Error("editSteps: steps do not end at the target text");
   return steps;
@@ -114,7 +122,8 @@ export function editSteps(from, to, openLines = false) {
 
 /**
  * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
- * no line (nothing would carry over, so erasing and writing from scratch reads better than a crossfade).
+ * no line, and "move" does when they share no word (nothing would carry over, so erasing and writing from
+ * scratch reads better than a crossfade).
  *
  * @param {string} mode - Requested mode: edit | type | retype | move | snap
  * @param {string} from - Old text
@@ -123,11 +132,16 @@ export function editSteps(from, to, openLines = false) {
  *
  * @example effectiveMode("edit", "hello world", "name Bob Smith") // "retype"
  * @example effectiveMode("edit", "person\n\tage 24", "people\n\t\tage 24") // "edit"
- * @example effectiveMode("move", "a", "b") // "move"
+ * @example effectiveMode("move", "bob\n\tage 24", "cube\n\tcolor red") // "retype"
+ * @example effectiveMode("move", "cube\n\tcolor red", "cube\tcolor red") // "move"
  */
 export function effectiveMode(mode, from, to) {
-  if (mode !== "edit" && mode !== "type") return mode;
   if (!from.trim() || !to.trim()) return mode;
+  if (mode === "move") {
+    const words = new Set(from.split(/\s+/));
+    return to.split(/\s+/).some((word) => word && words.has(word)) ? mode : "retype";
+  }
+  if (mode !== "edit" && mode !== "type") return mode;
   const shared = alignLines(from.split("\n"), to.split("\n")).some((op) => op.op === "keep" || op.op === "change");
   return shared ? mode : "retype";
 }
