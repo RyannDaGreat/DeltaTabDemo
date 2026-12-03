@@ -185,6 +185,7 @@ error in the scene pane instead of being silently dropped.
 69. (Pasted it again with `//Multiline Strings` as the first line of the js block.)
 70. "I assume this will allow for multiple cursors?"
 71. "Again, it's not that... it's why it's not more certain... it just erases the entire thing. It's, like, unnecessary. Like, it's intended. Like, 19, 20. Right? Well, I guess that's fine. Yeah. I guess that point is a problem." (voice transcription, partly garbled)
+72. (Pasted the label slide with the label text "Hello there! / I'm the tomato cube / How are you doing?") "Nicer lol."
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
