@@ -1,0 +1,66 @@
+@import "@fontsource-variable/jost";
+@import "@fontsource/commit-mono/400.css";
+@import "@fontsource/commit-mono/700.css";
+@import "@fontsource/commit-mono/400-italic.css";
+
+/* Neutral charcoal, warm off-white, one warm accent. Code colors live in src/textanim/theme.js. */
+:root {
+  --bg: #0d0d0d;
+  --bg-raised: #141414;
+  --fg: #ece8e1;
+  --muted: #7d786f;
+  --faint: #4a4741;
+  --hairline: #232323;
+  --accent: #f0c560;
+  --error: #ff6b6b;
+  --caret-color: #f0c560;
+  --glass-bg: rgba(20, 20, 20, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 14px;
+
+  --font-ui: "Jost Variable", sans-serif;
+  --font-mono: "Commit Mono", monospace;
+  --code-font-size: 20px;
+  --code-line-height: 1.5;
+  --title-font-size: 30px;
+  --small-font-size: 14px;
+  --note-font-size: 15px;
+  --error-font-size: 22px;
+  --label-font-size: 12px;
+  --label-tracking: 0.14em;
+
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 28px;
+  --title-height: 72px;
+  --note-height: 40px;
+  --dim-opacity: 0.35;
+
+  --sp-handle-size: 1px;
+  --sp-handle-color: var(--hairline);
+  --sp-handle-hover: var(--accent);
+  --sp-handle-hit-pad: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  overflow: hidden;
+}
+#app {
+  height: 100%;
+}
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}

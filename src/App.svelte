@@ -1,15 +1,28 @@
-<main>
-  <h1>DeltaTab Demo</h1>
-  <p>Hello world.</p>
-</main>
+<!--
+  App: slideshow by default; playground at #play. Pressing e on a slide opens its dtab in the playground.
+-->
+<script>
+  import Slideshow from "./Slideshow.svelte";
+  import Playground from "./Playground.svelte";
 
-<style>
-  :global(:root) {
-    --page-padding: 2rem;
-    --font-stack: system-ui, sans-serif;
+  let route = $state(location.hash.startsWith("#play") ? "play" : "slides");
+  let playText = $state("");
+  let returnHash = "#/1";
+
+  function openPlayground(text) {
+    returnHash = location.hash;
+    playText = text;
+    location.hash = "#play";
+    route = "play";
   }
-  main {
-    padding: var(--page-padding);
-    font-family: var(--font-stack);
+  function backToSlides() {
+    location.hash = returnHash;
+    route = "slides";
   }
-</style>
+</script>
+
+{#if route === "play"}
+  <Playground initial={playText} onback={backToSlides} />
+{:else}
+  <Slideshow onplay={openPlayground} />
+{/if}
