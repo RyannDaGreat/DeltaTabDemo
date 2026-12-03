@@ -39,12 +39,30 @@ export function nativeScalars(data) {
  * @returns {string}
  *
  * @example previewText("yaml", " note\nport 8080", {port: "8080"}, 0) // "# note\nport: 8080"
- * @example previewText("toml", "port 8080", {port: "8080"}, 0) // "port = 8080"
+ * @example previewText("toml", " note\nport 8080", {port: "8080"}, 0) // "# note\nport = 8080"
  * @example previewText("json", "port 8080", {port: "8080"}, 0, true) // '{\n  "port": 8080\n}'
  */
+/**
+ * Pure function. The comment lines at the top of a dtab text, as # comment lines (TOML has comments; the
+ * TOML writer does not carry them over, so the top comment is kept by hand, as toYAML keeps it).
+ *
+ * @param {string} source - dtab text
+ * @returns {string} "# ..." lines, each ending in a newline ("" if none)
+ *
+ * @example leadingComments(" web app settings\nserver\n\tport 1") // "# web app settings\n"
+ */
+export function leadingComments(source) {
+  const lines = [];
+  for (const line of source.split("\n")) {
+    if (!line.startsWith(" ")) break;
+    lines.push("#" + line + "\n");
+  }
+  return lines.join("");
+}
+
 export function previewText(lang, source, data, compactWidth, native = false) {
   if (lang === "yaml") return dtabTools.toYAML(source, { tabSize: YAML_INDENT }).trimEnd();
-  if (lang === "toml") return tomlStringify(nativeScalars(data)).trimEnd();
+  if (lang === "toml") return leadingComments(source) + tomlStringify(nativeScalars(data)).trimEnd();
   if (lang === "json") return prettyJson(native ? nativeScalars(data) : data, compactWidth);
   throw new Error(`preview: unknown language "${lang}" (use ${PREVIEW_LANGS.join(", ")})`);
 }
