@@ -59,4 +59,5 @@
 - [x] NestedText: preview language, appendix slides, story from a user study (users #78-80)
 - [x] Top bar no longer overlaps the title: navigation left, view right (user #81)
 - [x] Special characters: space, enter, tab in each list; the user's version (users #82-86)
+- [x] TOML row on the special characters slide (user #87)
 - [ ] Optional: line-by-line dtab -> NestedText translator, so "Files that stack" shows the Duplicate key error on screen
