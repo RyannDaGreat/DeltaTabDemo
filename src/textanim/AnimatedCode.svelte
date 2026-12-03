@@ -21,7 +21,7 @@
   import { MagicMoveRenderer } from "shiki-magic-move/renderer";
   import { toKeyedTokens, syncTokenKeys } from "shiki-magic-move/core";
   import "shiki-magic-move/dist/style.css";
-  import { getHighlighter } from "./highlighter.js";
+  import { getHighlighter, dtabTokens } from "./highlighter.js";
   import { THEME, COLORS } from "./theme.js";
   import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
   import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
@@ -78,7 +78,7 @@
 
   /** Query (reads the highlighter). Keyed tokens for a text. */
   function keyed(text) {
-    const result = highlighter.codeToTokens(text, { lang, theme: THEME.name });
+    const result = lang === "dtab" ? dtabTokens(highlighter, text) : highlighter.codeToTokens(text, { lang, theme: THEME.name });
     return { ...toKeyedTokens(text, result.tokens, lang), bg: "transparent", fg: result.fg };
   }
 

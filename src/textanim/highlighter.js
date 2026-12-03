@@ -1,7 +1,9 @@
 import { createHighlighter } from "shiki";
+import dtab from "deltatab";
 import dtabGrammar from "deltatab/vscode/syntaxes/dtab.tmLanguage.json";
-import { THEME } from "./theme.js";
-import { markWhitespace } from "./tokens.js";
+import headers from "deltatab/vscode/headers.js";
+import { THEME, COLORS } from "./theme.js";
+import { markWhitespace, paintSpans } from "./tokens.js";
 import { toKeyedTokens } from "shiki-magic-move/core";
 
 /** Languages the dtab grammar may embed in multiline strings, loaded up front so highlighting stays synchronous. */
@@ -23,6 +25,23 @@ export function getHighlighter() {
   return highlighterPromise;
 }
 
+// What the grammar cannot see (it reads one line at a time): the editor plugins' lookahead colors.
+const LOOKAHEAD_COLORS = { dtabBlockKey: COLORS.blockKey, dtabBlockTag: COLORS.blockTag, dtabLeafKey: COLORS.keyLeaf };
+
+/**
+ * Query (uses the highlighter). Shiki tokens for dtab, with a multiline string's header key and tag repainted
+ * as the dtab editor plugins paint them (deltatab's headers.js looks ahead for the deeper lines).
+ *
+ * @param {object} highlighter - From getHighlighter()
+ * @param {string} code - dtab text
+ * @returns {object} codeToTokens's result
+ */
+export function dtabTokens(highlighter, code) {
+  const result = highlighter.codeToTokens(code, { lang: "dtab", theme: THEME.name });
+  const spans = headers.lookaheadTokens(code.split("\n"), dtab.KEY).map((s) => ({ ...s, color: LOOKAHEAD_COLORS[s.type] }));
+  return { ...result, tokens: paintSpans(result.tokens, spans) };
+}
+
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 /**
@@ -36,7 +55,7 @@ const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
  */
 export function dtabHtml(highlighter, code, tabSize) {
   if (!highlighter) return escapeHtml(code) + "\n";
-  const { tokens } = highlighter.codeToTokens(code, { lang: "dtab", theme: THEME.name });
+  const { tokens } = dtabTokens(highlighter, code);
   const marked = markWhitespace(toKeyedTokens(code, tokens).tokens, tabSize, "→", "·");
   const span = (t) => {
     if (t.content === "\n") return "\n";

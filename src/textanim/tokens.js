@@ -148,3 +148,32 @@ export function markSelection(tokens, start, end, selectedStyle) {
     return parts;
   });
 }
+
+/**
+ * Pure function. Repaints column spans of highlighted lines, splitting tokens at the span edges.
+ *
+ * @param {{content: string, offset: number, color?: string}[][]} lines - Shiki token lines (codeToTokens)
+ * @param {{line: number, start: number, end: number, color: string}[]} spans - 0-based line, [start, end) columns
+ * @returns {object[][]} The same lines, with the spans' tokens in the spans' colors
+ *
+ * @example paintSpans([[{content: "click js", offset: 0, color: "c"}]], [{line: 0, start: 0, end: 5, color: "y"}]).flat().map(t => [t.content, t.color])
+ * // [["click", "y"], [" js", "c"]]
+ */
+export function paintSpans(lines, spans) {
+  return lines.map((line, n) => {
+    const here = spans.filter((span) => span.line === n);
+    if (!here.length) return line;
+    let column = 0;
+    return line.flatMap((token) => {
+      const first = column, last = column + token.content.length;
+      column = last;
+      const cuts = [first, ...here.flatMap((s) => [s.start, s.end]).filter((c) => c > first && c < last).sort((a, b) => a - b), last];
+      return cuts.slice(1).map((end, i) => {
+        const start = cuts[i];
+        const span = here.find((s) => s.start <= start && end <= s.end);
+        const piece = { ...token, content: token.content.slice(start - first, end - first), offset: token.offset + start - first };
+        return span ? { ...piece, color: span.color } : piece;
+      });
+    });
+  });
+}
