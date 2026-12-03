@@ -1,0 +1,158 @@
+**PART 1**
+
+01 | boredom 2 | confusion 3 | follows yes | Good opening scene, but it packs comma fan-out, mixed tabs, and a bare `.5` into one block. I read the JSON panel to check each line.
+
+02 | boredom 3 | confusion 2 | follows yes | The capture is cut mid-animation, so the YAML claim is unfinished on screen. The motivation is clear enough.
+
+03 | boredom 2 | confusion 1 | follows yes | Clear. "The rest of the line, spaces and all, is the value" is the most useful rule so far.
+
+04 | boredom 2 | confusion 1 | follows yes | Clear. The all-strings choice is a real design decision. I want the reason stated more precisely than "simplicity."
+
+05 | boredom 3 | confusion 2 | follows yes | Clear, but thin. "Empty, for now" makes me ask what else a dictionary can be.
+
+06 | boredom 2 | confusion 2 | follows yes | Tab as nesting is the core idea. The faint arrows are hard to count.
+
+07 | boredom 3 | confusion 2 | follows yes | Same rule again. One example would have been enough.
+
+08 | boredom 2 | confusion 3 | follows yes | The merge is clear. Why it is called "Delta" is still not explained, only implied.
+
+09 | boredom 3 | confusion 4 | follows no | The slide claims "a string written again is replaced," but the example has no replaced string. The faded nested `bob` in the JSON looks like an error.
+
+10 | boredom 2 | confusion 2 | follows yes | The error box makes the rule concrete. Good.
+
+11 | boredom 3 | confusion 1 | follows yes | Trivial. A whole slide for a one-line idea. Slides 11–13 could be one.
+
+12 | boredom 3 | confusion 2 | follows yes | The arrow after `cube` is a path step. Clear on the second look.
+
+13 | boredom 3 | confusion 1 | follows yes | "Like formatted JSON" tells me nothing new.
+
+14 | boredom 3 | confusion 3 | follows yes | The sibling rule is the important one for one-line form, and it is buried. A tab after a value means something different from a tab after a key. I had to hold that in mind.
+
+15 | boredom 2 | confusion 2 | follows yes | "You trade width for height" is a good sentence. I want one example that proves the merge.
+
+16 | boredom 3 | confusion 2 | follows yes | The comma now has one meaning here (fan-out) and another on slide 17 (append). That should be said at the first use.
+
+17 | boredom 3 | confusion 3 | follows yes | At first I read the comma as a key. The rule that a lone comma is a marker needs to be stated at the start of the slide.
+
+18 | boredom 2 | confusion 2 | follows yes | The error message settles the list-versus-dictionary question. Good.
+
+19 | boredom 3 | confusion 2 | follows yes | "Turns a line off" is a comment framed as a switch. I'm not yet sure which one it is.
+
+20 | boredom 2 | confusion 3 | follows yes | The dot after the tab is very faint. The rule is right, but I can't see it well enough to trust it.
+
+21 | boredom 3 | confusion 4 | follows no | "The last line above them that is still on" would be `color red`, a string. The JSON attaches `x` and `y` to `cube`. The rule and the example disagree.
+
+22 | boredom 3 | confusion 2 | follows yes | Block-commenting by line is practical. The editor tip is useful.
+
+23 | boredom 3 | confusion 3 | follows yes | A second meaning for the leading space: a note. Fine, but I'm now tracking two meanings of one character.
+
+24 | boredom 2 | confusion 3 | follows yes | "An empty key is a comment" is the most elegant point so far. It should come before slides 19–23, which depend on it.
+
+25 | boredom 2 | confusion 2 | follows yes | Comments after a value are clear. The JSON drops them correctly.
+
+26 | boredom 3 | confusion 2 | follows yes | `click` appears with no explanation. I don't know yet why a config file has code in it. The reason comes at slide 34.
+
+27 | boredom 3 | confusion 3 | follows yes | The `\n` escapes in the JSON are clear. The claim that this is how a value holds a tab is not shown here.
+
+28 | boredom 2 | confusion 2 | follows yes | "The tag is not data" is a good point. The JSON is identical with either tag.
+
+29 | boredom 3 | confusion 3 | follows yes | `query sql` has no body. The Python lines are shown with `\t` in the JSON, and I can't tell whether that is the format or the presenter's choice.
+
+30 | boredom 2 | confusion 2 | follows yes | The 3D scene is a good demo. It shows the same data in a second medium.
+
+31 | boredom 2 | confusion 1 | follows yes | Clear.
+
+32 | boredom 2 | confusion 2 | follows yes | The horizontal `x 1→y .5` is consistent with slide 14. Fine.
+
+33 | boredom 2 | confusion 1 | follows yes | Clear. "In degrees" tells me the unit belongs to the app, not the language.
+
+34 | boredom 3 | confusion 2 | follows yes | The app runs `click` as JavaScript; dtab only stores the string. That distinction matters to me, and it should have been stated before slide 26.
+
+35 | boredom 2 | confusion 2 | follows yes | One line per cube. The right edge of line 3 is cut off, so I couldn't read all of it.
+
+36 | boredom 3 | confusion 3 | follows yes | Extra spaces kept as part of the value is important. It is a trap in JSON, and the slide shows it.
+
+37 | boredom 3 | confusion 4 | follows yes | Twelve values from one comma line is too dense. I needed slide 38 to parse it.
+
+38 | boredom 2 | confusion 3 | follows yes | Good recap. The JSON panel is cut off at the bottom.
+
+39 | boredom 2 | confusion 2 | follows yes | The summary is good. The `a→ b→ c deep→ tab` example is hard to read, and the comment on it is not explained.
+
+40 | boredom 3 | confusion 3 | follows yes | I stopped following the Python at the `read(` line. The install line is what I'd act on.
+
+41 | boredom 2 | confusion 1 | follows yes | Clear closing. Pressing `e` to edit a slide is a good idea.
+
+**PART 2**
+
+The brief headed this section Q1..Q7 but listed Q1..Q10. I answered all ten.
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2.**
+```json
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+
+**Q3.** The first line makes `name` the string `Bob`. The second line tries to turn `name` into a dictionary, and dtab does not allow a string to be replaced by a container (slide 10).
+
+**Q4.**
+```json
+{"x": {}}
+```
+The space after the tab gives the entry an empty key, which makes it a comment (slides 24–25). So `hello` is ignored, and `x` is an empty dictionary.
+
+**Q5.**
+```
+script python
+→print("hi")
+→print("bye")
+```
+The tag `python` is for the editor and is not data (slide 28). The value is `print("hi")\nprint("bye")`.
+
+**Q6.**
+```
+db→user→name admin
+```
+
+**Q7.** String.
+
+**Q8.**
+```
+cube
+→color red
+→ size 2
+```
+The space in front of `size` turns that line off (slide 20).
+
+**Q9.**
+```json
+{"cube": {"color": "red", "x": "1"}}
+```
+This is my reading of slide 21, where `x` and `y` attached to `cube` after `position` was turned off. The rule as stated would attach `x` to `color red`, which is a string and cannot hold children. I followed the example, not the rule.
+
+**Q10.** `" 1"`, a string with one leading space and then `1` (slide 36). The first space splits the key, and the second space is kept in the value.
+
+**PART 3**
+
+Three questions the talk left open for me:
+1. Slide 21: which line is the parent of a deeper line when the nearest line above is a string? The rule and the example disagree.
+2. How do I write a literal tab or a line break inside a single-line value? Slide 29 shows `\t` in the JSON, but never shows how to type it in dtab.
+3. Can a key contain a space, a comma, or a tab? Nothing says what a key may hold.
+
+Where I got lost or bored: slide 9 (the example does not show a replacement, and the nested `bob` looks like an error), slide 14 (the two meanings of a tab), slide 21 (the parent rule), slide 37 (too dense), and slides 39–40 (the code examples; I stopped following the Python).
+
+Order: move slide 24 (empty key is a comment) before slide 19, because the comment slides depend on it. Move slide 34 (what `click` means) before slide 26, so the code strings are not introduced without a reason. Move slide 36 (extra spaces are kept) to right after slide 15, where the horizontal rules are introduced.
+
+What I would cut: merge slides 11–13, which say the same thing three ways. Slide 7 could go, since slide 6 already covers nesting. Slides 30–33 could be one demo.
+
+What is missing: a one-page table of every significant character (tab, space, comma, empty key) and what each one does. The talk teaches these rules across 41 slides and never states them together. It also needs one sentence on what happens to a value that contains a tab or a line break.
+
+Overall: I would try it for a simple, flat config, because the all-strings rule and the loud errors are sound notation choices. I would not trust it for nested comments or commas until slide 21 has a rule I can apply without guessing.

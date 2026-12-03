@@ -1,0 +1,122 @@
+## PART 1
+
+01 | boredom 2 | confusion 4 | follows yes | I can't read the scene yet, which works as a hook, but the four-cube block is dense and the JSON is cut off.
+02 | boredom 2 | confusion 2 | follows yes | Clear motivation. The typing animation cut the example mid-word, so I got the claim from the footer.
+03 | boredom 1 | confusion 2 | follows yes | Clear. The dot for space is never explained on this slide, so I guessed at it.
+04 | boredom 1 | confusion 1 | follows yes | Easy. "555" and "5.5" as strings is the point I'll remember.
+05 | boredom 2 | confusion 2 | follows yes | Fine. "A key alone is a dictionary" makes me ask what a key with a trailing space does.
+06 | boredom 1 | confusion 2 | follows yes | Clear: one tab is one level.
+07 | boredom 3 | confusion 1 | follows yes | Repeats 06 with one more level. I'd merge it into 06.
+08 | boredom 2 | confusion 2 | follows yes | Good example. "Delta" is explained only by the merge, which is enough.
+09 | boredom 3 | confusion 4 | follows no | The caption says "a string written again is replaced," but the example replaces nothing. The second `bob` is at column 0 while `pet cat` has two tabs, and the JSON nests bob inside bob. The dtab and JSON don't match.
+10 | boredom 2 | confusion 2 | follows yes | Clear. The line 4 error is a good example. I still don't know if a dictionary replaced by a string is also an error.
+11 | boredom 3 | confusion 1 | follows yes | Same shape as 12 and 13. I'd cut it.
+12 | boredom 3 | confusion 2 | follows yes | Clear. "Each tab steps one level deeper" is the rule I trusted until slide 14.
+13 | boredom 3 | confusion 2 | follows yes | Repetitive, but it's the reference shape for the next two slides. I zoned out a little.
+14 | boredom 3 | confusion 4 | follows yes | Here a tab after a value makes a sibling, while a tab after a key goes deeper (slide 12). That change is never stated. I inferred it.
+15 | boredom 2 | confusion 2 | follows yes | Useful synthesis. "Trade width for height" is a good line.
+16 | boredom 2 | confusion 3 | follows yes | Clear. The JSON is cut off at "b". I'd want to know whether a comma in a value does anything.
+17 | boredom 2 | confusion 3 | follows yes | A lone comma as a key is new and not obvious. It also looks like the comment rule.
+18 | boredom 2 | confusion 3 | follows yes | The line 4 error teaches the list rule well. "dtab won't guess" is the best sentence so far.
+19 | boredom 2 | confusion 3 | follows yes | The title says "Comments," but the content is "turns a line off." The word "comment" isn't defined until slide 24.
+20 | boredom 2 | confusion 2 | follows yes | Clear. The before and after JSON is the best part so far.
+21 | boredom 2 | confusion 4 | follows yes | The caption says x and y "belong to cube, the last line above them that is still on." But `color red` is still on and sits above them, so the rule as written points at a string. The JSON follows the example, not the caption.
+22 | boredom 2 | confusion 2 | follows yes | Clear. The Cmd+/ tip is practical, though the slide doesn't show the plugin.
+23 | boredom 2 | confusion 3 | follows no | "Notes" uses the space trick before slide 24 explains why it works. The explanation has to come first.
+24 | boredom 2 | confusion 3 | follows yes | This is the explanation I needed at 20 to 23. `"cube": {}` matches the empty-key rule.
+25 | boredom 2 | confusion 4 | follows yes | Comments after tabs and mid-path are useful. The comment "brand color, keep it" has a comma, and nothing says whether commas in values matter.
+26 | boredom 2 | confusion 2 | follows yes | Clear: `click` is just a string.
+27 | boredom 3 | confusion 4 | follows yes | The caption says continuation lines are "deeper," but they have one tab, the same as the click line. I worked the tab counting out from slide 29.
+28 | boredom 2 | confusion 3 | follows yes | "The tag is not data" is a rule the talk never states. It contradicts "every value is a string" and "dtab only hands over strings" (slide 34). I only caught it by checking.
+29 | boredom 3 | confusion 4 | follows yes | The last line, `cube→ query sql`, has no body, and the JSON has no `query` key. Either the entry vanished or the JSON is wrong. Nothing explains it.
+30 | boredom 3 | confusion 2 | follows yes | Good switch to a 3D scene. I'm more interested now.
+31 | boredom 3 | confusion 1 | follows yes | One key per slide is too slow. I zoned out. This could be one slide with color, position and rotation.
+32 | boredom 3 | confusion 2 | follows yes | Same as 31. The `x 1→y .5` tabs are clear.
+33 | boredom 3 | confusion 1 | follows yes | "In degrees" is a unit dtab doesn't know about. Same template as 31 and 32.
+34 | boredom 2 | confusion 3 | follows yes | The caption says dtab "only hands over strings," but the `js` tag is dropped from the JSON. Dtab does more than that.
+35 | boredom 3 | confusion 4 | follows yes | The dtab has no click lines, but the JSON has a click for cube1. Slides 37 and 38 don't have it. The text also runs off the right edge at cube3.
+36 | boredom 3 | confusion 4 | follows yes | "Stylistically, I like it like this," but `x  1` turns the value into `" 1"`. A style choice that changes data needs a side-by-side with the unaligned version. "Extra tabs are free" is also a new rule with no setup.
+37 | boredom 3 | confusion 3 | follows yes | Fan-out across two levels (four cubes times x, y, z) is clear from the JSON. Slide 16 only showed commas in a vertical layout, so this form is new.
+38 | boredom 3 | confusion 3 | follows yes | "Every character explained," but nothing on the slide explains anything. It needs callouts.
+39 | boredom 3 | confusion 3 | follows yes | "That is all of it" overclaims: commas, tags, comments, errors and tabs versus spaces are all rules too. Slide 3 says the rest of the line is the value, but slide 25 puts a comment after a tab. I can't tell whether a tab ends a value.
+40 | boredom 3 | confusion 2 | follows yes | The install lines are good. The code is cut off mid-line. `python py` reuses the tag as a value, which is confusing next to slide 28.
+41 | boredom 2 | confusion 2 | follows yes | Good close with a clear call to action. The JSON is cut off again.
+
+## PART 2
+
+The heading says Q1..Q7, but the quiz lists Q1 to Q10, so I answered all ten. In the dtab answers, → is a tab.
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+`ports` is a dictionary of only comma entries, so it becomes a list (slide 17).
+
+**Q2.**
+```json
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+Line 3 is a key alone, so it adds nothing to `a`, which is already a dictionary. Line 4 is under `a`, and `e,f` fans out into `e` and `f`.
+
+**Q3.** `name Bob` makes `name` a string, and `name→first Bob` then tries to put a dictionary under it. Slide 10 says that is an error, because a string can't be replaced with a container.
+
+**Q4.** `{"x": {}}`. The space after the tab makes `hello` an empty-key entry, which is a comment (slides 24 and 25). That leaves `x` as a key alone, so it holds an empty dictionary.
+
+**Q5.** I'm not confident in this one. The talk only shows multiline strings under a horizontal key (slides 27 to 29), and the tab rule for a top-level key is not stated.
+```
+script python
+→print("hi")
+→print("bye")
+```
+I used the same one-tab continuation as slide 27. I would test it before trusting it.
+
+**Q6.**
+```
+db→user→name admin
+```
+
+**Q7.** String. Every value is a string (slide 4).
+
+**Q8.**
+```
+cube
+→color red
+→ size 2
+```
+A space right after the tab turns the line off (slide 20).
+
+**Q9.**
+```json
+{"cube": {"color": "red", "x": "1"}}
+```
+The JSON follows the slide 21 example. Its caption's rule ("the last line above them that is still on") would point at `color red`, which is a string, so the caption and the example disagree.
+
+**Q10.** The value is `" 1"`, one space followed by `1`. The first space splits the key from the value, and the rest of the line, spaces and all, is the value (slides 3 and 36).
+
+## PART 3
+
+**Top 3 unanswered questions**
+1. Does a tab end a value? Slide 3 says the rest of the line is the value, but slides 25 and 39 put a comment after a tab.
+2. How does a multiline string work under a top-level key, and which tabs count as its indentation? The talk gives only one horizontal example.
+3. When is the first line a tag? Slide 28 drops `js` from the JSON, and slide 29's `query sql` disappears entirely.
+
+**Where I got lost or bored**
+- Lost: 9 (dtab and JSON disagree), 14 (tab after a value means sibling), 21 (caption contradicts the example), 27 (what "deeper" means), 35 (click appears in JSON only), 36 (aligned spaces change values).
+- Bored: 11 to 13 and 31 to 33, which repeat the same shape.
+
+**Order that would make more sense**
+- Define the empty-key comment (24) before using it to turn lines off (20 to 22) and for notes (23). Right now 23 comes before its explanation.
+- Put the "tab after a value is a sibling" rule on its own slide after 12, not as a caption on 14.
+- Put the tag rule (28) with the first multiline example (27), not after it.
+- Put the aligned-spaces slide (36) next to the "spaces are kept" rule (3), with a side-by-side.
+
+**What I'd cut:** 07 (merge into 06), 11 (merge into 12), and 31 to 33 (one slide).
+
+**What's missing:** one rule list covering tabs, spaces, commas, tags, comments and errors; a multiline example under a top-level key; a list of the error messages; and corrected JSON on slides 9, 29 and 35.
+
+**Would I try dtab?** Maybe. The core is small and I could learn it in an afternoon. But a stray space silently changes a value (slide 36), and the talk leaves the tab and tag rules open, so I'd want a one-page rule list before using it in a real config.

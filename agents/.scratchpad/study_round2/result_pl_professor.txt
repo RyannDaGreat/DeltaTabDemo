@@ -1,0 +1,109 @@
+PART 1
+
+01 | 1 | 1 | yes | Strong opener. "Read every character" is a promise I will hold you to.
+02 | 2 | 2 | yes | Frame is caught mid-type ("NO bec"). The claim is an assertion, not an argument. TOML and S-expressions go unmentioned.
+03 | 2 | 2 | yes | Key/value is clear. Unstated: is a tab a key terminator, what characters can a key hold, and is trailing whitespace kept?
+04 | 2 | 1 | yes | "Few rules" is itself a rule. Booleans and numbers are now the app's problem. Say that here, not on slide 39.
+05 | 1 | 1 | yes | Clear. "Empty, for now" is a promise, not a spec.
+06 | 2 | 2 | yes | Good rule: a deeper line belongs to the last key above it. Tabs versus spaces is an invisible footgun, and nothing warns about it.
+07 | 2 | 2 | yes | Consistent with 06. Nothing new.
+08 | 3 | 3 | yes | "Delta" is named before it is defined. The merge idea is good. Tabs are doing the work again and I cannot see them.
+09 | 3 | 4 | no | The JSON contradicts the dtab. Line 3 has no tab, so the second "bob" is a sibling, yet the JSON nests it. "→→ pet cat" skips a level. Title says later wins, but nothing is replaced here.
+10 | 3 | 4 | yes | Errors are loud, good. But the greyed JSON shows "age": "25" as if it were produced, and the child key is "years", not "age". Does the parser stop, or emit partial output?
+11 | 3 | 1 | yes | Obvious. I would check my phone here.
+12 | 3 | 2 | yes | A tab after a key means descend. The same character means something else after a value (slide 14). Not said here.
+13 | 2 | 1 | yes | Expected. Fine.
+14 | 3 | 4 | no | The rule flips without warning: a tab after a value is a sibling, not a step deeper. That is the grammar's real state, and it arrives as a caption. One character, two meanings, decided by the previous token.
+15 | 3 | 2 | yes | Merging repeated paths is useful. "Trade width for height" is a slogan. Where does a duplicate key stop being a merge?
+16 | 3 | 2 | yes | Commas now expand keys. No escape exists for a literal comma in a key. Frame is caught mid-type.
+17 | 3 | 3 | yes | "A dictionary of only comma entries becomes a list" is shape-based inference, which slide 18 says dtab refuses to do. Also: is the space after the comma a separator or part of the value?
+18 | 3 | 3 | yes | The error message is clear. It conflicts with 17. The greyed JSON again shows output that the error prevents.
+19 | 3 | 2 | yes | "Comments" is the wrong title. This turns data off by indentation. The cube is sample data.
+20 | 3 | 2 | yes | Clear. Undefined: must a disabled line still parse? What if the space comes before the tab?
+21 | 2 | 4 | yes | The most important slide, and wrong by its own caption. The caption says x and y go to "the last line above that is still on", which is color red. A string cannot hold children. The JSON puts them under cube. The real rule is "nearest active shallower dictionary", and no slide says it.
+22 | 3 | 2 | yes | Line-by-line is clear. Cmd+/ is an editor feature, not language.
+23 | 3 | 2 | yes | A second name for a comment, one slide after the first. Redundant.
+24 | 3 | 3 | yes | "Why it works" is an implementation story, not a definition. Open: is a whitespace-only line a comment? Can a real empty key come from elsewhere and collide?
+25 | 3 | 2 | yes | Mid-line comments are consistent with 14. The tab after a value is again doing double duty.
+26 | 3 | 2 | yes | "Just a string" is true only until the app runs it. Running config values as JavaScript is a security surface, and nothing says so here.
+27 | 3 | 3 | yes | One tab is stripped as a marker and extra tabs are kept. That rule appears only by example. What about a text line with zero tabs?
+28 | 3 | 2 | yes | "The tag is not data," yet the parser has no tag grammar. The app drops "python" under a key named click. That is a key-specific rule, which slide 39 denies.
+29 | 4 | 3 | yes | Third slide on the same idea. "query sql" has no body and no explanation. The \t in the output is correct but unexplained.
+30 | 3 | 2 | yes | The pivot to a 3D scene motivates. "Each top-level dictionary is a cube" appears only as a caption.
+31 | 4 | 1 | yes | "Any CSS color name" is the app's vocabulary, not dtab's. Say so.
+32 | 4 | 2 | yes | Caption is "(nothing extra)". Values are strings, so the app parses ".5" and "1". Unstated.
+33 | 4 | 2 | yes | "In degrees." is the entire unit spec. The language has no units; the app decides.
+34 | 4 | 3 | yes | The most important sentence in the talk ("dtab only hands over strings. This app chooses to run click as JavaScript") sits in a small footer. Make it a slide, and add the security point.
+35 | 4 | 2 | yes | Four repeats. The DTAB text overflows the pane and "y -" is cut off on cube3.
+36 | 3 | 3 | yes | The slide defeats its own advice. Aligned spacing leaks into data: "y  .7" becomes " .7" and "x  1" becomes " 1", both visible in the JSON. "I like it like this" followed by proof that alignment changes values. "Extra tabs are free" is undefined.
+37 | 4 | 3 | yes | Comma fan-out is the sharpest feature. The JSON is too long to read, so the work is hidden. Nested commas: undefined.
+38 | 4 | 2 | yes | Title promises "every character explained." "background sky" is never explained. It is app vocabulary.
+39 | 2 | 3 | yes | The recap says "that is all of it." It omits commas, lists, multiline strings, and the tag. The claim is false by the talk's own slides.
+40 | 3 | 2 | yes | Two package names, "dtab" on pip and "deltatab" on npm, unexplained. Code is cut off mid-line. Nothing says what parse returns or what it raises. Errors are loud, but the error type is never shown.
+41 | 2 | 2 | yes | Ends on a playground link. No spec link. The grammar's authority is the repo, and I would want the spec there.
+
+PART 2
+
+Note: the sheet heading says Q1..Q7, but the quiz lists Q1 to Q10. I answered all ten.
+
+Q1
+    server→host localhost→ports→, 80→, 443
+    debug true
+Lone commas are followed by a space, as on slide 17. "ports" holds only comma entries, so it becomes a list. Tab after a value is a sibling (slide 14).
+
+Q2
+    {"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+The depth-1 line "e,f→g 3" sits under a. The comma writes to e and f, and both get g = "3".
+
+Q3
+The first line makes name a string; the second tries to turn that string into a container. Slide 10 says that is a loud error, not an override.
+
+Q4
+    {"x": {}}
+The tab after x steps into x. The text after that tab starts with a space, so it is an empty-key entry, which slide 24 calls a comment. x has no children. The talk never says a tab ends a key, so this is my reading.
+
+Q5
+    script python
+    → print("hi")
+    → print("bye")
+JSON: {"script": "print(\"hi\")\nprint(\"bye\")"}. The tag "python" is not data (slide 28).
+
+Q6
+    db→user→name admin
+
+Q7
+String.
+
+Q8
+    cube
+    →color red
+    → size 2
+The space after the tab turns the line off (slide 20).
+
+Q9
+    {"cube": {"color": "red", "x": "1", "y": "2"}}
+Position is off, so x and y attach to cube, as in slide 21. The caption's rule would point at color, a string, which cannot hold children. The JSON is the only evidence for the rule.
+
+Q10
+" 1", a string with one leading space and then 1. The first space splits key from value. The second is part of the value.
+
+PART 3
+
+Unanswered:
+1. Is there a formal grammar? Which characters can a key hold, does a tab end a key, and is a tab after a key different from a tab after a value?
+2. Escapes. How do I write a literal comma in a key, or a value with a leading space, without the aligned-space trap on slide 36? How does a multiline string hold a line that begins with a tab?
+3. Who decides which keys are special (click, report, query, background)? If "the app decides" is the whole language, a .dtab file means different things in different apps. Does any app run code without being told to?
+
+Lost or bored: confused at 9, 10, 14, 21. Bored from 29 to 35. At 31 to 35 I would have checked my phone.
+
+Out of order:
+- Tab meaning changes at 14 without warning. Put the sibling rule on slide 12 or add a slide between 12 and 13.
+- Errors first appear at 10 but the list rule that contradicts them comes at 17. Move the list rule up or state the shape rule explicitly.
+- Security note belongs at 26, not at 34.
+- Suggested order: 1 to 5, 6 to 7, 12 to 14 (with the sibling rule), 8 to 10 (merge and errors), 15 to 18 (commas and lists), 19 to 25 (comments), 26 to 29 (strings), 30 to 37 (app), 38 to 41 (recap and try).
+
+Cut: 23 (second comment slide), 28 or 29 (same idea twice), 35 (repeat, overflowing text), and 13 if the vertical form is covered by 11.
+
+Missing: a one-page formal grammar; escaping rules; what parse returns and which error type it raises; the tag rule written as a rule; a security note on running code from config; comparison with TOML and S-expressions, which I expected and did not see. The talk compares only with JSON and YAML.
+
+Overall: I would not use dtab where whitespace can be data, and slide 36 shows it can be. I would try it on a flat toy config to see whether the tab rule survives an afternoon of editing.

@@ -1,0 +1,111 @@
+PART 1
+
+01 | boredom 2 | confusion 4 | follows yes | Cool dice, but a wall of arrows I can't read yet. Hook is fine, I'll wait.
+02 | boredom 3 | confusion 2 | follows yes | Finally a reason. JSON is noisy, YAML guesses. Slide was still half-typed when captured.
+03 | boredom 3 | confusion 2 | follows yes | Obvious. Why is there a dot? Nobody says what the dot means.
+04 | boredom 2 | confusion 1 | follows yes | No types, 555 is a string. Fine. Who needs numbers in config?
+05 | boredom 4 | confusion 2 | follows yes | One line, "empty for now." Zoned out for a second.
+06 | boredom 2 | confusion 2 | follows yes | Tab means nested. This is the actual idea. Took me a sec to see the arrows are tabs.
+07 | boredom 4 | confusion 1 | follows yes | Same as 6, one level deeper. Redundant. I'd have checked my phone.
+08 | boredom 3 | confusion 3 | follows yes | Title asks "why Delta," slide only shows merging. Two people blocks, no clear answer.
+09 | boredom 3 | confusion 4 | follows no | Caption says "later wins." Picture shows bob nested in bob, first bob greyed, age 24 still there. Doesn't show the caption. Lost.
+10 | boredom 3 | confusion 4 | follows yes | Error box is good, errors are loud. But JSON still shows "age": "25" greyed out. Did it parse or not?
+11 | boredom 3 | confusion 1 | follows yes | JSON with indents. Fine.
+12 | boredom 3 | confusion 3 | follows yes | Faint tab arrow makes "cube→ color red" look like a gap. Why do I need one line?
+13 | boredom 4 | confusion 1 | follows yes | Same as 11, one level deeper. Checked my phone here.
+14 | boredom 3 | confusion 4 | follows yes | "x 3→y 2→z 4" on one line. Had to read it slowly. Tabs are hard to see again.
+15 | boredom 3 | confusion 2 | follows yes | Three cube lines merging. Idea is clear. Trade-off line is good, but it's a long way to say it.
+16 | boredom 2 | confusion 2 | follows yes | "bob,billy" is shorter. I'd use this. Still typing when captured.
+17 | boredom 2 | confusion 3 | follows yes | Lone comma makes a list. Cute. Unclear what a single comma entry does.
+18 | boredom 2 | confusion 2 | follows yes | Error says list vs dictionary, dtab won't guess. This is the part I'd trust.
+19 | boredom 3 | confusion 2 | follows yes | "Most common comment turns a line off." That's not a comment. Name is confusing. Here's a cube.
+20 | boredom 2 | confusion 2 | follows yes | Space in front greys the line out. Simple. I'd use this in my editor.
+21 | boredom 3 | confusion 4 | follows yes | Turn off position, x and y jump up to cube. That's the surprise. The "last line still on" rule I'd have to re-read.
+22 | boredom 3 | confusion 2 | follows yes | Cmd+/ in VS Code does this. Practical.
+23 | boredom 3 | confusion 2 | follows yes | Space makes a note. Feels like a second kind of comment, overlaps 20 and 24.
+24 | boredom 3 | confusion 3 | follows yes | Empty key is a comment. Clever. Feels like a hack that got called a feature.
+25 | boredom 3 | confusion 3 | follows yes | Comment after a value, after a tab. The tab between "red" and the note is invisible to me.
+26 | boredom 2 | confusion 3 | follows yes | click is a string with JavaScript in it. Now I want to know what click does. Answer comes at 34.
+27 | boredom 3 | confusion 3 | follows yes | Multiline. The \n in JSON is ugly. Says a value can hold a tab. Never shows one.
+28 | boredom 3 | confusion 3 | follows yes | Tag is not data, fine. But the "python" block has JS "await" in it. Confusing.
+29 | boredom 4 | confusion 2 | follows yes | Each block its own color. "query sql" has nothing under it. Checked my phone here.
+30 | boredom 1 | confusion 3 | follows yes | Finally a cube! Hook works. But the jump from "any language" to 3D is abrupt. Should be earlier.
+31 | boredom 2 | confusion 1 | follows yes | Color name, red cube. Obvious. Fun.
+32 | boredom 3 | confusion 2 | follows yes | Note says "(nothing extra)." The .5 string is never explained. Cube moves.
+33 | boredom 2 | confusion 1 | follows yes | Rotation in degrees. Cube rotates. Fine.
+34 | boredom 2 | confusion 3 | follows yes | click js runs JavaScript, and the app decides that, not dtab. First real question: is running code from a config file safe?
+35 | boredom 3 | confusion 3 | follows yes | Four cubes. Right side is cut off, and the cube3 line runs past the edge. Can't read the full thing.
+36 | boredom 3 | confusion 4 | follows no | "Stylistically I like it" is a style tip dropped in mid-build. Extra spaces change values: x  1 is " 1". JSON shows " .7" and I'd miss that.
+37 | boredom 2 | confusion 3 | follows yes | Commas fan out to twelve values. Nice. Can't count them, the JSON is cut off at the bottom.
+38 | boredom 2 | confusion 2 | follows yes | Callback to slide 1. Good. Now the whole scene is readable.
+39 | boredom 2 | confusion 2 | follows yes | Recap. Clear. JSON still typing on screen.
+40 | boredom 3 | confusion 2 | follows yes | pip, npm, GitHub. Python snippet is cut off. Now I'm curious, should have been earlier.
+41 | boredom 2 | confusion 1 | follows yes | Press e to edit. Finally something to do. Should have been earlier, not last.
+
+PART 2
+
+Note: the quiz lists Q1 to Q10, so all ten are answered.
+
+Q1
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+Q3
+`name Bob` makes name a string. `name→first Bob` tries to turn that string into a dictionary. dtab won't change a value's shape, so it errors (slide 10).
+
+Q4
+{"x": {}}
+The tab after x starts a new entry. " hello" begins with a space, so it is a comment (an entry with an empty key) and is dropped.
+
+Q5
+script python
+→print("hi")
+→print("bye")
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+Q8
+cube
+→color red
+→ size 2
+
+Q9
+{"cube": {"color": "red", "x": "1"}}
+The off line (position) disappears, and x now belongs to cube (slide 21).
+
+Q10
+" 1". The first space is the separator. The second space is part of the value, so x is a string with a leading space.
+
+PART 3
+
+Top 3 unanswered questions:
+1. Does a plain string just get overwritten by a later one? Slides 9 and 10 never show age 24 then age 25 cleanly.
+2. Is running click code from a config file safe? Who decides what runs?
+3. How do I put a real tab inside a value? Slide 27 says it can and never shows it.
+
+Lost or bored:
+- Lost at 9 and 10 (the JSON doesn't match the captions), 21 (the parent rule), and 36 (extra spaces change values).
+- Bored at 5 and 7. Checked my phone at 13 and 29. 11 to 15 say the same idea five times.
+
+Out of order:
+- The cube (30 to 34) comes too late. Move it right after 2 as the hook.
+- 26 to 29 (code in strings) makes no sense before the cube exists. Move it after 34.
+- 36 (the style tip) breaks the flow right before the payoff. Move it next to 23 and 24, with the other ways a space bites.
+
+Order I'd want: 1, 2, 30 to 33, 3 to 4, 5 to 7, 8 to 10, 11 to 15, 16 to 18, 19 to 25, 26 to 29, 34, 35 to 38, 39 to 41.
+
+Cut: 7 (repeats 6), 13 (repeats 11), 23 (repeats 20 and 24), and 29 (the empty sql block) unless you fill it in.
+Missing: an example with a real tab inside a value, an example of an indent mistake and its error, and a non-Python example of reading the file (slide 40 is Python only).
+
+Overall: Maybe. The cube demo made me want to try it, and loud errors are a real plus. But the invisible space rules (a space that turns a line off, a space that becomes part of a value) would bite me, so I'd test it on a throwaway file first.

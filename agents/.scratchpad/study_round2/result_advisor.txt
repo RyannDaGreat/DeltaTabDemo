@@ -1,0 +1,110 @@
+## PART 1
+
+```text
+01 | boredom 2 | confusion 1 | follows yes | Clear promise. The side-by-side is busy, but I can follow it.
+02 | boredom 2 | confusion 2 | follows yes | Motivation is stated. "YAML guesses types" is asserted and never shown.
+03 | boredom 2 | confusion 1 | follows yes | One rule, one example. Clean.
+04 | boredom 2 | confusion 2 | follows yes | "One type: string" is a bold choice. "For simplicity" is a reason, not a demonstration. Where do numbers go?
+05 | boredom 3 | confusion 2 | follows yes | An empty dictionary, "for now." Reasonable, but nearly empty.
+06 | boredom 2 | confusion 2 | follows yes | Tabs as depth, shown with arrows. The core idea lands here.
+07 | boredom 3 | confusion 2 | follows yes | Same rule as 06, one level deeper. Merge with 06.
+08 | boredom 3 | confusion 3 | follows yes | Title says "Why Delta," but the slide shows merging, not why. The title promises a payoff I don't get here.
+09 | boredom 4 | confusion 4 | follows no | Title says "later lines win" and the notes say a string is replaced. No string is written twice. The second "bob" is at depth 0 and its child sits two tabs deep, with no level between. The JSON nests bob inside bob. I can't tell what was replaced.
+10 | boredom 3 | confusion 2 | follows yes | Error box is clear. "Errors are loud" is shown, not just claimed. Best slide so far.
+11 | boredom 3 | confusion 1 | follows yes | Vertical form. Clear.
+12 | boredom 3 | confusion 3 | follows no | Jumps to horizontal with no reason. Why write a tree on one line? Slide 15 gives the reason, too late.
+13 | boredom 3 | confusion 2 | follows yes | Vertical again with three leaves. Repeats 11.
+14 | boredom 3 | confusion 3 | follows yes | "Next entry is a sibling" is the key rule. The tab after each value reads as both separator and depth step. Hard to read.
+15 | boredom 2 | confusion 2 | follows yes | "Trade width for height" is the right summary of 11-14. It belongs before 12.
+16 | boredom 3 | confusion 2 | follows yes | Comma fan-out is clear and useful.
+17 | boredom 3 | confusion 3 | follows yes | Lists come from comma-only dictionaries. Why would a config need lists? The reason is not stated.
+18 | boredom 2 | confusion 2 | follows yes | Errors again, now for lists. Good callback to 10.
+19 | boredom 3 | confusion 2 | follows yes | Comments introduced. The cube "hero" appears without context, but it is clear enough.
+20 | boredom 3 | confusion 3 | follows yes | Space turns a line off. Grey text is faint. Slide 03 said spaces belong to the value. A leading space now changes meaning, and nothing bridges the two.
+21 | boredom 3 | confusion 4 | follows yes | The parent rule is the hardest idea in this section and gets one small slide. I reread it twice. Needs a diagram and an explicit rule.
+22 | boredom 3 | confusion 2 | follows yes | Commenting a block line by line. Useful editor tip. Repeats 20.
+23 | boredom 3 | confusion 2 | follows yes | Same space as a note. Neat reuse, but thin. Merge with 22.
+24 | boredom 3 | confusion 3 | follows yes | "Delete the key's letters" explains why. This is the most interesting mechanism in the comment section, and it comes late.
+25 | boredom 4 | confusion 3 | follows yes | Mid-line comments and comments between path steps. Cluttered. One example is enough.
+26 | boredom 3 | confusion 2 | follows yes | "Strings can hold code." Clean. Why a config holds JavaScript is not said.
+27 | boredom 4 | confusion 3 | follows yes | Multiline rule is subtle. The JSON is cut off, so the \n is hidden. "Also how a value holds a tab" is claimed, not shown.
+28 | boredom 3 | confusion 2 | follows yes | "The tag is not data." Clear point, clearly made.
+29 | boredom 4 | confusion 3 | follows yes | Mostly repeats 28. The "query sql" line has no body and looks unfinished.
+30 | boredom 4 | confusion 2 | follows no | Sharp turn from text to a 3D dice scene. Why does the talk now need cubes? The motivation is missing.
+31 | boredom 4 | confusion 1 | follows yes | One property per slide. Slow.
+32 | boredom 4 | confusion 1 | follows yes | Position. The notes say "nothing extra." A slide that adds nothing. Cut.
+33 | boredom 4 | confusion 1 | follows yes | Rotation, "in degrees." One-word slide.
+34 | boredom 4 | confusion 3 | follows yes | "dtab only hands over strings" is the honest point. It belongs next to 26.
+35 | boredom 3 | confusion 3 | follows yes | Four cubes. The JSON panel is cut off and the cube3 and cube4 lines are hard to parse.
+36 | boredom 3 | confusion 3 | follows yes | "x  1" is the string " 1." Important gotcha, but tucked into a stylistic aside. Give it its own rule.
+37 | boredom 4 | confusion 3 | follows yes | Twelve values from one line. Clever. Fourth time the same scene is shown.
+38 | boredom 3 | confusion 2 | follows yes | Payoff. The opening scene now reads. But the slide says "every character explained" and shows no explanation.
+39 | boredom 2 | confusion 2 | follows yes | Good summary. "That is all of it" is too strong: comma fan-out, lists, and delta are not in it.
+40 | boredom 2 | confusion 2 | follows yes | Four names for one thing: dtab, DeltaTab, deltatab, DeltaTabDemo. Say which is which.
+41 | boredom 2 | confusion 2 | follows yes | Good close. Tell me what to try first.
+```
+
+## PART 2
+
+The heading in the brief says Q1..Q7, but the quiz has ten questions. I answered all ten.
+
+**Q1.**
+```text
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2.** `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+The bare `a` line on line 3 does nothing new. The `e,f` key fans out to `e` and `f`.
+
+**Q3.** `name` is already the string "Bob", and line 2 tries to make it a dictionary. dtab does not replace a string with a container, so it fails loudly on line 2.
+
+**Q4.** `{"x": {}}`. The space after the tab turns the rest of the line into a comment, so `x` holds only an empty-key entry and no data.
+
+**Q5.**
+```text
+script python
+→print("hi")
+→print("bye")
+```
+JSON value: `"print(\"hi\")\nprint(\"bye\")"`. The tag `python` is not data.
+
+**Q6.** `db→user→name admin`
+
+**Q7.** String.
+
+**Q8.**
+```text
+cube
+→color red
+→ size 2
+```
+
+**Q9.** `{"cube": {"color": "red", "x": "1"}}`. `position` is off, so `x` belongs to `cube`, the last line above it that is still on.
+
+**Q10.** `" 1"`. The first space splits key from value. The second space is part of the value.
+
+## PART 3
+
+- **Unanswered:**
+  1. Escaping. How do I write a key with a space or comma, a value with a leading space, or a literal tab? The talk shows tricks but no rule.
+  2. Evidence. "JSON is noisy" and "YAML guesses types" are asserted. Who uses this, and what does a real config look like? Every example is a cube.
+  3. Errors. What is the full set, and when does each fire? Across merged files, is the error reported on the line or the file?
+
+- **Lost or bored:** 09 (example doesn't match its title), 12 (horizontal with no reason), 21 (parent rule), 25 (mid-line comments), 27 (multiline, hidden JSON), 30 (sudden shift to 3D), 31-33 (one property per slide), 37 (fourth repeat of the same scene).
+
+- **Out of order:**
+  - Put 15 before 12, so the reason for horizontal comes first.
+  - Fix 09 so it shows a real overwrite, then put it before 08.
+  - Move the comment block (19-25) to right after 07. It depends only on keys, values, and tabs.
+  - Move 34 next to 26. Both are about strings holding code.
+  - Say why cubes exist before 30.
+
+- **Cut or merge:** 07 into 06. 22 and 23 into one. 25 down to one example. 31-33 into one "other properties" slide. 35 or 37, since both show the four-cube scene. 29 down to two languages.
+  Missing: an escaping section, the full error list, one real non-cube config, and a line on when not to use dtab.
+
+- **Would I try it?** For a small personal config, yes. Slides 1-10 teach the core clearly. I would not adopt it for a team config until escaping and the error rules are written down.

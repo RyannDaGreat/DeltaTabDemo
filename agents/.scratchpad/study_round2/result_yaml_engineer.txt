@@ -1,0 +1,109 @@
+PART 1
+
+01 | boredom 2 | confusion 3 | follows yes | Wall of arrows and colors. I can see the arrows, but not yet what the spaces mean. Promise noted.
+02 | boredom 3 | confusion 1 | follows yes | Good motivation. Frame cut off mid-word ("NO bec", JSON still typing).
+03 | boredom 2 | confusion 1 | follows yes | The dot for space helps. "The rest of the line" is the value. I'll hold you to that when tabs show up.
+04 | boredom 2 | confusion 2 | follows yes | Everything is a string. Good for coercion, bad for me: every app now converts its own ports and booleans.
+05 | boredom 2 | confusion 2 | follows yes | `person` alone gives `{}`. "Empty, for now" is not an answer. What does my app get, an error or an empty dict?
+06 | boredom 2 | confusion 2 | follows yes | Tabs make depth. A visible arrow beats invisible spaces. Still, tab-versus-space is my scar tissue.
+07 | boredom 3 | confusion 2 | follows yes | Same rule again. Also a defect: DTAB has `city Boston`, the JSON drops it.
+08 | boredom 2 | confusion 3 | follows yes | The merge clicks. "Why Delta" gets answered with "merges in", which is thin.
+09 | boredom 2 | confusion 4 | follows no | Broken example. The second `bob` sits at two tabs, so it nests inside `bob`. The caption says a string gets replaced, but no string is replaced. Rule or typo? I can't tell.
+10 | boredom 2 | confusion 2 | follows yes | Loud error at line 4 is what I want. The greyed JSON shows `"age": "25"`, which the error says can't exist. Misleading ghost.
+11 | boredom 2 | confusion 1 | follows yes | Obvious. Fine.
+12 | boredom 2 | confusion 2 | follows yes | One line. The arrow after `cube` is a step. Clear enough.
+13 | boredom 3 | confusion 1 | follows yes | Repeats 11 with one more level. I checked my phone here.
+14 | boredom 3 | confusion 3 | follows yes | One character, two meanings: a step after a key, a sibling after a value. I had to reread.
+15 | boredom 3 | confusion 2 | follows yes | Width traded for height. Right trade. Tell me when to pick which.
+16 | boredom 3 | confusion 3 | follows yes | Comma shows up with no warning. `bob,billy` means two keys. JSON frame still typing.
+17 | boredom 3 | confusion 3 | follows yes | Lone comma as list marker. That's YAML's dash. But now comma means three things.
+18 | boredom 2 | confusion 3 | follows yes | Loud error. This is the reason I'm still listening.
+19 | boredom 2 | confusion 2 | follows yes | Comments turn lines off. The space rule hasn't been stated yet, so this is a tease.
+20 | boredom 2 | confusion 3 | follows yes | A leading space greys out a line. A stray space now silently drops data, the exact thing slide 18 said dtab doesn't do.
+21 | boredom 3 | confusion 4 | follows yes | `x` and `y` silently move up to `cube`. The caption says "the last line above that is still on," but `color red` is still on and is the last line above. Caption wrong, or rule different? Silent shape change is my worst fear.
+22 | boredom 3 | confusion 2 | follows yes | Block off line by line. Cmd+/ is a good touch.
+23 | boredom 2 | confusion 2 | follows yes | A note with a leading space. Same trick as the off-line. Clear.
+24 | boredom 2 | confusion 3 | follows yes | The "oh" slide. But the reason is an implementation accident. I'd have wanted the rule first.
+25 | boredom 3 | confusion 4 | follows yes | Comment after a tab. The tab ends `red`, so the value is not "the rest of the line" as slide 3 said. Contradiction. Comment between path steps is hard to read by eye.
+26 | boredom 2 | confusion 2 | follows yes | Code in a config value. Who runs it? And `click` shows up before any app or scene exists.
+27 | boredom 3 | confusion 3 | follows yes | Deeper lines as text is clear. The `js` tag on the key line vanishes from the JSON, and no rule says so. "This is how a value holds a tab" is claimed, not shown.
+28 | boredom 2 | confusion 3 | follows yes | Tag is not data. OK. But the "python" example uses `await cube.sleep(0.5)`, which is JavaScript, not Python.
+29 | boredom 3 | confusion 3 | follows yes | `query sql` has no body and is missing from the JSON. The `\t` in the Python report is a useful example.
+30 | boredom 2 | confusion 2 | follows yes | The 3D scene arrives. Change of gear. Fine.
+31 | boredom 3 | confusion 1 | follows yes | One attribute. I checked my phone here.
+32 | boredom 3 | confusion 2 | follows yes | JSON has `".5"` as a string, but the app turns it into a position. So the app converts. That bends "every value is a string."
+33 | boredom 3 | confusion 1 | follows yes | Degrees, but the unit is only in a note. Where is the list of keys the app understands? Phone check here too.
+34 | boredom 3 | confusion 2 | follows yes | Footer says the app runs `click` as JavaScript. This is the payoff, and the security question lands here, not at slide 26.
+35 | boredom 3 | confusion 3 | follows yes | Line 3 runs off the panel. JSON still has `cube1` `click`, which the DTAB on the left doesn't. Cube4 row is visually broken.
+36 | boredom 3 | confusion 3 | follows yes | `x  1` is `" 1"`. Alignment silently changes data. The presenter likes it this way. I don't.
+37 | boredom 3 | confusion 4 | follows yes | Twelve values from one line, two comma fan-outs in one line. I would have to count it by hand.
+38 | boredom 3 | confusion 2 | follows yes | The callback. Promises "every character explained," but there are no callouts, only the footer.
+39 | boredom 3 | confusion 2 | follows yes | Good recap. JSON frame cut at `"age": "`.
+40 | boredom 3 | confusion 3 | follows yes | Package names differ (`dtab` vs `deltatab`). Python sample cut at `read(`. Tag `py` vanishes from the JSON again.
+41 | boredom 2 | confusion 2 | follows yes | The playground. This is where I'd test it. JSON cut in frame.
+
+PART 2
+
+(All ten questions answered. The spec header said Q1..Q7, but the list has Q1..Q10.)
+
+Q1.
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2. `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+Q3. Line 1 makes `name` the string "Bob", and line 2 tries to step in with a tab to make `name` a dictionary, which dtab won't do: it won't replace a string with a container.
+
+Q4. `{"x": {}}`. The tab after `x` steps in, and the space after that tab makes `hello` a comment (an entry with an empty key). Comments hold no data, so `x` is an empty dictionary, the same as slide 24.
+
+Q5.
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+Q6. `db→user→name admin`
+
+Q7. String.
+
+Q8.
+```
+cube
+→color red
+→ size 2
+```
+
+Q9. `{"cube": {"color": "red", "x": "1"}}`. Per slide 21's JSON, `x` moves up to `cube`. The caption's wording doesn't match that, so I followed the JSON.
+
+Q10. `" 1"`. The first space is the separator, and the second space is kept as part of the value (slide 36).
+
+PART 3
+
+Three questions the talk left open for me:
+1. Does a tab end a value? Slide 3 says "the rest of the line" is the value. Slides 25 and 36 act as if a tab ends it.
+2. Who runs `click`? If I open a dtab file from a colleague, does it run JavaScript? Is there a sandbox? Slide 26 says "just a string." Slide 34 says the app runs it.
+3. `click python` and `query sql` have no body. Is "python" or "sql" data? Why is `query` missing from the JSON on slide 29?
+
+Where I got lost or bored:
+- Phone check: 13, 31, 33.
+- Lost: 9, 14, 21, 25, 27–29, 35–37.
+- Broken or mismatched slides: 7 (city missing from JSON), 9 (nested `bob`), 10 (ghost `"age": "25"`), 21 (caption contradicts JSON), 28 (JavaScript under a "python" tag), 29 (`query` missing), 35 (`click` bleeds into JSON, line overflows the panel), 38 (promises callouts it doesn't have).
+- 32: the app converts `.5` to a number, so "one type: string" belongs to the parser, not the app.
+
+Out of order: slides 26–29 (click, tags, multiline, any language) come before the 3D scene. `click` means nothing until slide 34. Move 26–29 to sit right before 34.
+
+What I'd cut: 13 (repeats 11). Merge 31–33 into one attributes slide. 38 duplicates 39 unless it gets real callouts.
+
+What's missing:
+- One rules slide before 26: tab ends a value, leading space comments out a line.
+- A key reference: which keys the app understands (`color`, `position`, `rotation`, `click`, `size`, `background`), and their units.
+- What happens with an empty body, and what happens with a stray space in a value.
+
+Would I try dtab? I'd open the playground for an afternoon. I wouldn't put it in a production config until the two silent cases (alignment spaces, and comments that hide data) have a linter that warns on them. YAML burned me by guessing. dtab burns quieter.

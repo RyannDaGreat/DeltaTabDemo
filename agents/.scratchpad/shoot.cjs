@@ -7,7 +7,13 @@ const URL = process.env.DECK_URL || "http://localhost:47311/";
 const [first = 1, last = 99, outName = "shots"] = process.argv.slice(2);
 const out = path.join(__dirname, outName);
 fs.mkdirSync(out, { recursive: true });
-const SETTLE_MS = 1400, TYPE_SETTLE_MS = 4500, MID_MS = 380;
+const MID_MS = 380, SCENE_TWEEN_MS = 600, MAX_WAIT_MS = 15000;
+
+/** Command (waits on the page). Resolves once no text pane is animating, plus the scene's tween time. */
+async function settled(page) {
+  await page.waitForFunction(() => !document.querySelector('[data-busy="true"]'), { timeout: MAX_WAIT_MS, polling: 50 });
+  await new Promise((r) => setTimeout(r, SCENE_TWEEN_MS));
+}
 (async () => {
   const browser = await puppeteer.launch({ headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const page = await browser.newPage();
@@ -23,8 +29,7 @@ const SETTLE_MS = 1400, TYPE_SETTLE_MS = 4500, MID_MS = 380;
     await page.keyboard.press("ArrowRight");
     await new Promise((r) => setTimeout(r, MID_MS));
     await page.screenshot({ path: path.join(out, `s${String(i).padStart(2, "0")}_mid.png`) });
-    const typed = await page.evaluate(() => !!document.querySelector(".caret"));
-    await new Promise((r) => setTimeout(r, typed ? TYPE_SETTLE_MS : SETTLE_MS));
+    await settled(page);
     await page.screenshot({ path: path.join(out, `s${String(i).padStart(2, "0")}.png`) });
   }
   console.log("slides:", total, "errors:", errors.length);

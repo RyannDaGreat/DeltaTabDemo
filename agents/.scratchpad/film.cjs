@@ -16,7 +16,9 @@ fs.mkdirSync(out, { recursive: true });
   const cdp = await page.target().createCDPSession();
   const frames = [];
   let t0 = 0;
+  let recording = true; // frames still in flight after stopScreencast must not be acked: the target may be gone
   cdp.on("Page.screencastFrame", async (f) => {
+    if (!recording) return;
     frames.push({ t: Date.now() - t0, data: f.data });
     await cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId });
   });
@@ -26,6 +28,7 @@ fs.mkdirSync(out, { recursive: true });
   frames.length = 0;
   await page.keyboard.press(dir === "back" ? "ArrowLeft" : "ArrowRight");
   await new Promise((r) => setTimeout(r, +seconds * 1000));
+  recording = false;
   await cdp.send("Page.stopScreencast");
   frames.forEach((f, i) => fs.writeFileSync(path.join(out, `f${String(i).padStart(3, "0")}_${String(f.t).padStart(4, "0")}ms.jpg`), Buffer.from(f.data, "base64")));
   console.log(frames.length, "frames ->", out);

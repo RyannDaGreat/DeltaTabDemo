@@ -35,3 +35,10 @@ slides.forEach((s, i) => {
   const have = SCREEN_W * (1 - s.settings.split);
   if (need > have) console.log(`JSON TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
 });
+// Height check: does the dtab fit its pane without scrolling? (title 72px and note 40px from styles.css)
+const MAIN_H = 1080 - 72 - 40, LINE_EM = 1.5, PAD_V_PX = 64 + 40;
+slides.forEach((s, i) => {
+  const need = textExtent(s.dtab, 4).lines * CODE_PX * LINE_EM * s.settings.zoom + PAD_V_PX;
+  const have = MAIN_H * s.settings.lsplit;
+  if (need > have) console.log(`TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
+});
