@@ -5,3 +5,6 @@ package-lock.json
 agents/.scratchpad/logs/
 agents/.scratchpad/shots*/
 agents/.scratchpad/*.png
+agents/.scratchpad/film/
+agents/.scratchpad/study/material/
+agents/.scratchpad/study/p_*/
