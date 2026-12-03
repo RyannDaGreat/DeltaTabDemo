@@ -775,12 +775,101 @@ appendix
 				, no empty list
 				, few tools, and few people know it
 	,
+		section How to break dtab
+		title How to break dtab
+		note A small valid file. Each slide breaks it a different way; the error appears under the last good JSON.
+		split .5
+		tabs show
+		spaces show
+		zoom 2
+		jsonzoom 1.6
+		dtab dtab
+			person
+				name Bob
+				pets
+					, cat
+					, dog
+	,
+		title A JSON habit
+		note Keys may hold only letters, digits and _ . - / ?. A colon is an error, not part of the key.
+		dtab dtab
+			person
+				name: Bob
+				pets
+					, cat
+					, dog
+	,
+		title Quotes too
+		note No quotes in dtab: a quoted key is an error too.
+		dtab dtab
+			person
+				"name" Bob
+				pets
+					, cat
+					, dog
+	,
+		title A comma needs keys on both sides
+		note name,nick writes to two keys. Two commas in a row, or a comma with nothing after it, is an error.
+		dtab dtab
+			person
+				name,,nick Bob
+				pets
+					, cat
+					, dog
+	,
+		title Lists and keys do not mix
+		note pets holds comma entries, so it is a list. A named key in it is an error: list or dictionary? dtab will not guess.
+		dtab dtab
+			person
+				name Bob
+				pets
+					, cat
+					best dog
+	,
+		title A string cannot become a dictionary
+		note name is already the string Bob. A later line cannot put keys inside it.
+		dtab dtab
+			person
+				name Bob
+				pets
+					, cat
+					, dog
+			person	name	first Bob
+	,
+		title A dictionary cannot become a string
+		note pets is already a list. A later line cannot replace it with a string.
+		dtab dtab
+			person
+				name Bob
+				pets
+					, cat
+					, dog
+			person	pets cat
+	,
+		title Not an error: spaces for tabs
+		note Indent with spaces and every line under person starts with a space: a comment. No error, just missing data. Indent with tabs.
+		dtab dtab
+			person
+			    name Bob
+			    pets
+			        , cat
+			        , dog
+	,
+		title Not an error: a space in a key
+		note A key ends at its first space, so this is first = "name Bob". Write first_name instead.
+		dtab dtab
+			person
+				first name Bob
+				pets
+					, cat
+					, dog
+	,
 		section This deck
 		title This deck is a dtab file
 		note This is deck.dtab, the file that runs this talk. Scroll through it.
 		anim snap
 		split .62
-		tabs show
+		spaces hide
 		zoom .85
 		jsonzoom .9
 		source deck
