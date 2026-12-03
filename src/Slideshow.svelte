@@ -16,6 +16,7 @@
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
   import Overview from "./Overview.svelte";
+  import GithubLink from "./GithubLink.svelte";
 
   let { onplay } = $props();
 
@@ -150,6 +151,7 @@
     {#key slide.title}
       <h1 in:fade={{ duration: TRANSITION_MS, delay: TRANSITION_MS / 2 }} out:fade={{ duration: TRANSITION_MS / 2 }}>{slide.title}</h1>
     {/key}
+    <span class="corner"><GithubLink /></span>
   </header>
 
   <main>
@@ -220,6 +222,11 @@
     font-size: var(--title-font-size);
     font-weight: 400;
     letter-spacing: 0.01em;
+  }
+  .corner {
+    grid-area: 1 / 1;
+    justify-self: end;
+    padding-right: var(--space-m);
   }
   main {
     position: relative;

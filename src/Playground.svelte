@@ -6,6 +6,7 @@
   import CodeEditor from "./CodeEditor.svelte";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
+  import GithubLink from "./GithubLink.svelte";
 
   let { initial = "", onback } = $props();
 
@@ -46,7 +47,10 @@
   <header>
     <button onclick={onback}>← slides</button>
     <h1>Playground</h1>
-    <label><input type="checkbox" bind:checked={showSpaces} /> show spaces</label>
+    <span class="right">
+      <label><input type="checkbox" bind:checked={showSpaces} /> show spaces</label>
+      <GithubLink />
+    </span>
   </header>
   <main>
     <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS}>
@@ -88,7 +92,10 @@
     font-size: var(--small-font-size);
     cursor: pointer;
   }
-  label {
+  .right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
     justify-self: end;
   }
   button:hover,
