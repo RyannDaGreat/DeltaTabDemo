@@ -264,9 +264,21 @@ slides
 				, milk
 				first bread
 	,
+		title Lists can hold dictionaries
+		note A comma entry is like any key: tab in under it and it holds a dictionary. This milk has a brand.
+		anim edit
+		dtab dtab
+			shopping
+				, eggs
+				,
+					item milk
+					brand Happy Cow
+				, bread
+	,
 		section Comments
 		title Comments
 		note The most common comment turns a line off. Here is a cube to try it on.
+		anim type
 		spaces show
 		dtab dtab
 			cube
