@@ -217,8 +217,17 @@ slides
 				bob,billy
 					age 24
 	,
+		title A list, by hand
+		note Without lists, you would number the keys yourself.
+		dtab dtab
+			shopping
+				item1 eggs
+				item2 milk
+				item3 bread
+	,
 		title Lists
 		note A lone comma appends an entry. A dictionary of only comma entries becomes a list.
+		anim restructure
 		dtab dtab
 			shopping
 				, eggs
