@@ -48,3 +48,4 @@
 - [x] Equivalent forms at the end of Vertical and horizontal (user #65)
 - [x] Shift+Left/Right flick with no animation (user #66)
 - [x] Valid JavaScript in The whole language; items separated (users #67-69)
+- [x] Multiple cursors in the editor, incl. Alt+drag columns (user #70)

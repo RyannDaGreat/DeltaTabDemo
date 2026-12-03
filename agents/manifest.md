@@ -183,6 +183,7 @@ error in the scene pane instead of being silently dropped.
 67. (Quoting `code js` / `deeper lines under a string are its text`.) "Why not use console.print(deeper lines), make it valid?"
 68. "Nicer when they're separated." (Pasted The whole language with a blank line between items.)
 69. (Pasted it again with `//Multiline Strings` as the first line of the js block.)
+70. "I assume this will allow for multiple cursors?"
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
