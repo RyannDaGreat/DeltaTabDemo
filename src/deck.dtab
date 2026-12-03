@@ -19,9 +19,11 @@
    cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
+   preview     json, yaml or toml: the language of the right pane. json is dtab's own output (every value a
+               string); yaml and toml show the same data the way those languages write it, for comparison.
    json        expanded or compact. Compact keeps short dictionaries on one line.
    zoom        dtab text size. Change it only where the text changes entirely; it applies after the edit.
-   jsonzoom    JSON text size, same rule.
+   jsonzoom    right pane text size (any preview language), same rule.
  The JSON and the 3D scene are computed from the dtab text. Never write them by hand.
  A slide whose dtab has an error shows the error under the last good JSON (on purpose for error slides).
 defaults
@@ -516,65 +518,71 @@ appendix
 			shopping
 				, milk
 	,
-		title Six rows
-		note The same six rows for every language. Here is dtab, written in dtab.
+		title One config, four languages
+		note A small app config. On the right, the same data as JSON: braces, quotes, an escaped \"hi\", and no comment, because JSON has none.
 		section Other languages
 		json expanded
-		split .55
-		zoom 1.2
-		jsonzoom .9
 		dtab dtab
-			dtab
-				types string
-				strings as typed, no quotes
-				nesting tabs
-				escapes none
-				comments a space before the entry
-				cat merges
+			 web app settings
+			server
+				host 0.0.0.0
+				port 8080
+				debug false
+			country NO
+			version 1.10
+			admins
+				, alice
+				, bob
+			motd txt
+				Welcome!
+				Say "hi".
 	,
-		title JSON
-		note JSON: strict and everywhere, but noisy to write by hand, and no comments.
-		dtab dtab
-			json
-				types string, number, boolean, null, array, object
-				strings in double quotes
-				nesting braces and brackets
-				escapes \" \\ \/ \b \f \n \r \t \uXXXX
-				comments none
-				cat invalid: two objects in a row
+		title YAML: the closest cousin
+		preview yaml
+		note YAML keeps the comment and drops the braces. But NO and 1.10 need quotes: YAML reads 1.10 as the number 1.1, and YAML 1.1 parsers read NO as false. dtab has one type, so nothing needs quotes.
 	,
-		title YAML
-		note YAML: light to read, but it guesses types. In YAML 1.1 parsers, the country code NO reads as false.
-		dtab dtab
-			yaml
-				types guessed from the text: NO can become false
-				strings plain, quoted, or block
-				nesting indentation with spaces
-				escapes in double quotes, like JSON
-				comments #
-				cat repeated keys: an error by the spec
+		title TOML: everything spelled out
+		preview toml
+		note TOML marks every type and quotes every string. server moves to a [server] table at the end, and the message needs escapes. TOML also forbids setting a key twice, so files do not stack.
 	,
-		title TOML
-		note TOML: explicit types and quoted strings. It forbids defining a key twice, so files cannot be stacked.
+		title dtab folds branches onto one line
+		preview yaml
+		zoom 1.5
+		tabs show
+		note A tab after a value moves on, so a whole branch fits on one line, no braces. YAML and TOML can inline too, with { } and [ ].
 		dtab dtab
-			toml
-				types string, integer, float, boolean, dates, array, table
-				strings in quotes, four kinds
-				nesting [table] headers or dotted keys
-				escapes \" \\ \n \t \uXXXX and more
-				comments #
-				cat error: a key cannot be defined twice
+			 web app settings
+			server	host 0.0.0.0	port 8080	debug false
+			country NO
+			version 1.10
+			admins	, alice	, bob
+			motd txt
+				Welcome!
+				Say "hi".
 	,
-		title INI
-		note INI: the closest in spirit, but no single standard. Python's configparser rejects a repeated section.
+		title Where dtab is worse
+		preview json
+		tabs hide
+		split 1
+		zoom 1.8
+		note Fair is fair. The cost of few rules: the program does the typing, and whitespace matters.
 		dtab dtab
-			ini
-				types none: the program decides
-				strings as typed
-				nesting [section], one level
-				escapes depends on the parser
-				comments ; or #
-				cat depends on the parser
+			worse
+				, no numbers or booleans: the program converts 8080
+				, keys can't have spaces; JSON keys can
+				, tabs and trailing spaces are invisible, and they matter
+				, no empty list
+				, new: few tools, few people know it
+	,
+		title Where dtab is better
+		note What you get for it.
+		dtab dtab
+			better
+				, one type: nothing is guessed
+				, no quotes, no escapes
+				, comments are part of the syntax
+				, later lines win: files stack with cat
+				, a line can hold a whole branch
 	,
 		section Inside the parser
 		title A comma is a key with no name

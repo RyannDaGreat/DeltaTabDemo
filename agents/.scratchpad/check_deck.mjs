@@ -24,16 +24,16 @@ slides.forEach((s, i) => {
   const have = SCREEN_W * s.settings.split;
   if (need > have) console.log(`TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
 });
-import { prettyJson } from "../../src/prettyjson.js";
+import { previewText } from "../../src/preview.js";
 const COMPACT_JSON_WIDTH = 48; // same value as in Slideshow.svelte
-let lastData = {};
+let lastData = {}, lastText = "";
 slides.forEach((s, i) => {
   const r = parseResult(s.dtab);
-  if (!r.error) lastData = r.data;
-  const json = prettyJson(lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  if (!r.error) { lastData = r.data; lastText = s.dtab; }
+  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
   const need = textExtent(json, 4).cols * CODE_PX * CHAR_EM * s.settings.jsonzoom + PAD_PX;
   const have = SCREEN_W * (1 - s.settings.split);
-  if (need > have) console.log(`JSON TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
+  if (have > 0 && need > have) console.log(`JSON TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
 });
 // Height check: does the dtab fit its pane without scrolling? (title 72px and note 40px from styles.css)
 const MAIN_H = 1080 - 72 - 40, LINE_EM = 1.5, PAD_V_PX = 64 + 40;
@@ -43,11 +43,11 @@ slides.forEach((s, i) => {
   if (need > have) console.log(`TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
 });
 // JSON height check: does the JSON fit its full-height pane without scrolling? (Same JSON as the width check.)
-lastData = {};
+lastData = {}; lastText = "";
 slides.forEach((s, i) => {
   const r = parseResult(s.dtab);
-  if (!r.error) lastData = r.data;
-  const json = prettyJson(lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  if (!r.error) { lastData = r.data; lastText = s.dtab; }
+  const json = previewText(s.settings.preview, lastText, lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
   const need = textExtent(json, 4).lines * CODE_PX * LINE_EM * s.settings.jsonzoom + PAD_V_PX;
   if (need > MAIN_H) console.log(`JSON TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${MAIN_H}px`);
 });
