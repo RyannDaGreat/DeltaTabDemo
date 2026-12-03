@@ -2,7 +2,8 @@
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
   Escape: overview of all slides by section.
-  Hovering the top bar shows controls (ViewControls, shared with the playground): previous / next slide, show cube,
+  Hovering the top bar shows controls. Left: view all slides (as Escape), enter playground (as e). Right
+  (ViewControls, shared with the playground): previous / next slide, show cube,
   show spaces, show tabs, GitHub. A ticked box overrides the deck from then on; show cube acts like dragging the split.
   The slide number lives in the URL hash (#/3, or #/a2 for the appendix), so a reload (or a deck hot-reload) stays on the slide.
   Arrows stay within the current part (main talk or appendix); the overview (Escape) switches between them.
@@ -19,6 +20,9 @@
   import Panels from "./Panels.svelte";
   import Overview from "./Overview.svelte";
   import ViewControls from "./ViewControls.svelte";
+  import HoverBar from "./HoverBar.svelte";
+  import overviewIcon from "@iconify-icons/mdi/view-grid-outline";
+  import playgroundIcon from "@iconify-icons/mdi/pencil-box-outline";
   import Icon from "@iconify/svelte";
   import previousIcon from "@iconify-icons/mdi/arrow-left-circle-outline";
   import nextIcon from "@iconify-icons/mdi/arrow-right-circle-outline";
@@ -136,6 +140,17 @@
     tweenSplits(toL, toS);
   }
 
+  /** Command (sets origin, overviewOpen). Opens the overview of all slides, zooming out from the middle. */
+  function openOverview() {
+    origin = "50% 50%";
+    overviewOpen = true;
+  }
+
+  /** Command (calls onplay). Opens this slide in the playground, keeping its scene pane shown or hidden. */
+  function openPlayground() {
+    onplay(slide.dtab, splitS[0]);
+  }
+
   function onkeydown(event) {
     if (overviewOpen || event.metaKey || event.ctrlKey || event.altKey) return;
     const actions = {
@@ -147,12 +162,9 @@
       Home: () => go(partRange(slides, slide.part)[0]),
       End: () => go(partRange(slides, slide.part)[1]),
       n: () => (showNotes = !showNotes),
-      e: () => onplay(slide.dtab, splitS[0]), // the playground keeps this slide's scene pane, shown or not
+      e: openPlayground,
       f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
-      Escape: () => {
-        origin = "50% 50%";
-        overviewOpen = true;
-      },
+      Escape: openOverview,
     };
     if (!actions[event.key]) return;
     event.preventDefault();
@@ -167,6 +179,12 @@
     {#key slide.title}
       <h1 in:fade={{ duration: TRANSITION_MS, delay: TRANSITION_MS / 2 }} out:fade={{ duration: TRANSITION_MS / 2 }}>{slide.title}</h1>
     {/key}
+    <span class="corner left">
+      <HoverBar>
+        <button title="View all slides (Esc)" aria-label="View all slides" onclick={openOverview}><Icon icon={overviewIcon} /></button>
+        <button title="Enter playground (e)" aria-label="Enter playground" onclick={openPlayground}><Icon icon={playgroundIcon} /></button>
+      </HoverBar>
+    </span>
     <span class="corner">
       <ViewControls cube={sceneShown} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (spacesOverride = v)} ontabs={(v) => (tabsOverride = v)}>
         {#snippet before()}
@@ -250,7 +268,10 @@
   .corner {
     grid-area: 1 / 1;
     justify-self: end;
-    padding-right: var(--space-m);
+    padding: 0 var(--space-m);
+  }
+  .corner.left {
+    justify-self: start;
   }
   main {
     position: relative;
