@@ -7,7 +7,7 @@
 <script>
   import GithubLink from "./GithubLink.svelte";
   import HoverBar from "./HoverBar.svelte";
-  import { PREVIEW_LANGS } from "./preview.js";
+  import { PREVIEW_LANGS, LANG_NAMES } from "./preview.js";
 
   let { cube, spaces, tabs, highlight, lang, follow = null, oncube, onspaces, ontabs, onhighlight, onlang, before } = $props();
   const TOGGLES = [
@@ -24,8 +24,8 @@
     <label><input type="checkbox" checked={get()} onchange={(event) => set(event.currentTarget.checked)} /> {label}</label>
   {/each}
   <select title="Language of the right pane" value={lang} onchange={(event) => onlang(event.currentTarget.value)}>
-    {#if follow}<option value="">as slides ({follow.toUpperCase()})</option>{/if}
-    {#each PREVIEW_LANGS as option}<option value={option}>{option.toUpperCase()}</option>{/each}
+    {#if follow}<option value="">as slides ({LANG_NAMES[follow]})</option>{/if}
+    {#each PREVIEW_LANGS as option}<option value={option}>{LANG_NAMES[option]}</option>{/each}
   </select>
   <GithubLink />
 </HoverBar>

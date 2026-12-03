@@ -1,0 +1,12 @@
+{
+  "name": "nestedtext",
+  "scopeName": "source.nestedtext",
+  "comment": "NestedText (nestedtext.org), one line at a time: comments, list items (-), string lines (>), key items (:), and key: value. Every value is a string.",
+  "patterns": [
+    { "match": "^\\s*#.*$", "name": "comment.line.nestedtext" },
+    { "match": "^(\\s*)(-)(?:(\\s)(.*))?$", "captures": { "2": { "name": "punctuation.separator.list.nestedtext" }, "4": { "name": "string.unquoted.value.nestedtext" } } },
+    { "match": "^(\\s*)(>)(?:(\\s)(.*))?$", "captures": { "2": { "name": "punctuation.separator.string.nestedtext" }, "4": { "name": "string.unquoted.block.nestedtext" } } },
+    { "match": "^(\\s*)(:)(?:(\\s)(.*))?$", "captures": { "2": { "name": "punctuation.separator.key.nestedtext" }, "4": { "name": "entity.name.tag.key.nestedtext" } } },
+    { "match": "^(\\s*)(.*?)(:)(?:(\\s)(.*))?$", "captures": { "2": { "name": "entity.name.tag.key.nestedtext" }, "3": { "name": "punctuation.separator.key-value.nestedtext" }, "5": { "name": "string.unquoted.value.nestedtext" } } }
+  ]
+}

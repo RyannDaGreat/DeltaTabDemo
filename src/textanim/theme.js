@@ -59,5 +59,12 @@ export const THEME = {
     rule("invalid.illegal.key.dtab", COLORS.error, "underline"),
     rule("comment.line.dtab", COLORS.comment),
     rule("punctuation.separator.comma.dtab", COLORS.comma),
+    // NestedText (preview): dtab's palette, every value a string.
+    rule("entity.name.tag.key.nestedtext", COLORS.keyLeaf),
+    rule("string.unquoted.value.nestedtext", COLORS.value),
+    rule("string.unquoted.block.nestedtext", COLORS.blockText, "italic"),
+    rule("comment.line.nestedtext", COLORS.comment),
+    rule(["punctuation.separator.list.nestedtext", "punctuation.separator.string.nestedtext"], COLORS.comma),
+    rule(["punctuation.separator.key-value.nestedtext", "punctuation.separator.key.nestedtext"], COLORS.punctuation),
   ],
 };

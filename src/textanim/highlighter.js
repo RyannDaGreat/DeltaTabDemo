@@ -1,6 +1,7 @@
 import { createHighlighter } from "shiki";
 import dtab from "deltatab";
 import dtabGrammar from "deltatab/vscode/syntaxes/dtab.tmLanguage.json";
+import nestedTextGrammar from "./nestedtext.tmLanguage.json";
 import headers from "deltatab/vscode/headers.js";
 import { THEME, COLORS } from "./theme.js";
 import { markWhitespace, paintSpans } from "./tokens.js";
@@ -20,7 +21,7 @@ let highlighterPromise;
 export function getHighlighter() {
   highlighterPromise ||= createHighlighter({
     themes: [THEME],
-    langs: [...EMBEDDED_LANGS, { ...dtabGrammar, name: "dtab", embeddedLangs: EMBEDDED_LANGS }],
+    langs: [...EMBEDDED_LANGS, { ...dtabGrammar, name: "dtab", embeddedLangs: EMBEDDED_LANGS }, nestedTextGrammar],
   });
   return highlighterPromise;
 }

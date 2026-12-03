@@ -5,9 +5,12 @@
  */
 import dtabTools from "deltatab-tools/tools.js";
 import { stringify as tomlStringify } from "smol-toml";
+import { dump as nestedTextDump } from "nestedtext";
 import { prettyJson } from "./prettyjson.js";
 
-export const PREVIEW_LANGS = ["json", "yaml", "toml"];
+export const PREVIEW_LANGS = ["json", "yaml", "toml", "nestedtext"];
+/** How each language is named in menus. */
+export const LANG_NAMES = { json: "JSON", yaml: "YAML", toml: "TOML", nestedtext: "NestedText" };
 const YAML_INDENT = 2;
 
 /**
@@ -63,6 +66,7 @@ export function leadingComments(source) {
 export function previewText(lang, source, data, compactWidth, native = false) {
   if (lang === "yaml") return dtabTools.toYAML(source, { tabSize: YAML_INDENT }).trimEnd();
   if (lang === "toml") return leadingComments(source) + tomlStringify(nativeScalars(data)).trimEnd();
+  if (lang === "nestedtext") return leadingComments(source) + nestedTextDump(data).trimEnd(); // every value a string, as in dtab
   if (lang === "json") return prettyJson(native ? nativeScalars(data) : data, compactWidth);
   throw new Error(`preview: unknown language "${lang}" (use ${PREVIEW_LANGS.join(", ")})`);
 }
