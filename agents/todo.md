@@ -35,3 +35,7 @@
 - [x] Playground inherits the scene pane (lsplit) from the slide it was opened from; "show cube" toggle next to "show spaces"; checkboxes in theme
 - [x] Appendix slide showing the deck's own dtab source (recursive: the slide shows its own entry)
 - [x] Lists intro: show shopping item1/item2/item3 first, then turn the names into commas (the transition that leads into lists)
+- [x] Cube label floats above the cube in 3D, multiline (user #55)
+- [x] Top bar left: View all slides / Enter playground buttons (user #56)
+- [x] Edit slides permanently: save links a file that autosaves, open loads one (user #57)
+- [x] Slide: dtab has four special characters vs JSON and YAML (user #58)
