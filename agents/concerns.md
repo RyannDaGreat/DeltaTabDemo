@@ -91,3 +91,4 @@
 - Shift+arrows (user #66): flick = jump with no animation at all: text and JSON snap, panes set instantly, zoom/scroll CSS transition 0, scene durationMs 0 (Scene treats 0 as done, no divide by zero).
 - JS string (user #67): JavaScript has console.log, not console.print; the line is now console.log("deeper lines are its text").
 - Multiple cursors (user #70): my earlier report said Alt+click adds a cursor; wrong. CodeMirror on a Mac uses Cmd+click. Added rectangularSelection (Alt+drag column) and crosshairCursor. multicursor_test.cjs covers Cmd+click, Cmd+Alt+Down, Alt+drag, Cmd+D.
+- Unnecessary erasing (user #71, garbled): 19 -> 20 is a move (no erasing, filmed). Read as: retype erased the whole text even when the new text starts with it (38 -> 39: "cube1" erased and retyped; 17 -> 18: "cube\t"). Retype now erases only back to editHunk(...).start, then types. retype_prefix.mjs lists retype transitions and what they share.
