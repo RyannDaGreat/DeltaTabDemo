@@ -22,6 +22,10 @@
 - [x] Edit-step animation (person-like), authored zoom, retype for unrelated text, JSON follows steps
 - [x] Layout: dtab top-left, scene bottom-left, JSON right
 - [x] Story restructure from user study (36 slides)
-- [ ] Film the remaining transitions (vertical/horizontal move, comments, multiline, cubes) and fix bad motion
-- [ ] Check dtab escaping rules (leading space, comma in key) and add a slide if the study's top question has an answer
+- [x] Film transitions (move, comments, multiline, cubes) and fix bad motion
+- [x] Escaping answer slide ("What can go where")
+- [x] Comments section rebuilt (turn lines off first); playground shares the slides' layout
+- [x] User study round 2 and fixes
+- [ ] User study round 3 (running): verify fixes
+- [ ] Consider a one-page rule table slide (asked by 4 of 6 in round 2)
 - [ ] Deploy, open in browser, notify
