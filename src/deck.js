@@ -63,6 +63,45 @@ export function settingValue(key, value, where) {
  *
  * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3").map(s => [s.dtab, s.settings.split, s.sets]) // [["name Bob", 0.5, []], ["name Bob", 0.3, ["split"]]]
  */
+const PART_HEADERS = { main: "slides", appendix: "appendix" }; // a part's top-level key in deck.dtab
+const ENTRY_LINE = "\t,"; // starts a slide entry
+const DTAB_LINE = "\t\tdtab dtab"; // starts a slide's dtab block; its lines are three tabs deep
+
+/**
+ * Pure function. The deck text with one slide's dtab replaced, every other line untouched (comments, notes and
+ * layout survive). A slide that inherited its text gets its own dtab block, at the end of its entry.
+ *
+ * @param {string} text - Contents of deck.dtab
+ * @param {string} part - "main" or "appendix"
+ * @param {number} number - 1-based slide number in that part
+ * @param {string} dtabText - The slide's new dtab (trailing newlines are dropped: a block cannot end in blank lines)
+ * @returns {string}
+ *
+ * @example replaceSlideDtab("slides\n\t,\n\t\ttitle A\n\t\tdtab dtab\n\t\t\tx 1\n\t,\n\t\ttitle B", "main", 1, "x 2\ny 3\n")
+ * // "slides\n\t,\n\t\ttitle A\n\t\tdtab dtab\n\t\t\tx 2\n\t\t\ty 3\n\t,\n\t\ttitle B"
+ * @example replaceSlideDtab("slides\n\t,\n\t\ttitle A\n\t,\n\t\ttitle B\n", "main", 2, "z 1")
+ * // "slides\n\t,\n\t\ttitle A\n\t,\n\t\ttitle B\n\t\tdtab dtab\n\t\t\tz 1\n"
+ */
+export function replaceSlideDtab(text, part, number, dtabText) {
+  const lines = text.split("\n");
+  const header = lines.indexOf(PART_HEADERS[part]);
+  if (header < 0) throw new Error(`deck: no "${PART_HEADERS[part]}" list`);
+  const inPart = (i) => i < lines.length && (lines[i] === "" || lines[i].startsWith("\t"));
+  let start = -1;
+  for (let i = header + 1, seen = 0; inPart(i); i++) if (lines[i] === ENTRY_LINE && ++seen === number) (start = i), (i = lines.length);
+  if (start < 0) throw new Error(`deck: ${part} has no slide ${number}`);
+  let end = start + 1;
+  while (inPart(end) && lines[end] !== ENTRY_LINE) end++;
+  while (lines[end - 1] === "") end--; // blank lines before the next entry are spacing, not this entry's
+  const block = dtabText.replace(/\n+$/, "").split("\n").map((line) => "\t\t\t" + line); // blank lines keep the indent, as the deck writes them
+  const dtabAt = lines.slice(start, end).indexOf(DTAB_LINE);
+  if (dtabAt < 0) return [...lines.slice(0, end), DTAB_LINE, ...block, ...lines.slice(end)].join("\n");
+  const first = start + dtabAt + 1;
+  let last = first;
+  while (last < end && (lines[last] === "" || lines[last].startsWith("\t\t\t"))) last++;
+  return [...lines.slice(0, first), ...block, ...lines.slice(last)].join("\n");
+}
+
 /**
  * Pure function. The raw text of every slide entry that holds a `source self` line, in file order, each under
  * its part's header line (slides or appendix): exactly what that slide shows as its dtab.

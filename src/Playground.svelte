@@ -1,5 +1,6 @@
 <!--
   Playground: the slides' layout (Panels), with an editor in the dtab pane. JSON and scene update live. Text persists in localStorage.
+  onchange(text) reports every edit (App writes it into the slide being edited, if any).
 -->
 <script>
   import { parseResult } from "./parse.js";
@@ -8,10 +9,12 @@
   import Panels from "./Panels.svelte";
   import ViewControls from "./ViewControls.svelte";
   import { tween } from "./tween.js";
+  import HoverBar from "./HoverBar.svelte";
+  import { untrack } from "svelte";
 
   const SCENE_SPLIT = 0.5; // scene boundary when the scene is shown and no slide gave one
   const SCENE_HIDDEN = 1; // lsplit that hides the scene (as in the deck)
-  let { initial = "", initialLsplit = SCENE_SPLIT, onback } = $props();
+  let { initial = "", initialLsplit = SCENE_SPLIT, title = "Playground", onchange, onback, fileControls } = $props();
 
   const STORAGE_KEY = "dtab-playground";
   const TRANSITION_MS = 500;
@@ -40,6 +43,7 @@
   $effect(() => {
     localStorage.setItem(STORAGE_KEY, text);
     const current = text;
+    untrack(() => onchange?.(current));
     const timer = setTimeout(() => (settledText = current), TYPING_SETTLE_MS);
     return () => clearTimeout(timer);
   });
@@ -58,8 +62,11 @@
 
 <div class="play">
   <header>
-    <button onclick={onback}>← slides</button>
-    <h1>Playground</h1>
+    <span class="left">
+      <button onclick={onback}>← slides</button>
+      <HoverBar>{@render fileControls?.()}</HoverBar>
+    </span>
+    <h1>{title}</h1>
     <span class="right">
       <ViewControls cube={showScene} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (showSpaces = v)} ontabs={(v) => (showTabs = v)} />
     </span>
@@ -105,6 +112,12 @@
   }
   .right {
     justify-self: end;
+  }
+  .left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    justify-self: start;
   }
   button:hover {
     color: var(--fg);

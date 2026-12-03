@@ -10,8 +10,8 @@
 -->
 <script>
   import { fade } from "svelte/transition";
-  import deckText from "./deck.dtab?raw";
-  import { parseDeck, crossesSetting, partRange } from "./deck.js";
+  import { untrack } from "svelte";
+  import { crossesSetting, partRange } from "./deck.js";
   import { parseResult } from "./parse.js";
   import { previewText } from "./preview.js";
   import { effectiveMode } from "./textanim/steps.js";
@@ -27,7 +27,7 @@
   import previousIcon from "@iconify-icons/mdi/arrow-left-circle-outline";
   import nextIcon from "@iconify-icons/mdi/arrow-right-circle-outline";
 
-  let { onplay } = $props();
+  let { slides, onplay, fileControls } = $props(); // slides: the parsed deck (App owns its text)
 
   const TRANSITION_MS = 500; // every animated change, for now
   const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
@@ -36,7 +36,6 @@
   const SCENE_HIDDEN = 1; // lsplit that hides the scene
   const SCENE_SHOWN_BELOW = 0.999; // as Panels decides it
 
-  const slides = parseDeck(deckText);
   /** Query (reads location.hash). Deck index named by the hash: #/3 is main slide 3, #/a2 appendix slide 2. */
   const indexFromHash = () => {
     const [, appendix, number] = location.hash.match(/^#\/(a?)(\d+)/) || [, "", "1"];
@@ -46,9 +45,10 @@
   };
 
   let index = $state(indexFromHash());
-  let slide = $derived(slides[index]);
+  const start = untrack(() => slides[index]); // the slide we open on: these states start from it, then follow the slides
+  let slide = $derived(slides[Math.min(index, slides.length - 1)]); // an edited deck may have fewer slides
   let partSize = $derived(slides.filter((s) => s.part === slide.part).length);
-  let settled = $state(slides[indexFromHash()].dtab);
+  let settled = $state(start.dtab);
   let result = $derived(parseResult(settled));
   /** Query (parses slides). The last error-free parse at or before slide `i`, so an error slide opened directly still shows JSON. */
   function lastGoodAt(i) {
@@ -69,10 +69,10 @@
   let origin = $state("50% 50%"); // the deck recedes toward / returns from this point (the picked card)
   let jsonMode = $state("move"); // the JSON follows dtab's steps with short morphs, or erases and retypes with it
   // The JSON layout (compact/expanded) switches only when the dtab text has reached the slide, like zoom.
-  let jsonCompact = $state(slides[indexFromHash()].settings.json === "compact");
-  let jsonZoom = $state(slides[indexFromHash()].settings.jsonzoom);
-  let previewLang = $state(slides[indexFromHash()].settings.preview); // switches with layout and zoom
-  let nativeScalars = $state(slides[indexFromHash()].settings.scalars === "native");
+  let jsonCompact = $state(start.settings.json === "compact");
+  let jsonZoom = $state(start.settings.jsonzoom);
+  let previewLang = $state(start.settings.preview); // switches with layout and zoom
+  let nativeScalars = $state(start.settings.scalars === "native");
   let jsonText = $derived(previewText(previewLang, lastGood.text, lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0, nativeScalars));
 
   /** Pure function. What a dtab text means, as canonical JSON (null when it does not parse). */
@@ -91,8 +91,8 @@
     jsonCompact = slide.settings.json === "compact";
     jsonZoom = slide.settings.jsonzoom;
   }
-  let splitL = $state([slides[indexFromHash()].settings.split]);
-  let splitS = $state([slides[indexFromHash()].settings.lsplit]);
+  let splitL = $state([start.settings.split]);
+  let splitS = $state([start.settings.lsplit]);
   let sceneShown = $derived(splitS[0] < SCENE_SHOWN_BELOW);
 
   /** Command (tweens splitS). Shows the scene pane (at the slide's boundary if it has one) or hides it. */
@@ -148,7 +148,7 @@
 
   /** Command (calls onplay). Opens this slide in the playground, keeping its scene pane shown or hidden. */
   function openPlayground() {
-    onplay(slide.dtab, splitS[0]);
+    onplay(slide.dtab, splitS[0], { part: slide.part, number: slide.number });
   }
 
   function onkeydown(event) {
@@ -182,7 +182,8 @@
     <span class="corner left">
       <HoverBar>
         <button title="View all slides (Esc)" aria-label="View all slides" onclick={openOverview}><Icon icon={overviewIcon} /></button>
-        <button title="Enter playground (e)" aria-label="Enter playground" onclick={openPlayground}><Icon icon={playgroundIcon} /></button>
+        <button title="Edit this slide in the playground (e)" aria-label="Enter playground" onclick={openPlayground}><Icon icon={playgroundIcon} /></button>
+        {@render fileControls?.()}
       </HoverBar>
     </span>
     <span class="corner">
