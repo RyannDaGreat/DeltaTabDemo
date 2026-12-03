@@ -576,6 +576,7 @@ slides
 			python py
 				import dtab
 				config = dtab.parse(open("scene.dtab").read())
+			
 			 npm install deltatab
 			javascript js
 				const config = require("deltatab").parse(text)
