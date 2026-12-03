@@ -3,12 +3,13 @@ import { Color } from "three";
 /*
  * SEMANTIC BINDING: scene-schema
  * Parsed dtab -> scene description. Every top-level dictionary is a cube.
- * Keys: position x y z, rotation x y z (degrees), size x y z, color, wireframe, click (JavaScript).
+ * Keys: position x y z, rotation x y z (degrees), size x y z, color, wireframe, click (JavaScript),
+ * label (text floating above the cube; multiline strings keep their lines and tabs).
  * A top-level `background` string picks the environment.
  */
 
 export const BACKGROUNDS = ["studio", "sky", "night"];
-const DEFAULT_CUBE = { position: [0, 0, 0], rotation: [0, 0, 0], size: [1, 1, 1], color: "#ffffff", wireframe: false, click: null };
+const DEFAULT_CUBE = { position: [0, 0, 0], rotation: [0, 0, 0], size: [1, 1, 1], color: "#ffffff", wireframe: false, click: null, label: null };
 const AXES = ["x", "y", "z"];
 
 /**
@@ -21,7 +22,7 @@ const AXES = ["x", "y", "z"];
  * @returns {number[]}
  *
  * @example vec3({x: "2", z: "-1"}, [0, 0, 0], "cube.position", []) // [2, 0, -1]
- * @example const e = []; vec3({x: "two"}, [0, 0, 0], "cube.position", e); e // ['cube.position.x: "two" is not a number']
+ * @example ((e) => (vec3({x: "two"}, [0, 0, 0], "cube.position", e), e))([]) // ['cube.position.x: "two" is not a number']
  */
 export function vec3(value, fallback, where, errors) {
   if (value === undefined) return fallback;
@@ -62,7 +63,8 @@ export function cssColor(name) {
  * @returns {{cubes: object[], background: string, errors: string[]}}
  *
  * @example sceneFromData({cube: {color: "red", position: {x: "1"}}}).cubes[0]
- * // {name: "cube", position: [1, 0, 0], rotation: [0, 0, 0], size: [1, 1, 1], color: "#ff0000", wireframe: false, click: null}
+ * // {name: "cube", position: [1, 0, 0], rotation: [0, 0, 0], size: [1, 1, 1], color: "#ff0000", wireframe: false, click: null, label: null}
+ * @example sceneFromData({cube: {label: "color\tsize\ntomato\t1"}}).cubes[0].label // "color\tsize\ntomato\t1"
  * @example sceneFromData({name: "Bob", background: "sky"}) // {cubes: [], background: "sky", errors: []}
  */
 export function sceneFromData(data) {
@@ -92,6 +94,7 @@ export function sceneFromData(data) {
       color,
       wireframe: wire === "true",
       click: typeof value.click === "string" ? value.click : null,
+      label: typeof value.label === "string" ? value.label : null,
     });
   }
   return { cubes, background, errors };
@@ -101,9 +104,10 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const lerp3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 
 /**
- * Pure function. Color between two hex colors (linear in sRGB).
+ * Pure function. Color between two hex colors, mixed in linear light (three.js stores colors linear), so the
+ * middle of black and white is lighter than #808080.
  *
- * @example lerpColor("#000000", "#ffffff", 0.5) // "#808080"
+ * @example lerpColor("#000000", "#ffffff", 0.5) // "#bcbcbc"
  */
 export function lerpColor(a, b, t) {
   const ca = new Color(a), cb = new Color(b);

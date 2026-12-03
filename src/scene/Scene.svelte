@@ -1,12 +1,14 @@
 <!--
   Scene: three.js view of parsed dtab. Every change of `data` tweens the cubes from what is on screen
   to the new target over durationMs. Clicking a cube runs its `click` text as JavaScript with `cube` bound.
+  A cube's `label` floats above it as HTML text (CSS2DRenderer): upright, multiline, tabs aligned.
 -->
 <script>
   import { onMount } from "svelte";
   import * as THREE from "three";
   import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
   import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
+  import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
   import { sceneFromData, blendCubes, easeInOut } from "./state.js";
   import { diceMaterials } from "./dice.js";
   import { cubeApi, stepParticles } from "./actions.js";
@@ -24,6 +26,7 @@
   const BACKGROUND_BLUR = 0.35;
   const ROUNDING = 0.09; // dice corner radius, in cube widths
   const ROUNDING_SEGMENTS = 5;
+  const LABEL_GAP = 0.15; // space between a cube's bounding sphere and its label, in cube widths
 
   let host;
   let errors = $state([]);
@@ -48,6 +51,9 @@
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.toneMapping = THREE.NeutralToneMapping;
     host.appendChild(renderer.domElement);
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.domElement.className = "labels";
+    host.appendChild(labelRenderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 100);
@@ -93,15 +99,19 @@
       const group = new THREE.Group();
       group.add(solid, wire);
       group.userData.name = name;
-      scene.add(group);
-      const entry = { group, solid, wire, materials, lineMaterial, spin: { angle: 0, until: 0 } };
+      const element = document.createElement("div");
+      element.className = "cube-label glass";
+      const label = new CSS2DObject(element);
+      label.center.set(0.5, 1); // anchored at its bottom middle, so it sits above the point
+      scene.add(group, label); // the label is not in the group: it stays upright and unscaled
+      const entry = { group, solid, wire, materials, lineMaterial, label, spin: { angle: 0, until: 0 } };
       meshes.set(name, entry);
       return entry;
     }
 
     function apply(cubes, now) {
       const alive = new Set(cubes.map((c) => c.name));
-      for (const [name, m] of meshes) if (!alive.has(name)) (scene.remove(m.group), meshes.delete(name));
+      for (const [name, m] of meshes) if (!alive.has(name)) (scene.remove(m.group, m.label), meshes.delete(name));
       for (const c of cubes) {
         const m = meshFor(c.name);
         m.group.position.set(...c.position);
@@ -113,6 +123,12 @@
         m.lineMaterial.color.set(c.color);
         m.solid.visible = !c.wireframe;
         m.wire.visible = c.wireframe;
+        m.label.visible = c.label !== null;
+        if (c.label === null) continue;
+        if (m.label.element.textContent !== c.label) m.label.element.textContent = c.label;
+        const radius = Math.hypot(...c.size) / 2; // bounding sphere: a turned cube never covers its label
+        m.label.position.set(c.position[0], c.position[1] + radius + LABEL_GAP * Math.max(...c.size), c.position[2]);
+        m.label.element.style.opacity = String(Math.min(1, Math.min(...c.size))); // fades in and out with a growing or shrinking cube
       }
     }
 
@@ -141,6 +157,7 @@
       const w = host.clientWidth, h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h);
+      labelRenderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     });
@@ -156,6 +173,7 @@
       stepParticles(particles, scene, (now - lastNow) / 1000);
       lastNow = now;
       renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
     });
 
     return () => {
@@ -163,6 +181,7 @@
       resize.disconnect();
       renderer.dispose();
       host.removeChild(renderer.domElement);
+      host.removeChild(labelRenderer.domElement);
       setBackground = undefined;
     };
   });
@@ -184,6 +203,21 @@
   }
   .scene :global(canvas) {
     display: block;
+  }
+  .scene :global(.labels) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* clicks go through to the cubes */
+  }
+  .scene :global(.cube-label) {
+    padding: var(--space-xs) var(--space-s);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: var(--cube-label-size);
+    line-height: var(--code-line-height);
+    white-space: pre;
+    tab-size: 4;
+    border-radius: var(--card-radius);
   }
   .errors {
     position: absolute;
