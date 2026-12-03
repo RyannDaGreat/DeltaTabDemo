@@ -9,7 +9,7 @@ import dtab from "deltatab";
 export const DEFAULT_SETTINGS = {
   split: 0.5, // left/right boundary: fraction of width for the left column (dtab above, scene below)
   lsplit: 1, // left column top/bottom boundary; 1 = dtab only, < 1 shows the 3D scene below it
-  anim: "edit", // how the dtab pane changes: edit | type | retype | move (see AnimatedCode.svelte)
+  anim: "edit", // how the dtab pane changes: edit | type | restructure | retype | move (see AnimatedCode.svelte)
   cursor: "on", // on: big deletions and block comments are drag-selected first, as in an editor | off
   tabs: "hide", // tab glyphs in the dtab pane: show | hide
   spaces: "hide", // space glyphs in the dtab pane: show | hide
@@ -21,7 +21,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
-const CHOICES = { anim: ["edit", "type", "retype", "move"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
+const CHOICES = { anim: ["edit", "type", "restructure", "retype", "move"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
 const PER_SLIDE = new Set(["title", "note", "dtab", "section"]);
 
 /**

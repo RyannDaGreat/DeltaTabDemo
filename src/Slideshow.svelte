@@ -59,6 +59,9 @@
   let nativeScalars = $state(slides[indexFromHash()].settings.scalars === "native");
   let jsonText = $derived(previewText(previewLang, lastGood.text, lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0, nativeScalars));
 
+  /** Pure function. What a dtab text means, as canonical JSON (null when it does not parse). */
+  const meaning = (text) => parseResult(text).json;
+
   /** Command (sets settled and lastGood; at the slide's final text also the JSON layout and zoom). Called by the dtab pane each time a step of text is in place. */
   function onDtabSettle(text) {
     // Synchronous on purpose: data, layout and zoom must change together, or the JSON pane animates a mix.
@@ -166,6 +169,7 @@
           showSpaces={slide.settings.spaces === "show"}
           durationMs={TRANSITION_MS}
           onsettle={onDtabSettle}
+          {meaning}
         />
       {/snippet}
       {#snippet json()}

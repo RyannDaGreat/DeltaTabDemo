@@ -7,6 +7,8 @@
   mode "edit":   editSteps, one line per step, top to bottom. New and rewritten lines are typed with a caret;
                  a deleted line glides away (shiki-magic-move token morph), and so do lines that only reindent.
   mode "type":   the same steps, deletions backspaced too.
+  mode "restructure": edit in the order that keeps the meaning: editSteps (deletions first or last) or its mirror,
+                 whichever leaves the fewest in-between texts meaning something else (needs the `meaning` prop).
   mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
   mode "snap":   no animation (jumps from the slide overview).
@@ -23,7 +25,7 @@
   import { THEME, COLORS } from "./theme.js";
   import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
   import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
-  import { editSteps, effectiveMode, onlyMoves } from "./steps.js";
+  import { editSteps, mirroredSteps, brokenSteps, effectiveMode, onlyMoves } from "./steps.js";
   import { firstChangedLine, followScroll, clampScroll } from "./fit.js";
 
   let {
@@ -42,6 +44,7 @@
     maxSequenceMs = 2600,
     dim = false,
     onsettle = () => {},
+    meaning = null, // text -> canonical meaning (null for an error); lets restructure keep the meaning
   } = $props();
 
   const TAB_SIZE = 4;
@@ -188,6 +191,19 @@
   const lineCount = (text) => text.split("\n").length;
 
   /**
+   * Pure function (`meaning` is pure). The line-by-line plan: editSteps, or for restructure whichever of
+   * editSteps, editSteps with deletions last, and the mirror keeps the meaning in the most in-between texts
+   * (ties keep the earlier plan).
+   */
+  function planSteps(from, to, how) {
+    const forward = editSteps(from, to, true);
+    if (how !== "restructure" || !meaning) return forward;
+    const plans = [forward, editSteps(from, to, true, true), mirroredSteps(from, to)];
+    const broken = plans.map((steps) => brokenSteps(steps, from, to, meaning));
+    return plans[broken.indexOf(Math.min(...broken))];
+  }
+
+  /**
    * Pure function. True when typing the one differing span takes fewer keystrokes than editing line by line.
    * Ties go line by line: it opens new lines before filling them, so nothing below gets pushed sideways.
    * So does a span that types a newline in front of text on its line (that text would ride along).
@@ -196,7 +212,7 @@
     const { start, added } = editHunk(from, to);
     const restOfLine = to.slice(start + added.length).split("\n")[0];
     if (added.includes("\n") && restOfLine !== "") return false;
-    const steps = editSteps(from, to, true);
+    const steps = planSteps(from, to, mode);
     const lineByLine = steps.reduce((n, text, i) => n + typingFrames(i ? steps[i - 1] : from, text).length, 0);
     return typingFrames(from, to).length < lineByLine;
   }
@@ -270,7 +286,7 @@
         if (!(await typeTo(target, Math.min(maxTypeMs, chars * (1000 / typeCharsPerSecond)), gen))) return;
         onsettle(target);
       } else {
-        const planned = editSteps(shown.code, target, true);
+        const planned = planSteps(shown.code, target, how);
         const steps = cursor ? mergeDeletions(shown.code, planned) : planned;
         const before = (i) => (i ? steps[i - 1] : shown.code);
         // New and rewritten lines are typed, as a person would. In edit mode a deleted line is selected and glides away.
@@ -280,6 +296,9 @@
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
         const typedChars = steps.reduce((n, text, i) => n + (typed[i] ? typingFrames(before(i), text).length : 0), 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
+        // Restructuring promises the same meaning: an in-between text that means something else is not passed on.
+        const start = shown.code;
+        const settles = steps.map((text) => how !== "restructure" || !meaning || !brokenSteps([text], start, target, meaning));
         for (const [i, text] of steps.entries()) {
           if (typed[i]) {
             if (!(await typeTo(text, typingFrames(shown.code, text).length * msPerChar, gen))) return;
@@ -289,7 +308,7 @@
             await wait(moves[i] ? durationMs : stepMs);
           }
           if (gen !== generation) return;
-          onsettle(text);
+          if (settles[i]) onsettle(text);
         }
       }
       if (gen !== generation) return;
