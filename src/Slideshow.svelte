@@ -37,7 +37,15 @@
   let partSize = $derived(slides.filter((s) => s.part === slide.part).length);
   let settled = $state(slides[indexFromHash()].dtab);
   let result = $derived(parseResult(settled));
-  let lastGood = $state(parseResult(slides[indexFromHash()].dtab)); // last error-free parse; error slides keep it
+  /** Query (parses slides). The last error-free parse at or before slide `i`, so an error slide opened directly still shows JSON. */
+  function lastGoodAt(i) {
+    for (let j = i; j >= 0; j--) {
+      const parsed = parseResult(slides[j].dtab);
+      if (!parsed.error) return parsed;
+    }
+    return parseResult("");
+  }
+  let lastGood = $state(lastGoodAt(indexFromHash())); // last error-free parse; error slides keep it
   let showNotes = $state(true);
   let mode = $state("edit"); // how the dtab pane animates the current step
   let overviewOpen = $state(false);
