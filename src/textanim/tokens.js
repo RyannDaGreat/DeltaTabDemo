@@ -1,0 +1,119 @@
+/*
+ * Pure transforms on shiki-magic-move keyed tokens ({content, offset, key, color, htmlClass}).
+ * A '\n' token ends each line. Offsets index into the source code string.
+ */
+
+/**
+ * Pure function. Splits whitespace into its own tokens so it can be shown or hidden by CSS.
+ * Each tab becomes a "ws-tab" token: a glyph then spaces up to the next line-relative tab stop.
+ * Each run of spaces that is a token of its own (dtab's key/value separator, a comment's leading space)
+ * becomes a "ws-space" token of dots; spaces inside a value stay plain. Needed because magic move draws tokens as
+ * inline-blocks, and a raw tab inside an inline-block aligns to the block, not the line.
+ * Call it after key matching (it changes content lengths). Derived keys stay stable across slides.
+ *
+ * @param {object[]} tokens - Keyed tokens
+ * @param {number} tabSize - Columns per tab stop
+ * @param {string} tabGlyph - Character drawn at the start of a tab
+ * @param {string} spaceGlyph - Character drawn for each space (same width in a monospace font)
+ * @returns {object[]} New tokens
+ *
+ * @example markWhitespace([{content:"a",key:"1"},{content:"\t",key:"2"},{content:"b c",key:"3"}], 4, "→", "·").map(t => [t.content, t.htmlClass || ""])
+ * // [["a",""], ["→  ","ws-tab"], ["b c",""]]
+ * @example markWhitespace([{content:"k",key:"1"},{content:" ",key:"2"},{content:"v w",key:"3"}], 4, "→", "·").map(t => t.content)
+ * // ["k", "·", "v w"]
+ * @example markWhitespace([{content:"\t\tx",key:"1"}], 2, "→", "·").map(t => t.content)
+ * // ["→ ", "→ ", "x"]
+ */
+export function markWhitespace(tokens, tabSize, tabGlyph, spaceGlyph) {
+  let column = 0;
+  return tokens.flatMap((token) => {
+    if (token.content === "\n") {
+      column = 0;
+      return [token];
+    }
+    const ownToken = /^[ \t]+$/.test(token.content);
+    const runs = token.content.match(ownToken ? /\t|[ ]+/g : /\t|[^\t]+/g) || [];
+    return runs.map((run, i) => {
+      const key = runs.length === 1 ? token.key : token.key + "~" + i;
+      if (run === "\t") {
+        const width = tabSize - (column % tabSize);
+        column += width;
+        const { color, ...rest } = token;
+        return { ...rest, key, content: (tabGlyph + " ".repeat(width)).slice(0, width), htmlClass: "ws-tab" };
+      }
+      column += run.length;
+      if (ownToken) {
+        const { color, ...rest } = token;
+        return { ...rest, key, content: spaceGlyph.repeat(run.length), htmlClass: "ws-space" };
+      }
+      return { ...token, key, content: run };
+    });
+  });
+}
+
+/**
+ * Pure function. Inserts an empty caret token (htmlClass "caret") at a code offset, splitting a token if needed.
+ *
+ * @param {object[]} tokens - Keyed tokens
+ * @param {number} offset - Caret position in the code string
+ * @returns {object[]} New tokens with one caret token
+ *
+ * @example insertCaret([{content:"ab",offset:0,key:"k"},{content:"\n",offset:2,key:"n"}], 1).map(t => t.content)
+ * // ["a", "", "b", "\n"]
+ * @example insertCaret([{content:"ab",offset:0,key:"k"},{content:"\n",offset:2,key:"n"}], 2).map(t => t.htmlClass || t.content)
+ * // ["ab", "caret", "\n"]
+ */
+export function insertCaret(tokens, offset) {
+  const caret = { content: "", offset, key: "caret", htmlClass: "caret" };
+  const out = [];
+  let placed = false;
+  for (const token of tokens) {
+    const end = token.offset + token.content.length;
+    if (!placed && token.content !== "\n" && token.offset < offset && offset < end) {
+      const cut = offset - token.offset;
+      out.push({ ...token, content: token.content.slice(0, cut) }, caret, { ...token, content: token.content.slice(cut), offset, key: token.key + "-tail" });
+      placed = true;
+      continue;
+    }
+    if (!placed && token.offset >= offset) {
+      out.push(caret);
+      placed = true;
+    }
+    out.push(token);
+  }
+  if (!placed) out.push(caret);
+  return out;
+}
+
+/**
+ * Pure function. Recolors JSON keys whose value is an object or array, so JSON matches dtab's
+ * two key colors (container keys vs leaf keys). Works on a line's text, so it is independent of how Shiki split the tokens.
+ *
+ * @param {object[]} tokens - Keyed JSON tokens
+ * @param {string} leafColor - Color the theme gives every JSON key
+ * @param {string} objectColor - Color for keys of containers
+ * @returns {object[]} New tokens
+ *
+ * @example recolorJsonContainerKeys([{content:'"a"',color:"L"},{content:": {",color:"P"},{content:"\n"}], "L", "O").map(t => t.color)
+ * // ["O", "P", undefined]
+ * @example recolorJsonContainerKeys([{content:'people',color:"#5FD7FF"},{content:'"'},{content:': {'},{content:"\n"}], "#5fd7ff", "O")[0].color
+ * // "O"
+ * @example recolorJsonContainerKeys([{content:'"a"',color:"L"},{content:': "x"',color:"V"},{content:"\n"}], "L", "O").map(t => t.color)
+ * // ["L", "V", undefined]
+ */
+export function recolorJsonContainerKeys(tokens, leafColor, objectColor) {
+  const leaf = leafColor.toLowerCase();
+  const out = tokens.map((t) => ({ ...t }));
+  let lineStart = 0;
+  for (let i = 0; i <= out.length; i++) {
+    if (i < out.length && out[i].content !== "\n") continue;
+    const line = out.slice(lineStart, i);
+    const keyIdx = line.map((t, j) => (t.color?.toLowerCase() === leaf ? j : -1)).filter((j) => j >= 0);
+    if (keyIdx.length) {
+      const rest = line.slice(keyIdx.at(-1) + 1).map((t) => t.content).join("");
+      if (/^"?\s*:\s*[[{]/.test(rest)) keyIdx.forEach((j) => (line[j].color = objectColor));
+    }
+    lineStart = i + 1;
+  }
+  return out;
+}
