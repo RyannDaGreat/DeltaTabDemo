@@ -19,4 +19,9 @@
 - [ ] Naming smorgasbord for "burrowing" -> agents/naming.md
 - [ ] Puppeteer screenshots + VLM check
 - [ ] Agentic user study (students, professors, advisor) + quiz; fix deck
+- [x] Edit-step animation (person-like), authored zoom, retype for unrelated text, JSON follows steps
+- [x] Layout: dtab top-left, scene bottom-left, JSON right
+- [x] Story restructure from user study (36 slides)
+- [ ] Film the remaining transitions (vertical/horizontal move, comments, multiline, cubes) and fix bad motion
+- [ ] Check dtab escaping rules (leading space, comma in key) and add a slide if the study's top question has an answer
 - [ ] Deploy, open in browser, notify
