@@ -1,7 +1,7 @@
 <!--
   AnimatedCode: a code pane that animates from its previous text to its new text, like an editor.
   The text is anchored at the top left and drawn at an authored zoom, so it never wanders while it changes.
-  A zoom change is applied only after the text edit has finished (one deliberate zoom, never during edits).
+  A zoom change never happens during an edit: zooming out comes before it, zooming in after it.
   When the text is taller than the pane, it scrolls to keep the changed line in view.
 
   mode "edit":   editSteps, one line per step, top to bottom; each step a short token morph (shiki-magic-move).
@@ -53,6 +53,7 @@
   let cellLineH = $state(30);
   let appliedZoom = $state(zoom); // follows `zoom`, but only once the text has settled
   let scroll = $state(0);
+  let busy = $state(false); // true while a transition plays (data-busy, so tests can wait for it)
   let preEl;
   let probeEl;
   let renderer;
@@ -148,6 +149,13 @@
       onsettle(pendingTarget);
       pendingTarget = null;
     }
+    busy = true;
+    if (zoom < appliedZoom) {
+      // Zoom out before the edit so growing text never runs off the pane; zooming in waits until after.
+      appliedZoom = zoom;
+      await wait(durationMs); // magic move measures positions, so the scale must have settled first
+      if (gen !== generation) return;
+    }
     if (target !== shown.code) {
       pendingTarget = target;
       const how = effectiveMode(mode, shown.code, target);
@@ -184,6 +192,7 @@
     }
     appliedZoom = zoom;
     follow(target, target, zoom);
+    busy = false;
   }
 
   onMount(() => {
@@ -212,6 +221,7 @@
 <div
   class="pane"
   bind:clientHeight={paneH}
+  data-busy={busy}
   style:--ws-tab-color={showTabs ? COLORS.tabGlyphShown : "transparent"}
   style:--ws-space-color={showSpaces ? COLORS.spaceGlyphShown : "transparent"}
   style:--anim-ms={durationMs + "ms"}

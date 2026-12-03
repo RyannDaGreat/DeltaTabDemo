@@ -33,7 +33,10 @@
       <span class="label">JSON</span>
       {@render json()}
       {#if error}
-        <div class="error" transition:fade={{ duration: durationMs / 2 }}>{error}</div>
+        <div class="error" transition:fade={{ duration: durationMs / 2 }}>
+          {error}
+          <span class="error-hint">The JSON shows the last version without an error.</span>
+        </div>
       {/if}
     {/if}
   {/snippet}
@@ -63,6 +66,13 @@
     background: var(--bg-raised);
     font-family: var(--font-mono);
     font-size: var(--error-font-size);
+  }
+  .error-hint {
+    display: block;
+    margin-top: var(--space-s);
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: var(--small-font-size);
   }
   .scene-pane {
     position: absolute;
