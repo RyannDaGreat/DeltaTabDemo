@@ -1,0 +1,94 @@
+PART 1
+
+01 | 1 | 1 | Hello world. Fine. I've seen this pitch before, but the JSON side helps.
+02 | 2 | 1 | Key, space, value. Spaces matter, just like YAML. Okay.
+03 | 1 | 2 | Everything is a string. Relief after the Norway problem, but now my program decides what 24 means. Who writes that code?
+04 | 2 | 2 | A bare key is an empty dict. What about an empty list? Anyway.
+05 | 2 | 3 | Tabs. Tabs broke three of my deploys last year. Hopeful, but I'm watching my editor's tab settings.
+06 | 3 | 2 | Nesting, same as every config format. Fine.
+07 | 3 | 3 | Bob's age goes from 24 to 25 with no error. Slide 28 says "never a silent override." Which is it?
+08 | 3 | 3 | Commas fan out to bob and billy. Neat, but a typo could silently create a new person.
+09 | 3 | 3 | Billy gets his own delta. I'm still tracking which line goes where.
+10 | 4 | 1 | Vertical version. Same as JSON, indented. I got it on slide 5 and checked my phone here.
+11 | 3 | 3 | Horizontal. The arrows look like spaces. I'd need visible tabs in my editor to trust this.
+12 | 4 | 1 | "Tallest way." Cut it. I checked my phone here.
+13 | 3 | 4 | Siblings on one line after a key with a space. I had to re-read this twice. Lost.
+14 | 3 | 2 | Repeated paths merge. Fine, but I'd want a linter for the repeats.
+15 | 3 | 4 | A line starting with a bare tab. I can't tell which key it hangs under. Lost.
+16 | 4 | 2 | "Vertical..." Same as slide 12. Zoned out waiting for the next slide.
+17 | 4 | 2 | "...and horizontal." Same as slide 11. Redundant.
+18 | 3 | 2 | Comments by deleting the key's letters. Clever. My brain still says "huh?"
+19 | 3 | 4 | An entry starting with a space is a comment. One missing letter and my data disappears silently. That's the scary part.
+20 | 4 | 3 | Comments anywhere, even mid-line. Gray noise. Mid-line comments would be a bug magnet. Checked my phone here.
+21 | 2 | 2 | "click is just a string," and the string is JavaScript. Alarm bells. A config file that holds code?
+22 | 3 | 4 | Multiline strings: deeper lines become text. How do I get a literal tab at the start of a line? Lost on that rule.
+23 | 3 | 3 | Tags for the editor. The tag is dropped on purpose. Fine.
+24 | 4 | 2 | "The tag is not data." Same slide as 23 in a different language. Zoned out and checked my phone.
+25 | 3 | 4 | Tabs inside strings are kept as text, but tabs elsewhere mean depth. I'm not sure how the parser tells them apart. Lost.
+26 | 3 | 3 | A lone comma appends to a list. Makes sense.
+27 | 2 | 3 | Error shown for mixing lists and dicts. I like loud errors. The message points at one line, though.
+28 | 2 | 3 | Type-change error is loud. Good. It also makes slide 7's silent overwrite look inconsistent.
+29 | 1 | 1 | Dice. Now I'm awake. Cube1 is a dict and the scene reads it. Nice.
+30 | 1 | 1 | Tomato dice. "Any CSS color name." Good.
+31 | 2 | 2 | ".5" is a string. My YAML brain says float. The scene decides. Okay.
+32 | 2 | 2 | Rotation in degrees, all strings. No surprises.
+33 | 2 | 3 | "true" is a string and the scene decides. The meaning of a value lives in the consumer. That's my whole problem with config.
+34 | 2 | 2 | "The click text runs as JavaScript. Try it." A config that runs code, with no sandbox mentioned. Nope, not without answers.
+35 | 1 | 1 | Two cubes. Simplest slide so far. Good.
+36 | 2 | 1 | Four cubes. Pretty, but the JSON on the right is too small to read. I'm trusting the dice.
+37 | 3 | 3 | Twelve values from one line. Nice trick, but I had to count, and the JSON is unreadable.
+38 | 3 | 4 | Fan-out in the middle of a path: cube1,cube4 rotation. Which cubes got the size line? Lost a bit.
+39 | 2 | 2 | Background sky. A bit gimmicky, but it's a fair demo of one string.
+40 | 3 | 4 | Recap: fourteen lines of mini-syntax, comments, and tags. Dense. I couldn't reproduce it from memory.
+41 | 2 | 1 | "Try it." I'll try it at home, not on the train. Hopeful.
+
+PART 2
+
+Q1
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+Line 3 (`a` alone) is a repeat that merges into the existing `a`. `→e,f→g 3` puts `g` under both `e` and `f`, one level inside `a`.
+
+Q3
+The second line asks dtab to turn `name`, which already holds the string `Bob`, into a dictionary, and dtab refuses to replace a string with a container, so it errors instead of overwriting.
+
+Q4
+{"x": {}}
+
+Why: the tab after `x` opens a child entry, and that child starts with a space, so its key is empty. An entry that starts with a space is a comment, so `hello` is ignored without an error.
+
+Q5
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+PART 3
+
+Three questions the talk left open for me:
+1. Does a same-type overwrite (slide 7, `age 24` to `age 25`) warn anyone, or is it silent? Slide 28 says no silent overrides.
+2. How do I write a literal tab, a comma, or a leading space inside a value? If a leading space means comment, what do I do when I need one?
+3. Who runs the `click` JavaScript, where does it run, and is there a sandbox? A config file that executes code needs that answer before I'd touch it.
+
+Where I got lost or bored: slides 10, 12, 16, and 24 (I checked my phone or zoned out). Lost on 13, 15, 22, 25, and 38.
+
+What I would cut: 10 and 12 (vertical is just JSON), 16 and 17 (fragments of 12 and 11), 24 (duplicate of 23), and 36 to 38 (the JSON is too small to read). What is missing: how to load a dtab file from code and what it returns, the escape rules, a list of error messages, what `true` means to a consumer, and whether tabs survive editors.
+
+Overall: Not for production yet. I'd try it on a small, non-critical config once the tab rules, escapes, and the JavaScript question are written down. The dice are the best part of the talk.

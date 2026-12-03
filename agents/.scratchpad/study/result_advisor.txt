@@ -1,0 +1,88 @@
+## PART 1
+
+01 | boredom 2 | confusion 1 | Clear hook. The side-by-side JSON makes the point fast. I still don't know why I'd want this.
+02 | boredom 2 | confusion 1 | Obvious rule. The dot for the space is useful.
+03 | boredom 2 | confusion 2 | Good point that every value is a string. "Your program decides" leaves types and nulls unanswered.
+04 | boredom 3 | confusion 2 | Empty dictionary rule. Thin slide.
+05 | boredom 3 | confusion 2 | Core rule, and the arrows make depth visible. Good.
+06 | boredom 3 | confusion 2 | Repeats slide 5 with more data. I'd cut it.
+07 | boredom 3 | confusion 3 | "Delta" is explained, but the repeated `age` silently changes 24 to 25. That conflicts with slide 28's "never a silent override."
+08 | boredom 3 | confusion 3 | Comma keys appear with no motivation. Why would I want fan-out?
+09 | boredom 4 | confusion 3 | Slides 8 and 9 make one point twice. I'm checking my phone here.
+10 | boredom 4 | confusion 1 | Vertical form. Fine, but I already know the rule.
+11 | boredom 4 | confusion 2 | Horizontal form. Second slide on shape.
+12 | boredom 4 | confusion 2 | Third vertical example. This is the point where I start drifting.
+13 | boredom 3 | confusion 3 | The sibling rule after a space is subtle and appears only here. The line `x 3→y 2→z 4` is hard to parse on sight.
+14 | boredom 4 | confusion 3 | Repeated paths merge. I accepted that on slide 7. Redundant.
+15 | boredom 4 | confusion 2 | "Trade width for height." Same point again.
+16 | boredom 5 | confusion 1 | Same tree, vertical. Zoned out. Slides 14 to 17 are one idea shown four times.
+17 | boredom 5 | confusion 1 | Same tree, horizontal. Zoned out.
+18 | boredom 3 | confusion 3 | "Delete its letters and see what is left" is a good test, but it asks me to infer the rule.
+19 | boredom 3 | confusion 4 | A line starting with a space is a comment. That is an odd rule and the slide doesn't justify it.
+20 | boredom 3 | confusion 3 | Comments in three positions. The example is dense and hard to scan.
+21 | boredom 3 | confusion 2 | `click cube.spin()` as a string is interesting. I want to know who evaluates it. That question goes unanswered.
+22 | boredom 3 | confusion 4 | The rule that deeper lines are text is clear in the abstract. The escaped `\n` JSON is hard to match to the tabs.
+23 | boredom 4 | confusion 2 | Editor highlighting tags. Useful, but not core. I'm checking my phone.
+24 | boredom 4 | confusion 2 | Repeats slide 23 with "the tag is not data." Merge these.
+25 | boredom 3 | confusion 3 | Multi-language blocks. Tabs kept as text is the right rule, but I'd like one sentence on how a literal tab is written.
+26 | boredom 3 | confusion 3 | Lone-comma lists work. "Only comma keys: it becomes a list" is cryptic.
+27 | boredom 2 | confusion 3 | Loud errors. Good. But the slide asks a rhetorical question instead of stating the rule.
+28 | boredom 3 | confusion 2 | Type-change error is the right design. It contradicts slide 7's silent override.
+29 | boredom 3 | confusion 2 | 3D dice. Motivating or a showcase? For a config talk, it adds clutter.
+30 | boredom 2 | confusion 1 | CSS color. Clear.
+31 | boredom 3 | confusion 1 | "Nothing extra." Adds nothing beyond slide 30.
+32 | boredom 3 | confusion 1 | Degrees. Nothing new.
+33 | boredom 3 | confusion 2 | `"true"` is a string and the scene interprets it. That is a fragile contract. The slide does not say who owns it.
+34 | boredom 3 | confusion 3 | Runs JavaScript from a config string. I need the trust model here.
+35 | boredom 4 | confusion 1 | "Back to basics" after 29 slides. I was already there.
+36 | boredom 4 | confusion 1 | More cubes. Same content as 35. Zoned out.
+37 | boredom 3 | confusion 4 | Twelve values from one line. The JSON on the right is unreadable at this size.
+38 | boredom 3 | confusion 3 | Fan-out on any path part. The rotation line `cube1,cube4→rotation→ y,z 45` is hard to parse.
+39 | boredom 2 | confusion 2 | Changing a string changes the sky. Good closing demo. "Sky" is not defined anywhere.
+40 | boredom 3 | confusion 2 | Good summary slide. Too dense to read in one pass.
+41 | boredom 2 | confusion 2 | Call to action. No comparison to YAML, TOML, or JSON anywhere in the talk.
+
+## PART 2
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2.**
+```
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+
+**Q3.** `name` already holds the string `Bob`, and the talk says a string can't be replaced by a container, so line 2 is an error.
+
+**Q4.** `{"x": {}}`. The text after the tab starts with a space, so the whole entry is a comment and `x` keeps no children, which leaves it an empty dictionary.
+
+**Q5.**
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+**Q6.** `db→user→name admin`
+
+**Q7.** String.
+
+## PART 3
+
+**Three unanswered questions:**
+1. Why this format at all? Why not YAML, TOML, or JSON? The talk never says what problem tab nesting solves, or what it costs.
+2. Does a repeated scalar overwrite silently? Slide 7 changes `age` from 24 to 25 with no mention of it, and slide 28 says there are no silent overrides. Which one is the rule?
+3. `click` runs JavaScript from a config file. Who runs it, when, and what is the trust model?
+
+**Where I got lost or bored:** Slides 9 to 17 (commas, then the same tree shown four times; I zoned out on 16 and 17). Slides 35 and 36 (the same cube again, and I zoned out). Slides 19 to 22 (the comment and multiline depth rules were hard to pin down). Slides 37 and 38 (the JSON is illegible).
+
+**What I would cut:** Slide 6 and slide 14 (repeats). Slides 16 and 17 into one slide. Slides 23 and 24 into one. Slides 35 and 36 into one. The whole 3D section (29 to 39) could be its own talk. What is missing: a comparison to existing formats; a one-slide summary of the rules up front; how a value containing a comma is written; what happens if someone indents with spaces; and how a literal tab is written inside a value.
+
+**Would I try dtab?** Not yet. The syntax is neat, but the talk does not make the case for it over formats I already know. The leading-space comments, the every-value-is-a-string rule, and the comma fan-out add surface area to a config file I would maintain for years.

@@ -1,0 +1,109 @@
+PART 1
+
+01 | boredom 2 | confusion 1 | Ok, JSON side-by-side. I get it in five seconds.
+02 | boredom 2 | confusion 1 | Obvious. Why is this a whole slide?
+03 | boredom 2 | confusion 2 | Wait, age is a string? My code will hate that. Fine, "your program decides."
+04 | boredom 3 | confusion 2 | An empty dict. Pointless for now.
+05 | boredom 3 | confusion 2 | Ok, tab means nested. Arrows are a bit hard to see.
+06 | boredom 3 | confusion 2 | Same rule again. I'm skimming.
+07 | boredom 4 | confusion 3 | Why "Delta"? I had to hunt for the answer. The title doesn't say it. Phone check.
+08 | boredom 3 | confusion 3 | bob,billy. I had to read the footer to get it.
+09 | boredom 4 | confusion 3 | Ok, I see billy gets its own merge. Phone check.
+10 | boredom 4 | confusion 1 | One cube, one line. Already seen this.
+11 | boredom 3 | confusion 2 | Horizontal. The tab after cube is hard to see.
+12 | boredom 4 | confusion 1 | Still one cube. Make it stop.
+13 | boredom 3 | confusion 3 | "The line stays at that level." Confusing. I had to reread it.
+14 | boredom 3 | confusion 2 | Repeated paths merge. Fine.
+15 | boredom 3 | confusion 2 | Ok, a mix. Trade width for height. Got it.
+16 | boredom 4 | confusion 1 | Same tree, same cube. Slide 16 and 17 are the same slide.
+17 | boredom 4 | confusion 1 | "...and horizontal." Phone check.
+18 | boredom 3 | confusion 3 | "Delete its letters"? I don't see what it means yet.
+19 | boredom 3 | confusion 4 | Ok, a key with a space is a comment. Why is the key gray and the JSON empty? Lost.
+20 | boredom 4 | confusion 3 | Comments everywhere. The gray text is tiny and hard to read.
+21 | boredom 2 | confusion 2 | Finally. Strings with JavaScript in them. This is the first thing that made me look up.
+22 | boredom 3 | confusion 3 | Multiline strings. The JSON on the right is too small to read.
+23 | boredom 4 | confusion 3 | Tags for the editor. Why do I care? Good for highlighting, not for data.
+24 | boredom 4 | confusion 2 | Same title as 23. "The tag is not data." Phone check.
+25 | boredom 3 | confusion 2 | Python and SQL in one file. Cool, but "tabs are kept as text" is confusing.
+26 | boredom 3 | confusion 2 | Lone comma makes a list. Fine.
+27 | boredom 2 | confusion 3 | Error message. Good. I want to know what the error looks like.
+28 | boredom 3 | confusion 2 | Same title as 27. Good idea, but I've seen the error already.
+29 | boredom 2 | confusion 1 | Oh, a dice. Okay, I'm paying attention.
+30 | boredom 2 | confusion 1 | Tomato. Ok, color works.
+31 | boredom 3 | confusion 2 | Position. The dice is doing the talking, slide is not.
+32 | boredom 3 | confusion 2 | "In degrees." Good. Dice is spinning.
+33 | boredom 2 | confusion 2 | Wireframe. "Still a string, true." Good. Scene decides.
+34 | boredom 2 | confusion 2 | Click it. I can't click on a slide. Wish I could.
+35 | boredom 4 | confusion 1 | Another cube. "Back to basics." I'm bored. Phone check.
+36 | boredom 4 | confusion 1 | More cubes. Four dice. Fine, but I've seen the pattern.
+37 | boredom 2 | confusion 4 | Twelve values in one line. Cool. But the JSON on the right is unreadable. Lost.
+38 | boredom 3 | confusion 3 | Fan out on the path. The JSON is still too small.
+39 | boredom 2 | confusion 2 | "Change one string, change the sky." Ok, that's fun.
+40 | boredom 3 | confusion 4 | Whole language on one slide. Too dense. I can't read the gray comments fast enough.
+41 | boredom 2 | confusion 2 | A URL in tiny text at the bottom. I'd type it in later, not now.
+
+PART 2
+
+Q1
+```
+server
+→ host localhost
+→ ports
+→ → , 80
+→ → , 443
+debug true
+```
+Checked: gives the exact JSON. Ports is a lone-comma list. Debug is the string "true".
+
+Q2
+```
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+Lines 1 and 2 build a.b. Line 3 is a key alone, so it merges. Line 4 has one tab, so it goes under a. The comma key e,f writes g 3 under both e and f.
+
+Q3
+The second line tries to turn name from the string "Bob" into a dictionary, and DeltaTab won't change a value's type, so it stops with an error instead of overwriting.
+
+Q4
+```
+{"x": {}}
+```
+The tab after x steps into x. The rest of the line, " hello", starts with a space, so it's a comment. That leaves x as a key alone, which is an empty dictionary.
+
+Q5
+```
+script python
+→ print("hi")
+→ print("bye")
+```
+The python tag is for the editor and is not stored. The two lines become one string with a newline between them.
+
+Q6
+```
+db→user→name admin
+```
+Horizontal means each tab goes one level deeper. This matches the nested vertical version.
+
+Q7
+String.
+
+PART 3
+
+Three questions the talk left open for me:
+1. Keys with spaces. "First space splits key from value," so how do I write "first name"? Not covered.
+2. Overwrites and deletes. Slide 7 changes age from 24 to 25 with no warning, but slide 28 errors on a type change. Can I delete a key? Can I replace a whole dictionary with a new one?
+3. Tabs in real code. Slide 25 says tabs inside a block are kept as text. My editor turns tabs into spaces. What breaks?
+
+Where I got lost or bored:
+- 7 to 9: I had to work out the merge myself. Phone out at 9.
+- 10 to 17: same cube seven times. Phone out at 17.
+- 19 and 37: the comment and fan-out slides. I couldn't tell what changed.
+- 20, 22, 37, 40: text too small to read.
+- 23 and 24: same title, same point. Phone out at 24.
+- 35 and 36: I'm done with cubes. Phone out at 35.
+
+What I would cut: slides 10, 12, 16 and 17 (merge into one vertical and one horizontal example). Merge 23 and 24. Merge 35 and 36. Make the JSON bigger on 22, 37 and 38.
+
+What is missing: a real config file, not a cube. How do I load it in my language? A comparison to YAML or TOML, so I know why I'd switch. Error examples for missing parent keys.
+
+Overall: Probably not yet. The cube demo with JavaScript (21, 29, 34) is the only part that made me want to try it, but I'd need a real use case and a parser in my language before I'd switch from JSON or YAML.

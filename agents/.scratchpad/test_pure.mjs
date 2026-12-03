@@ -3,10 +3,11 @@ import { markWhitespace, insertCaret, recolorJsonContainerKeys } from "../../src
 import { typingFrames } from "../../src/textanim/typing.js";
 import { textExtent, fitScale } from "../../src/textanim/fit.js";
 import { prettyJson, inlineJson } from "../../src/prettyjson.js";
+import { editSteps, alignLines, pairScore, lineSimilarity } from "../../src/textanim/steps.js";
 import fs from "fs";
-const mods = { markWhitespace, insertCaret, recolorJsonContainerKeys, typingFrames, textExtent, fitScale, prettyJson, inlineJson };
+const mods = { markWhitespace, insertCaret, recolorJsonContainerKeys, typingFrames, textExtent, fitScale, prettyJson, inlineJson, editSteps, alignLines, pairScore, lineSimilarity };
 let fails = 0, n = 0;
-for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js"]) {
+for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js", "textanim/steps.js"]) {
   const lines = fs.readFileSync(new URL("../../src/" + f, import.meta.url), "utf8").split("\n");
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/@example (.*?)(?:\s\/\/ (.*))?$/);

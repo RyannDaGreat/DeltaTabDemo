@@ -1,0 +1,93 @@
+## PART 1
+
+01 | boredom 3 | confusion 1 | Hello world as JSON. Fine, but this is only a skeleton. Where is the grammar?
+02 | boredom 2 | confusion 2 | The first space splits key from value. The slide never says whether keys can contain spaces.
+03 | boredom 2 | confusion 2 | All strings. That is the right call for config and avoids the YAML type-coercion trap. But "your program decides" pushes every type question onto each consumer, with no schema.
+04 | boredom 2 | confusion 2 | A bare key is an empty dict. Simple. Is `person` alone the same as `person` with nothing under it? It seems so.
+05 | boredom 2 | confusion 2 | One tab per level, like Python blocks. Clear. The failure cases are missing: a jump of two levels, or mixed tabs and spaces.
+06 | boredom 2 | confusion 1 | Same rule again. Nothing new.
+07 | boredom 3 | confusion 4 | "Delta" silently changes `age 24` to `age 25`. The JSON shows last write wins, with no warning. That is an override. Slide 28 says overrides are never silent.
+08 | boredom 3 | confusion 2 | `bob,billy` fan-out. Easy to read.
+09 | boredom 3 | confusion 3 | Billy gets `age 24` from the fan-out, then `pet cat`. The merge depends on order, and the slide never says so.
+10 | boredom 4 | confusion 1 | One level, vertical. I have seen this shape in every config language since YAML. I zoned out for a moment.
+11 | boredom 3 | confusion 2 | Horizontal, one line. Clear.
+12 | boredom 4 | confusion 1 | The third time this tree appears. I checked my phone.
+13 | boredom 3 | confusion 4 | This is the first real grammar rule: a tab after a value starts a sibling. It is stated as "the line stays at that level," which is vague.
+14 | boredom 2 | confusion 3 | Repeated paths merge, so duplicate keys are legal. That brings back slide 7. Merge or override?
+15 | boredom 2 | confusion 4 | Line 2 starts with a tab and has no key. Its depth comes from the path on line 1. The slide shows the result but never states the rule.
+16 | boredom 3 | confusion 1 | Same tree, vertical. I have seen it.
+17 | boredom 4 | confusion 2 | Same tree, horizontal. A repeat of 16.
+18 | boredom 2 | confusion 2 | Key colour as a hint about comments. Fine as a visual aid, and the slide admits it is only colour.
+19 | boredom 3 | confusion 4 | An entry that starts with a space is a comment, so it is dropped. A typo that drops content silently contradicts slide 40's "errors are loud."
+20 | boredom 3 | confusion 3 | Comments anywhere. But a comment is delimited by tabs, so a comment cannot contain a tab. The slide does not say so.
+21 | boredom 3 | confusion 2 | Strings hold code. Fine. Nothing validates the code.
+22 | boredom 2 | confusion 3 | Lines under a string become its text. The one-tab strip is shown. Not shown: whether there is a trailing newline, and how blank lines inside the text are handled.
+23 | boredom 3 | confusion 2 | The tag is for the editor. The JSON drops `js` and `python`, so the round trip loses information.
+24 | boredom 4 | confusion 1 | Same slide with `bash`. "The tag is not data" is asserted, not argued. I checked my phone.
+25 | boredom 2 | confusion 4 | Tabs are structure everywhere in dtab (slide 5), but they are text inside a block. The parser must know the block mode before it lexes. That is context-sensitive lexing, and the slide does not say so.
+26 | boredom 2 | confusion 3 | A lone comma appends, and comma keys make a list. Clear. But can a list entry have children? Not shown.
+27 | boredom 2 | confusion 2 | Mixing a list and a dict is an error, and the error is loud and points at the right line. Good.
+28 | boredom 2 | confusion 3 | A string cannot become a container, and that is loud. But slide 7 overrode a string with a string silently. The rule is unclear.
+29 | boredom 2 | confusion 2 | A 3D scene reads the JSON. This is the pitch, and the demo proves nothing about the language.
+30 | boredom 2 | confusion 2 | Any CSS colour name. The language does not check it. Where does an invalid name fail, and is it loud? Not said.
+31 | boredom 3 | confusion 2 | Nothing extra. Position values are strings like `"1"` and `".5"`. The scene does the number conversion. Hand-waved.
+32 | boredom 2 | confusion 2 | Degrees. The unit lives in the scene, not in the language.
+33 | boredom 2 | confusion 3 | `"true"` is a string and the scene decides. With no schema, are `yes`, `1`, and `TRUE` equally valid to the scene?
+34 | boredom 2 | confusion 3 | The click text runs as JavaScript. A config file that executes code is a design decision, and the slide calls it a feature. Whether it is safe to load such a file is never addressed.
+35 | boredom 4 | confusion 1 | Back to basics. Two cubes. A repeat.
+36 | boredom 4 | confusion 1 | Four cubes, no new idea. I checked my phone.
+37 | boredom 2 | confusion 3 | Twelve values from one line, and the fan-out reads well. The JSON on the right is too small to read.
+38 | boredom 2 | confusion 3 | Fan-out on a partial path. The JSON is again unreadable at this size.
+39 | boredom 2 | confusion 2 | `background sky` is a top-level key with no cube. The scene schema is implicit.
+40 | boredom 2 | confusion 3 | A useful summary. The comment rule and the list rule are both stated here, and neither matches the stricter "errors are loud" line.
+41 | boredom 2 | confusion 1 | "Try it" with a URL. A URL is not a spec. I want the grammar.
+
+## PART 2
+
+**Q1.**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2.** `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+The bare `a` line merges into the existing `a`. The line `→e,f→g 3` is a comma fan-out under `a`, so it writes `g` under both `e` and `f`.
+
+**Q3.** `name Bob` makes `name` a string. `name→first Bob` tries to make that same key a dictionary. The talk says a string cannot become a dictionary and that changing a value's type is an error.
+
+**Q4.** `{"x": {}}`. The text after the tab begins with a space, so it is a comment. `x` is then a bare key, which is an empty dictionary. Nothing reports an error. A value typo becomes a silent empty dict, which goes against "errors are loud."
+
+**Q5.**
+```
+script python
+→print("hi")
+→print("bye")
+```
+Result: `{"script": "print(\"hi\")\nprint(\"bye\")"}`. The `python` tag is dropped from the JSON.
+
+**Q6.** `db→user→name admin`
+
+**Q7.** String.
+
+## PART 3
+
+**Three most important unanswered questions**
+1. Merge versus override. Slide 7 silently replaces `age 24` with `age 25`. Is a same-type repeat a merge or an override? If it is an override, why is it silent when slide 28 makes type changes loud?
+2. Comments and tabs. A space after a tab makes the rest of the entry a comment, and it is dropped without an error (Q4). How do I write a value that starts with a space, or contains a tab?
+3. Is there a formal grammar? I need the rules for mixed indentation, depth jumps, trailing newlines in multiline strings, and what the lexer does in block mode versus tree mode. Without these, I cannot tell what is valid.
+
+**Where I got lost or bored**
+- Bored: slides 10 to 12, 16 to 17, 24, 35 to 36. I checked my phone at 12, 24, and 36.
+- Lost: slide 7 (merge or override), slide 13 (tab after a value), slide 15 (a mixed line with no key), and slide 25 (tabs in blocks versus tabs in the tree).
+
+**What I would cut and what is missing**
+- Cut the repeated trees: 10 to 12 and 16 to 17 show one tree three times. Keep one vertical and one horizontal.
+- Cut 24, which repeats 23, and 35 to 36, which repeat 33 and 34.
+- Missing: a formal grammar; an escaping rule; a table of what is an error and what is silent; a comparison to TOML, YAML, and S-expressions, since slide 3 is the one real answer to YAML's type problem and the talk never names it; and a schema for the scene's keys.
+
+**Would I try dtab?** Not for real configuration yet. The all-strings rule is right, but silent merges and silent comments break the "errors are loud" promise. Running JavaScript from a config string also needs a stated safety model before I would load such a file.

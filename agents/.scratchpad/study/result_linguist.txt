@@ -1,0 +1,92 @@
+PART 1
+
+01 | boredom 1 | confusion 1 | Clear. The two panes make the mapping obvious at once.
+02 | boredom 1 | confusion 1 | First space as the key/value split is clean. The dot marking the space helps.
+03 | boredom 2 | confusion 2 | "Everything is a string" is a deliberate choice. I want to know who types the 24, and "your program decides" leaves that open.
+04 | boredom 2 | confusion 2 | A bare key as an empty dictionary is elegant. "Empty, for now" makes me wonder what fills it later.
+05 | boredom 2 | confusion 2 | Tab as nesting is easy to see with the arrows. Good notation.
+06 | boredom 3 | confusion 2 | Same rule again. I started drifting toward my notes here.
+07 | boredom 3 | confusion 3 | The "delta" idea is the core of the talk and it gets two slides. The right pane shows only the merged result, not the delta. "Merges into what is already there" needs a precise rule.
+08 | boredom 2 | confusion 3 | bob,billy is a neat fan-out notation. Does a key that contains a comma have any escape?
+09 | boredom 2 | confusion 3 | Billy's extra line changes the JSON in a way that is hard to follow at this density.
+10 | boredom 1 | confusion 1 | Vertical form. Clear.
+11 | boredom 1 | confusion 2 | Here the arrow means "step along the path," not "nest." That is a second meaning for the same symbol. I had to re-parse.
+12 | boredom 2 | confusion 1 | Tallest form. Plain and clear.
+13 | boredom 2 | confusion 3 | A space ends the path and the rest becomes siblings. The rule is correct, but the switch from arrows to spaces is abrupt.
+14 | boredom 2 | confusion 2 | Repeated paths merge into one tree. Fine.
+15 | boredom 2 | confusion 2 | Mixing shapes line by line. Fine.
+16 | boredom 3 | confusion 1 | The same tree again. I have read this shape already.
+17 | boredom 4 | confusion 1 | Only the title and the direction changed. I checked my phone here.
+18 | boredom 2 | confusion 2 | Deleting the key letters to reveal a comment is a clever test. A comment is defined by the missing key, not by a marker.
+19 | boredom 2 | confusion 3 | A line that starts with a space is silently discarded. The talk says errors are loud, and this is a silent drop. A typo could vanish here without any message.
+20 | boredom 3 | confusion 2 | Comments in three positions. Correct, but the slide is crowded and repeats the last one.
+21 | boredom 2 | confusion 2 | A string that holds code. The idea is clear.
+22 | boredom 2 | confusion 3 | "Deeper lines become text" is clear in the summary. On this slide the text lines sit at the same tab depth as the key holding the string, so the rule looks inconsistent.
+23 | boredom 3 | confusion 2 | The editor tag, shown with the same JSON. I understand it after one slide.
+24 | boredom 3 | confusion 2 | "The tag is not data." Good sentence. The slide repeats the last one with a different word.
+25 | boredom 2 | confusion 2 | Any language in one document. The \t in the JSON shows that tabs inside a block are kept as text. Good.
+26 | boredom 2 | confusion 2 | A lone comma as the list marker. Elegant reuse of an existing symbol.
+27 | boredom 2 | confusion 3 | The error message names the problem clearly: a list cannot share a dictionary with named keys. Good.
+28 | boredom 2 | confusion 3 | "Cannot replace a string with a container" is clear. "Container" is used without definition.
+29 | boredom 2 | confusion 2 | A 3D scene now reads the same text. I am not a graphics person, so I keep reading the JSON on the right.
+30 | boredom 2 | confusion 1 | Color. Simple.
+31 | boredom 2 | confusion 2 | Position uses x and y as strings. The presenter says nothing about z, and I wondered about it.
+32 | boredom 2 | confusion 2 | Rotation in degrees. The unit is a scene convention, not part of the language, and the slide does not make that distinction.
+33 | boredom 3 | confusion 2 | "true" stays a string and the scene decides what it means. That is a sound design point, but the slide is dense.
+34 | boredom 3 | confusion 3 | The click text is JavaScript. I cannot evaluate that from a slide, and the JSON at top right is too small to read.
+35 | boredom 2 | confusion 1 | Two cubes, one line each. Basic and clear.
+36 | boredom 4 | confusion 2 | Four cubes with the same pattern. The JSON is unreadable at this size. I zoned out.
+37 | boredom 4 | confusion 4 | Fan-out across four cubes and three axes. I lost track of which of the twelve values goes where. The JSON is illegible. I checked my phone.
+38 | boredom 3 | confusion 3 | A fan-out in a second dimension, then a rotation line added. The rule is consistent, but I had to re-derive the result myself.
+39 | boredom 3 | confusion 2 | "Change one string, change the sky" is a good closing example. The rest of the slide repeats the earlier ones.
+40 | boredom 1 | confusion 2 | A full summary side by side. This is the slide I would have wanted first. The comment line at the top says "comments start with a space," which is accurate but terse.
+41 | boredom 1 | confusion 1 | A URL to try. I might.
+
+PART 2
+
+Q1
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+
+Note: each → is one tab. I put no space after a → because a space there would make the line a comment.
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+Q3
+Line 1 makes name the string "Bob", and line 2 tries to turn that same key into a dictionary. The talk says that is an error ("cannot replace a string with a container"), so the file fails loudly.
+
+Q4
+{"x": {}}
+The tab after x starts a child line, and the space after the tab makes that child a comment. So "hello" is dropped, and x is an empty dictionary. Nothing fails, and I find that worrying.
+
+Q5
+script python
+→print("hi")
+→print("bye")
+This gives "script": "print(\"hi\")\nprint(\"bye\")". I used a top-level key, because the slides do not show the depth rule clearly for a string nested under a path.
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+PART 3
+
+The three most important questions the talk left open for me:
+1. Is there a formal grammar? The rules for tabs, spaces, commas and comments are stated by example. I need the productions, or at least the ambiguity cases.
+2. What are the escape rules? Can a key contain a comma, a space or a tab? Can a value start with a space? Slide 19 says a leading space makes a comment, but I do not know how a literal leading space is written.
+3. What exactly is a delta's merge rule? Slides 7 to 9 show merging with examples, and slide 28 shows one error. I want the full rule for merging a dictionary into an existing dictionary, a list into a list, and a value into a dictionary.
+
+Where I got lost or bored, and why:
+Slides 16 and 17 repeat slide 14 in two shapes, and slide 17 was pure repetition. Slides 23 and 24 are the same idea twice. Slides 36 to 39 are unreadable because the JSON pane is too small, and slide 37 is where I lost the thread. Slide 22 contradicts itself on text depth, and slide 19's silent comment rule bothered me more than any slide.
+
+What I would cut: merge 16 and 17 into one slide, merge 23 and 24, and cut 36 into 35. Keep slide 40, the summary, and move it earlier.
+What is missing: a grammar box, an escape rule, a precise merge rule with a conflict example, a note on what happens to a string that looks like a number (I had to infer that the program decides), and a readable JSON size on slides 34 to 39.
+
+Overall: I would try it for a small config file, because the all-strings rule is principled and the error messages are clear. I would not trust it on a large file yet, because the silent comment rule and the unspecified merge rule could hide mistakes.

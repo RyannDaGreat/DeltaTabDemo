@@ -1,0 +1,105 @@
+PART 1
+
+```
+01 | boredom 1 | confusion 1 | Clear. The side-by-side hook works.
+02 | boredom 1 | confusion 1 | Good. The dot marks the space. I'd like to know what happens with two spaces.
+03 | boredom 2 | confusion 2 | Clear rule. Quoted "24" is still a bit jarring.
+04 | boredom 2 | confusion 2 | Bare key = empty dict. I wonder whether that differs from writing "{}" explicitly.
+05 | boredom 2 | confusion 2 | The arrows are faint. I had to look twice to count levels.
+06 | boredom 2 | confusion 2 | Same rule again, one more level. Fine.
+07 | boredom 2 | confusion 3 | "Merges" is shown, but the overwrite (24 becomes 25) is never stated as a rule.
+08 | boredom 2 | confusion 3 | bob,billy is clear from the caption. I'd want the rule in the slide text.
+09 | boredom 3 | confusion 4 | Billy gets age from the comma line and pet from its own delta. What wins if both set age?
+10 | boredom 2 | confusion 1 | Plain. Fine.
+11 | boredom 2 | confusion 2 | Horizontal works. The tab after cube looks like a gap at first glance.
+12 | boredom 3 | confusion 1 | Same data again. I'm starting to drift.
+13 | boredom 3 | confusion 3 | "x 3→y 2→z 4" reads like a path at first. Caption says siblings. I had to reread it.
+14 | boredom 3 | confusion 2 | Repeated paths merge. Verbose, but clear.
+15 | boredom 3 | confusion 4 | Line 2 starts with a tab and no key. I can't tell which key it hangs off. Hardest slide so far.
+16 | boredom 2 | confusion 1 | Fine.
+17 | boredom 2 | confusion 2 | Fine.
+18 | boredom 2 | confusion 3 | "Delete the letters" only works if I already know key color versus value color. Not stated.
+19 | boredom 2 | confusion 3 | The greyed-out " red" is the key idea. Clever. I would not have guessed it without this slide.
+20 | boredom 3 | confusion 4 | Mid-line comment in the middle of a path: does it take up a tab level? Not shown.
+21 | boredom 2 | confusion 2 | Strings holding JavaScript. Fine. What about quotes or backslashes inside?
+22 | boredom 3 | confusion 4 | The JSON is unreadable at this size. Does the one leading tab get stripped? Caption says text only.
+23 | boredom 3 | confusion 2 | JSON unchanged with the tag. Is the tag required or optional?
+24 | boredom 4 | confusion 2 | Same JSON as 23 with a different tag. I'd check my phone here.
+25 | boredom 3 | confusion 3 | Multi-language example. Tabs kept as text inside. The JSON is too small to verify.
+26 | boredom 2 | confusion 2 | Lone comma = list. Clear.
+27 | boredom 2 | confusion 3 | Good error message. The caption's question "list or dictionary?" should be answered on the slide.
+28 | boredom 2 | confusion 2 | Good error message. Clear rule.
+29 | boredom 2 | confusion 2 | 3D scene. I don't know yet how cube1 becomes a die.
+30 | boredom 1 | confusion 1 | Clear.
+31 | boredom 2 | confusion 1 | ".5" is a string the scene parses. Fine, but the scene's parsing rules are not shown.
+32 | boredom 2 | confusion 1 | Degrees. Clear.
+33 | boredom 2 | confusion 2 | "true" as a string. Good point. Still need the list of scene keys.
+34 | boredom 3 | confusion 3 | Click runs JS. Which methods exist besides spin, sleep, emitParticles, makeNoise? Not shown.
+35 | boredom 2 | confusion 1 | One line per cube. Clear.
+36 | boredom 4 | confusion 2 | Repetition. JSON unreadable. I checked my phone.
+37 | boredom 3 | confusion 4 | Twelve values from one line. Counting works. The JSON is unreadable, so I can't verify it.
+38 | boredom 3 | confusion 3 | Any part can fan out. Rotation on cube1 and cube4 with "y,z 45" is clear, but the JSON is too small.
+39 | boredom 2 | confusion 2 | Sky changes. Is "sky" from a fixed list of values?
+40 | boredom 3 | confusion 4 | Dense summary. Comment color versus key color versus code color is hard to parse at this size.
+41 | boredom 2 | confusion 2 | Playground link. The URL text is small. I'd type it in later.
+```
+
+PART 2
+
+Q1
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2
+
+```json
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+
+I'm fairly sure of this. Line 4 starts with one tab, so it sits under `a`. `e,f` fans out to two keys, and each gets `g` = `"3"`.
+
+Q3
+The second line tries to turn `name`'s string value `"Bob"` into a dictionary, and the talk says a string cannot be replaced by a container, so the parser stops with an error (slide 28).
+
+Q4
+```json
+{"x": {}}
+```
+The text after the tab, ` hello`, starts with a space, so it is a comment (slide 19). That leaves `x` as a key alone, which is an empty dictionary (slide 4).
+
+Q5
+```
+script python
+→print("hi")
+→print("bye")
+```
+The tag `python` is for the editor only, so the JSON value is the two lines joined with a newline. I followed the pattern on slides 22 to 25.
+
+Q6
+```
+db→user→name admin
+```
+
+Q7
+String.
+
+PART 3
+
+Three questions the talk left open for me:
+1. When two lines set the same leaf (slide 7, 24 then 25), does the later line always win, and does a conflicting merge ever error?
+2. Does a comment, mid-line or at the start of a line, change tab depth, and can a multiline string contain a line that starts with a space?
+3. What can a `click` string call, and which keys and values does the 3D scene accept? For example, is `sky` a fixed list, and how are `.5` and `-.9` parsed if every value is a string?
+
+Where I got lost or bored: slide 9 (billy's age from two places), 15 (the leading-tab line with no key), 20 (comments mid-path), 22 (multiline strings), and 36 (repetition, unreadable JSON). I checked my phone at 24 and 36.
+
+What I would cut: slide 24 (repeats 23), slide 12 and 16 to 17 (same tree shown three times), and slide 36 (more of the same). Keep 14 and 15 but merge them.
+
+What is missing: a one-page reference for merge conflicts, comment rules, string escaping (quotes, backslashes), and the scene's key list. Also the JSON panels on slides 22 to 25 and 34 to 39 are too small to read on a projector.
+
+Would I try it? Maybe, for a small config file. The string-only rule and the loud errors are good, but I would not rely on it until I know the merge and comment rules from a reference page, not from a talk.
