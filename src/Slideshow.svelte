@@ -135,6 +135,7 @@
         <AnimatedCode
           code={slide.dtab}
           {mode}
+          cursor={slide.settings.cursor === "on"}
           zoom={slide.settings.zoom}
           showTabs={slide.settings.tabs === "show"}
           showSpaces={slide.settings.spaces === "show"}

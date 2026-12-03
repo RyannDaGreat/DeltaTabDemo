@@ -10,6 +10,7 @@
    split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
    lsplit      left column top/bottom boundary, 0 to 1. 1 hides the 3D scene.
    anim        edit, type, retype or move. How the dtab text changes into this slide.
+   cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
                edit: line by line, top to bottom, like a person editing. type: the same steps, typed.
                retype: erase everything, then type from scratch. edit and type become retype by
                themselves when the old and new text share no line.
@@ -25,6 +26,7 @@ defaults
 	split .5
 	lsplit 1
 	anim edit
+	cursor on
 	tabs hide
 	spaces hide
 	json expanded

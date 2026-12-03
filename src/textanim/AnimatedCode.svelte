@@ -9,6 +9,8 @@
   mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
   mode "snap":   no animation (jumps from the slide overview).
+  cursor:        a big deletion is drag-selected, then deleted at once; a block of lines commented or
+                 uncommented together is selected, then toggled at once (as an editor does).
   onsettle(text) fires whenever an intermediate or final text is in place, so other panes can follow step by step.
 -->
 <script>
@@ -18,8 +20,8 @@
   import "shiki-magic-move/dist/style.css";
   import { getHighlighter } from "./highlighter.js";
   import { THEME, COLORS } from "./theme.js";
-  import { markWhitespace, insertCaret, recolorJsonContainerKeys } from "./tokens.js";
-  import { typingFrames } from "./typing.js";
+  import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
+  import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
   import { editSteps, effectiveMode } from "./steps.js";
   import { firstChangedLine, followScroll } from "./fit.js";
 
@@ -27,6 +29,7 @@
     code = "",
     lang = "dtab",
     mode = "edit",
+    cursor = false,
     zoom = 1.6,
     showTabs = false,
     showSpaces = false,
@@ -48,6 +51,12 @@
   const PAD_BOTTOM_PX = 40;
   const DELAY_MOVE = 0.45; // moves start once leaving tokens have mostly faded (fraction of duration)
   const DELAY_ENTER = 0.8; // new tokens fade in after the moves have landed
+  const BIG_DELETE_CHARS = 12; // deleting more than this (or any newline) is a selection, not backspacing
+  const DRAG_MS_PER_CHAR = 10; // a selection drag sweeps this fast, within the bounds below
+  const DRAG_MIN_MS = 180;
+  const DRAG_MAX_MS = 480;
+  const SELECT_HOLD_MS = 200; // the selection stays this long before the edit lands
+  const SELECTED_STYLE = { background: "var(--selection-bg)" };
   const STEP_MORPH_SHARE = 0.6; // a step's morph is shorter than the step, so it lands before the next one
 
   let paneH = $state(0);
@@ -70,10 +79,11 @@
   }
 
   /** Pure function. Display tokens: JSON key recoloring, optional caret, whitespace marking. */
-  function decorate(info, caret) {
+  function decorate(info, caret, selection) {
     let tokens = info.tokens;
     if (lang === "json") tokens = recolorJsonContainerKeys(tokens, COLORS.keyLeaf, COLORS.keyObject);
     if (caret !== undefined) tokens = insertCaret(tokens, caret);
+    if (selection) tokens = markSelection(tokens, selection[0], selection[1], SELECTED_STYLE);
     return { ...info, tokens: markWhitespace(tokens, TAB_SIZE, TAB_GLYPH, SPACE_GLYPH).map(classToStyle) };
   }
 
@@ -84,7 +94,7 @@
   function classToStyle(token) {
     if (token.htmlClass !== "ws-tab" && token.htmlClass !== "ws-space") return token;
     const { htmlClass, ...rest } = token;
-    return { ...rest, htmlStyle: { color: `var(--${htmlClass}-color)` } };
+    return { ...rest, htmlStyle: { ...token.htmlStyle, color: `var(--${htmlClass}-color)` } };
   }
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -95,11 +105,53 @@
     scroll = followScroll(firstChangedLine(from, to), to.split("\n").length, cellLineH * z, visible);
   }
 
-  /** Command (renders, updates `shown`). Shows `text` at once. */
-  function show(text, caret) {
+  /** Command (renders; updates `shown` unless a caret or selection is drawn). Shows `text` at once. */
+  function show(text, caret, selection) {
     const next = keyed(text);
-    renderer.replace(decorate(next, caret));
-    if (caret === undefined) shown = next;
+    renderer.replace(decorate(next, caret, selection));
+    if (caret === undefined && !selection) shown = next;
+  }
+
+  /**
+   * Command (renders frames). Drags a selection over `text` from `start` to `end` with the caret on its moving
+   * edge, then holds it. Resolves false if interrupted.
+   */
+  function dragSelect(text, start, end, gen) {
+    const ms = Math.min(DRAG_MAX_MS, Math.max(DRAG_MIN_MS, (end - start) * DRAG_MS_PER_CHAR));
+    const begin = performance.now();
+    return new Promise((resolve) => {
+      const step = (now) => {
+        if (gen !== generation) return resolve(false);
+        const t = Math.min(1, (now - begin) / ms);
+        const edge = start + Math.round((end - start) * t);
+        show(text, edge, [start, edge]);
+        if (t < 1) return requestAnimationFrame(step);
+        wait(SELECT_HOLD_MS).then(() => resolve(gen === generation));
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  const isBigDelete = (removed) => removed.includes("\n") || removed.length > BIG_DELETE_CHARS;
+
+  /** Command (renders, updates `shown`). With the cursor on, selects a big deleted span of the step to `text` and deletes it at once. Resolves false if interrupted. */
+  async function selectAndDelete(text, gen) {
+    const { start, removed } = alignToLines(shown.code, editHunk(shown.code, text));
+    if (!cursor || !isBigDelete(removed)) return true;
+    if (!(await dragSelect(shown.code, start, start + removed.length, gen))) return false;
+    show(shown.code.slice(0, start) + shown.code.slice(start + removed.length));
+    return true;
+  }
+
+  /** Command (renders, updates `shown`). Selects lines first..last, toggles their comments at once, holds, deselects. */
+  async function toggleBlock(target, { first, last }, gen) {
+    const [start, end] = lineSpan(shown.code, first, last);
+    if (!(await dragSelect(shown.code, start, end, gen))) return false;
+    show(target, undefined, lineSpan(target, first, last));
+    await wait(SELECT_HOLD_MS);
+    if (gen !== generation) return false;
+    show(target);
+    return true;
   }
 
   /**
@@ -119,8 +171,11 @@
   const lineCount = (text) => text.split("\n").length;
 
   /** Command (renders typing frames). Types from `shown` to `text` within `ms`. Resolves false if interrupted. */
-  function typeTo(text, ms, gen) {
+  async function typeTo(text, ms, gen) {
+    const before = typingFrames(shown.code, text).length;
+    if (!(await selectAndDelete(text, gen))) return false;
     const frames = typingFrames(shown.code, text);
+    ms *= frames.length / Math.max(1, before); // a selected deletion takes its own time
     if (!frames.length) return Promise.resolve(true);
     follow(shown.code, text, appliedZoom);
     const start = performance.now();
@@ -175,8 +230,12 @@
         onsettle(target); // panes that follow (the JSON) write their new text while this one types
         if (!(await typeTo(target, Math.min(maxTypeMs, target.length * (1000 / typeCharsPerSecond)), gen))) return;
         onsettle(target);
+      } else if (cursor && blockComment(shown.code, target)) {
+        if (!(await toggleBlock(target, blockComment(shown.code, target), gen))) return;
+        onsettle(target);
       } else {
-        const steps = editSteps(shown.code, target, how === "type");
+        const planned = editSteps(shown.code, target, how === "type");
+        const steps = cursor ? mergeDeletions(shown.code, planned) : planned;
         const before = (i) => (i ? steps[i - 1] : shown.code);
         // A step that rewrites one line in place is typed (backspace, then type), as a person would; others glide.
         const typed = steps.map((text, i) => how === "type" || lineCount(text) === lineCount(before(i)));
@@ -187,6 +246,7 @@
           if (typed[i]) {
             if (!(await typeTo(text, typingFrames(shown.code, text).length * msPerChar, gen))) return;
           } else {
+            if (lineCount(text) < lineCount(shown.code) && !(await selectAndDelete(text, gen))) return;
             morph(text, stepMs * STEP_MORPH_SHARE);
             await wait(stepMs);
           }

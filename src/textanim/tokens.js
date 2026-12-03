@@ -117,3 +117,34 @@ export function recolorJsonContainerKeys(tokens, leafColor, objectColor) {
   }
   return out;
 }
+
+/**
+ * Pure function. Marks code offsets [start, end) as selected: tokens in the range get `selectedStyle` merged
+ * into their htmlStyle, splitting tokens at the edges. Newline tokens are left alone.
+ *
+ * @param {object[]} tokens - Keyed tokens
+ * @param {number} start - First selected offset
+ * @param {number} end - Offset after the last selected character
+ * @param {object} selectedStyle - Inline style for selected text, e.g. {background: "var(--selection-bg)"}
+ * @returns {object[]} New tokens
+ *
+ * @example markSelection([{content:"color red",offset:0,key:"k"}], 6, 9, {background:"blue"}).map(t => [t.content, t.htmlStyle ? "sel" : ""])
+ * // [["color ",""], ["red","sel"]]
+ * @example markSelection([{content:"ab",offset:0,key:"a"},{content:"\n",offset:2,key:"n"},{content:"cd",offset:3,key:"c"}], 1, 4, {background:"blue"}).map(t => [t.content, t.htmlStyle ? "sel" : ""])
+ * // [["a",""], ["b","sel"], ["\n",""], ["c","sel"], ["d",""]]
+ */
+export function markSelection(tokens, start, end, selectedStyle) {
+  return tokens.flatMap((token) => {
+    const tokenEnd = token.offset + token.content.length;
+    if (token.content === "\n" || tokenEnd <= start || token.offset >= end) return [token];
+    const cuts = [token.offset, Math.max(start, token.offset), Math.min(end, tokenEnd), tokenEnd];
+    const parts = [];
+    for (let i = 0; i < 3; i++) {
+      if (cuts[i] === cuts[i + 1]) continue;
+      const part = { ...token, offset: cuts[i], content: token.content.slice(cuts[i] - token.offset, cuts[i + 1] - token.offset), key: token.key + "-s" + i };
+      if (i === 1) part.htmlStyle = { ...token.htmlStyle, ...selectedStyle };
+      parts.push(part);
+    }
+    return parts;
+  });
+}
