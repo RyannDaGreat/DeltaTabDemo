@@ -37,6 +37,9 @@
   --space-m: 16px;
   --space-l: 28px;
   --title-height: 72px;
+  --check-size: 14px;
+  --check-radius: 3px;
+  --check-mark-width: 2px;
   --icon-size: 22px;
   --note-height: 40px;
   --dim-opacity: 0.35;
@@ -61,6 +64,33 @@ body {
 }
 #app {
   height: 100%;
+}
+/* Checkboxes in the deck's colors: a hairline box, filled with the accent and ticked when checked. */
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: var(--check-size);
+  height: var(--check-size);
+  margin: 0 var(--space-xs) 0 0;
+  vertical-align: middle;
+  border: 1px solid var(--muted);
+  border-radius: var(--check-radius);
+  background: transparent;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: calc(var(--check-size) / 4);
+  height: calc(var(--check-size) / 2);
+  margin-top: calc(var(--check-size) / -8);
+  border: solid var(--bg);
+  border-width: 0 var(--check-mark-width) var(--check-mark-width) 0;
+  transform: rotate(45deg);
 }
 .glass {
   background: var(--glass-bg);

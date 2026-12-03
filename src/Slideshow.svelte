@@ -12,7 +12,7 @@
   import { parseResult } from "./parse.js";
   import { previewText } from "./preview.js";
   import { effectiveMode } from "./textanim/steps.js";
-  import { easeInOut } from "./scene/state.js";
+  import { tween } from "./tween.js";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
   import Overview from "./Overview.svelte";
@@ -84,16 +84,9 @@
   });
 
   /** Command (animates the split state). Tweens both boundaries to the slide's settings. */
-  function tweenSplits(toL, toR) {
-    const fromL = splitL[0], fromR = splitS[0];
-    const start = performance.now();
-    const step = (now) => {
-      const t = easeInOut((now - start) / TRANSITION_MS);
-      splitL = [fromL + (toL - fromL) * t];
-      splitS = [fromR + (toR - fromR) * t];
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  function tweenSplits(toL, toS) {
+    tween(splitL[0], toL, TRANSITION_MS, (v) => (splitL = [v]));
+    tween(splitS[0], toS, TRANSITION_MS, (v) => (splitS = [v]));
   }
 
   function go(to) {
@@ -134,7 +127,7 @@
       Home: () => go(partRange(slides, slide.part)[0]),
       End: () => go(partRange(slides, slide.part)[1]),
       n: () => (showNotes = !showNotes),
-      e: () => onplay(slide.dtab),
+      e: () => onplay(slide.dtab, splitS[0]), // the playground keeps this slide's scene pane, shown or not
       f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
       Escape: () => {
         origin = "50% 50%";

@@ -7,11 +7,13 @@
 
   let route = $state(location.hash.startsWith("#play") ? "play" : "slides");
   let playText = $state("");
+  let playLsplit = $state(undefined); // the slide's scene boundary; undefined (opened from #play) shows the scene
   let returnHash = "#/1";
 
-  function openPlayground(text) {
+  function openPlayground(text, lsplit) {
     returnHash = location.hash;
     playText = text;
+    playLsplit = lsplit;
     location.hash = "#play";
     route = "play";
   }
@@ -22,7 +24,7 @@
 </script>
 
 {#if route === "play"}
-  <Playground initial={playText} onback={backToSlides} />
+  <Playground initial={playText} initialLsplit={playLsplit} onback={backToSlides} />
 {:else}
   <Slideshow onplay={openPlayground} />
 {/if}

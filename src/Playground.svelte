@@ -7,8 +7,11 @@
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
   import GithubLink from "./GithubLink.svelte";
+  import { tween } from "./tween.js";
 
-  let { initial = "", onback } = $props();
+  const SCENE_SPLIT = 0.5; // scene boundary when the scene is shown and no slide gave one
+  const SCENE_HIDDEN = 1; // lsplit that hides the scene (as in the deck)
+  let { initial = "", initialLsplit = SCENE_SPLIT, onback } = $props();
 
   const STORAGE_KEY = "dtab-playground";
   const TRANSITION_MS = 500;
@@ -22,7 +25,15 @@
   let lastGood = $state(parseResult(""));
   let showSpaces = $state(true);
   let splitL = $state([0.5]);
-  let splitS = $state([0.5]);
+  let splitS = $state([initialLsplit]);
+  let showScene = $state(initialLsplit < SCENE_HIDDEN);
+  let sceneSplit = initialLsplit < SCENE_HIDDEN ? initialLsplit : SCENE_SPLIT; // where the boundary returns to
+
+  /** Command (tweens splitS). Shows or hides the scene pane, keeping the last boundary to come back to. */
+  function toggleScene() {
+    if (!showScene) sceneSplit = splitS[0];
+    tween(splitS[0], showScene ? sceneSplit : SCENE_HIDDEN, TRANSITION_MS, (v) => (splitS = [v]));
+  }
 
   $effect(() => {
     localStorage.setItem(STORAGE_KEY, text);
@@ -48,6 +59,7 @@
     <button onclick={onback}>← slides</button>
     <h1>Playground</h1>
     <span class="right">
+      <label><input type="checkbox" bind:checked={showScene} onchange={toggleScene} /> show cube</label>
       <label><input type="checkbox" bind:checked={showSpaces} /> show spaces</label>
       <GithubLink />
     </span>
