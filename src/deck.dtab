@@ -170,7 +170,6 @@ slides
 		section Vertical and horizontal
 		title Vertical
 		note One entry per line, every level indented.
-		anim move
 		dtab dtab
 			cube
 				color red
@@ -182,7 +181,6 @@ slides
 	,
 		title After a value, a tab moves on
 		note A tab after a key steps inside it. A tab after a value moves on to the next sibling: color and size both land in cube.
-		anim type
 		dtab dtab
 			cube	color red	size 2
 	,

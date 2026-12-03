@@ -123,7 +123,7 @@ export function editSteps(from, to, openLines = false) {
 /**
  * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
  * no line, and "move" does when they share no word (nothing would carry over, so erasing and writing from
- * scratch reads better than a crossfade).
+ * scratch reads better than a crossfade). "edit" and "type" become "move" when the code only moves around.
  *
  * @param {string} mode - Requested mode: edit | type | retype | move | snap
  * @param {string} from - Old text
@@ -132,9 +132,36 @@ export function editSteps(from, to, openLines = false) {
  *
  * @example effectiveMode("edit", "hello world", "name Bob Smith") // "retype"
  * @example effectiveMode("edit", "person\n\tage 24", "people\n\t\tage 24") // "edit"
+ * @example effectiveMode("edit", "server\n\thost a\n\tport 1", "server\thost a\tport 1") // "move"
  * @example effectiveMode("move", "bob\n\tage 24", "cube\n\tcolor red") // "retype"
  * @example effectiveMode("move", "cube\n\tcolor red", "cube\tcolor red") // "move"
  */
+/**
+ * Pure function. True when two texts hold the same words and differ only in tabs, spaces and line breaks:
+ * the code just moves around. Words on a commented line (a space after the leading tabs) count as different
+ * words, because toggling a comment changes the meaning.
+ *
+ * @param {string} from - Old text
+ * @param {string} to - New text
+ * @returns {boolean}
+ *
+ * @example onlyMoves("cube\n\tcolor red", "cube\tcolor red") // true
+ * @example onlyMoves("x 3\ty 2", "x 3\t\ty 2") // true
+ * @example onlyMoves("cube\n\tsize 2", "cube\n\t size 2") // false
+ * @example onlyMoves("a b", "a c") // false
+ */
+export function onlyMoves(from, to) {
+  const words = (text) =>
+    text
+      .split("\n")
+      .flatMap((line) => {
+        const mark = /^\t* /.test(line) ? "#" : "";
+        return line.split(/[\t ]+/).filter(Boolean).map((word) => mark + word);
+      })
+      .sort();
+  return JSON.stringify(words(from)) === JSON.stringify(words(to));
+}
+
 export function effectiveMode(mode, from, to) {
   if (!from.trim() || !to.trim()) return mode;
   if (mode === "move") {
@@ -142,6 +169,7 @@ export function effectiveMode(mode, from, to) {
     return to.split(/\s+/).some((word) => word && words.has(word)) ? mode : "retype";
   }
   if (mode !== "edit" && mode !== "type") return mode;
+  if (onlyMoves(from, to)) return "move";
   const shared = alignLines(from.split("\n"), to.split("\n")).some((op) => op.op === "keep" || op.op === "change");
   return shared ? mode : "retype";
 }
