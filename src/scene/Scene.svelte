@@ -27,6 +27,7 @@
   const ROUNDING = 0.09; // dice corner radius, in cube widths
   const ROUNDING_SEGMENTS = 5;
   const LABEL_GAP = 0.15; // space between a cube's bounding sphere and its label, in cube widths
+  const LABEL_MARGIN_PX = 8; // a label pushed down to fit keeps this much room under the pane's top edge
 
   let host;
   let errors = $state([]);
@@ -88,6 +89,17 @@
     const geometry = new RoundedBoxGeometry(1, 1, 1, ROUNDING_SEGMENTS, ROUNDING);
     const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
     const meshes = new Map(); // name -> {group, solid, wire, materials, lineMaterial, spin}
+
+    /** Command (sets each label's CSS translate). A label taller than the room above its cube is pushed down to fit in the pane. */
+    function keepLabelsInside() {
+      const top = host.getBoundingClientRect().top + LABEL_MARGIN_PX;
+      for (const m of meshes.values()) {
+        const element = m.label.element;
+        const shift = Number.parseFloat(element.style.translate.split(" ")[1] || "0"); // the push applied last frame
+        const overflow = top - (element.getBoundingClientRect().top - shift);
+        element.style.translate = overflow > 0 ? `0 ${overflow}px` : "";
+      }
+    }
     const particles = [];
 
     function meshFor(name) {
@@ -174,6 +186,7 @@
       lastNow = now;
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
+      keepLabelsInside();
     });
 
     return () => {
