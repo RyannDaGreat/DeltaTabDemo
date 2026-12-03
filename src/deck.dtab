@@ -76,17 +76,23 @@ slides
 			height 5.5
 			admin true
 	,
-		title What can go where
-		note Keys are names: letters, digits and _ . - / with no spaces (a comma in a key means something else, coming up). Values run to the end of the line, commas and spaces included, even extra spaces: x  1 is " 1".
+		title Split at the first space
+		note Everything after the first space is the value, exactly as typed: extra spaces, nothing at all, quotes, backslashes. No escape syntax. The one thing a one-line value can't hold is a tab, because a tab ends it.
 		anim edit
 		dtab dtab
-			first_name Bob
 			greeting Hello, world
+			pad   hi
+			empty 
+			quote "hi" \n {}
+	,
+		title Keys are plain names
+		note Keys are letters, digits and _ . - / with no spaces. A comma in a key means something else, coming up.
+		dtab dtab
+			first_name Bob
 			file.json ready
-			x  1
 	,
 		title A key alone is a dictionary
-		note Nothing after the key means it holds a dictionary. Empty, for now.
+		note No space after the key means it holds a dictionary. Empty, for now. (With a space and nothing after it, the value is the empty string.)
 		spaces hide
 		dtab dtab
 			person
@@ -313,7 +319,7 @@ slides
 			cube1	click cube.spin()
 	,
 		title Multiline strings
-		note A string can't have children, so lines indented under it become its text (js is a tag, more in a moment). It is also the only way to put a tab in a value.
+		note A string can't have children, so lines indented under it become its text (js is a tag, more in a moment). It is also how a value holds a tab, so any text at all fits in a value.
 		jsonzoom 1
 		dtab dtab
 			cube1	color tomato
