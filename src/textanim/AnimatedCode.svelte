@@ -116,6 +116,8 @@
     renderer.render(decorate(to));
   }
 
+  const lineCount = (text) => text.split("\n").length;
+
   /** Command (renders typing frames). Types from `shown` to `text` within `ms`. Resolves false if interrupted. */
   function typeTo(text, ms, gen) {
     const frames = typingFrames(shown.code, text);
@@ -175,11 +177,14 @@
         onsettle(target);
       } else {
         const steps = editSteps(shown.code, target, how === "type");
+        const before = (i) => (i ? steps[i - 1] : shown.code);
+        // A step that rewrites one line in place is typed (backspace, then type), as a person would; others glide.
+        const typed = steps.map((text, i) => how === "type" || lineCount(text) === lineCount(before(i)));
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
-        const typedChars = steps.reduce((n, text, i) => n + typingFrames(i ? steps[i - 1] : shown.code, text).length, 0);
+        const typedChars = steps.reduce((n, text, i) => n + (typed[i] ? typingFrames(before(i), text).length : 0), 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
-        for (const text of steps) {
-          if (how === "type") {
+        for (const [i, text] of steps.entries()) {
+          if (typed[i]) {
             if (!(await typeTo(text, typingFrames(shown.code, text).length * msPerChar, gen))) return;
           } else {
             morph(text, stepMs * STEP_MORPH_SHARE);
