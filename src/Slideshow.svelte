@@ -1,14 +1,15 @@
 <!--
-  Slideshow: dtab on the left, JSON on the right, optional 3D scene under the JSON.
+  Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen.
   The slide number lives in the URL hash (#/3), so a reload (or a deck hot-reload) stays on the slide.
 -->
 <script>
   import { fade } from "svelte/transition";
   import deckText from "./deck.dtab?raw";
-  import { parseDeck } from "./deck.js";
+  import { parseDeck, crossesSetting } from "./deck.js";
   import { parseResult } from "./parse.js";
   import { prettyJson } from "./prettyjson.js";
+  import { effectiveMode } from "./textanim/steps.js";
   import { easeInOut } from "./scene/state.js";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Scene from "./scene/Scene.svelte";
@@ -17,7 +18,7 @@
   let { onplay } = $props();
 
   const TRANSITION_MS = 500; // every animated change, for now
-  const SCENE_HIDDEN = 0.999; // rsplit at or above this means no scene
+  const SCENE_HIDDEN = 0.999; // lsplit at or above this means no scene
   const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
   const COMPACT_JSON_WIDTH = 44; // columns a one-line container may use in compact JSON
 
@@ -28,20 +29,28 @@
   let slide = $derived(slides[index]);
   let settled = $state(slides[indexFromHash()].dtab);
   let result = $derived(parseResult(settled));
-  let lastGood = $state(parseResult(""));
+  let lastGood = $state(parseResult(slides[indexFromHash()].dtab)); // last error-free parse; error slides keep it
   let showNotes = $state(true);
   let mode = $state("edit"); // how the dtab pane animates the current step
-  let jsonFinal = $derived.by(() => {
-    const r = parseResult(slide.dtab);
-    return r.error ? null : prettyJson(r.data, slide.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
-  });
-  let jsonText = $derived(prettyJson(lastGood.data, slide.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0));
-  let splitL = $state([slides[indexFromHash()].settings.split]);
-  let splitR = $state([slides[indexFromHash()].settings.rsplit]);
+  let jsonMode = $state("move"); // the JSON follows dtab's steps with short morphs, or erases and retypes with it
+  // The JSON layout (compact/expanded) switches only when the dtab text has reached the slide, like zoom.
+  let jsonCompact = $state(slides[indexFromHash()].settings.json === "compact");
+  let jsonZoom = $state(slides[indexFromHash()].settings.jsonzoom);
+  let jsonText = $derived(prettyJson(lastGood.data, jsonCompact ? COMPACT_JSON_WIDTH : 0));
 
-  $effect(() => {
-    if (!result.error) lastGood = result;
-  });
+  /** Command (sets settled and lastGood; at the slide's final text also the JSON layout and zoom). Called by the dtab pane each time a step of text is in place. */
+  function onDtabSettle(text) {
+    // Synchronous on purpose: data, layout and zoom must change together, or the JSON pane animates a mix.
+    const parsed = parseResult(text);
+    if (!parsed.error) lastGood = parsed;
+    settled = text;
+    if (text !== slide.dtab) return;
+    jsonCompact = slide.settings.json === "compact";
+    jsonZoom = slide.settings.jsonzoom;
+  }
+  let splitL = $state([slides[indexFromHash()].settings.split]);
+  let splitS = $state([slides[indexFromHash()].settings.lsplit]);
+
 
   $effect(() => {
     history.replaceState(null, "", `#/${index + 1}`);
@@ -49,12 +58,12 @@
 
   /** Command (animates the split state). Tweens both boundaries to the slide's settings. */
   function tweenSplits(toL, toR) {
-    const fromL = splitL[0], fromR = splitR[0];
+    const fromL = splitL[0], fromR = splitS[0];
     const start = performance.now();
     const step = (now) => {
       const t = easeInOut((now - start) / TRANSITION_MS);
       splitL = [fromL + (toL - fromL) * t];
-      splitR = [fromR + (toR - fromR) * t];
+      splitS = [fromR + (toR - fromR) * t];
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -66,8 +75,12 @@
     // Going back replays the transition of the slide we leave, in reverse; typing backwards would be slow, so it becomes edit.
     const anim = next > index ? slides[next].settings.anim : slides[index].settings.anim;
     mode = next > index ? anim : anim === "type" ? "edit" : anim;
+    jsonMode = effectiveMode(mode, slides[index].dtab, slides[next].dtab) === "retype" ? "retype" : "move";
+    // Panels are deltas: they move only when a slide on the way sets them, so a dragged split stays put.
+    const toL = crossesSetting(slides, index, next, "split") ? slides[next].settings.split : splitL[0];
+    const toS = crossesSetting(slides, index, next, "lsplit") ? slides[next].settings.lsplit : splitS[0];
     index = next;
-    tweenSplits(slides[next].settings.split, slides[next].settings.rsplit);
+    tweenSplits(toL, toS);
   }
 
   function onkeydown(event) {
@@ -103,31 +116,32 @@
     <SplitPane orientation="horizontal" bind:splits={splitL}>
       {#snippet children(i)}
         {#if i === 0}
-          <span class="label">dtab</span>
-          <AnimatedCode
-            code={slide.dtab}
-            {mode}
-            showTabs={slide.settings.tabs === "show"}
-            showSpaces={slide.settings.spaces === "show"}
-            durationMs={TRANSITION_MS}
-            onsettle={(text) => (settled = text)}
-          />
-        {:else}
-          <SplitPane orientation="vertical" bind:splits={splitR}>
+          <SplitPane orientation="vertical" bind:splits={splitS}>
             {#snippet children(j)}
               {#if j === 0}
-                <span class="label">JSON</span>
-                <AnimatedCode code={jsonText} layoutCode={jsonFinal} lang="json" durationMs={JSON_MORPH_MS} dim={!!result.error} />
-                {#if result.error}
-                  <div class="error" transition:fade={{ duration: TRANSITION_MS / 2 }}>{result.error}</div>
-                {/if}
+                <span class="label">dtab</span>
+                <AnimatedCode
+                  code={slide.dtab}
+                  {mode}
+                  zoom={slide.settings.zoom}
+                  showTabs={slide.settings.tabs === "show"}
+                  showSpaces={slide.settings.spaces === "show"}
+                  durationMs={TRANSITION_MS}
+                  onsettle={onDtabSettle}
+                />
               {:else}
-                <div class="scene-pane" class:hidden={splitR[0] >= SCENE_HIDDEN}>
-                  <Scene data={lastGood.data} durationMs={TRANSITION_MS} active={splitR[0] < SCENE_HIDDEN} />
+                <div class="scene-pane" class:hidden={splitS[0] >= SCENE_HIDDEN}>
+                  <Scene data={lastGood.data} durationMs={TRANSITION_MS} active={splitS[0] < SCENE_HIDDEN} />
                 </div>
               {/if}
             {/snippet}
           </SplitPane>
+        {:else}
+          <span class="label">JSON</span>
+          <AnimatedCode code={jsonText} lang="json" mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
+          {#if result.error}
+            <div class="error" transition:fade={{ duration: TRANSITION_MS / 2 }}>{result.error}</div>
+          {/if}
         {/if}
       {/snippet}
     </SplitPane>

@@ -7,16 +7,18 @@ import dtab from "deltatab";
 
 /** Settings every slide has. A slide's own settings override these and carry forward to later slides. */
 export const DEFAULT_SETTINGS = {
-  split: 0.5, // left/right boundary, fraction of width given to dtab
-  rsplit: 1, // right pane top/bottom boundary; 1 = JSON only, < 1 shows the 3D scene below
-  anim: "edit", // how the dtab pane changes: edit (line by line, top to bottom) | type (edit steps, typed) | move (one morph)
+  split: 0.5, // left/right boundary: fraction of width for the left column (dtab above, scene below)
+  lsplit: 1, // left column top/bottom boundary; 1 = dtab only, < 1 shows the 3D scene below it
+  anim: "edit", // how the dtab pane changes: edit | type | retype | move (see AnimatedCode.svelte)
   tabs: "hide", // tab glyphs in the dtab pane: show | hide
   spaces: "hide", // space glyphs in the dtab pane: show | hide
   json: "expanded", // JSON layout: expanded (every entry on its own line) | compact (short containers on one line)
+  zoom: 2, // dtab text size, times the base code size; change it only where the text changes entirely
+  jsonzoom: 1.6, // JSON text size, same unit
 };
 
-const NUMERIC = new Set(["split", "rsplit"]);
-const CHOICES = { anim: ["edit", "type", "move"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
+const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
+const CHOICES = { anim: ["edit", "type", "retype", "move"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
 const PER_SLIDE = new Set(["title", "note", "dtab"]);
 
 /**
@@ -29,13 +31,14 @@ const PER_SLIDE = new Set(["title", "note", "dtab"]);
  *
  * @example settingValue("split", ".4", "slide 2") // 0.4
  * @example settingValue("anim", "type", "slide 2") // "type"
- * @example // settingValue("anim", "fly", "slide 2") throws: slide 2: anim must be one of move, type (got "fly")
+ * Throws on a bad value, e.g. settingValue("anim", "fly", "slide 2"): slide 2: anim must be one of edit, type, retype, move (got "fly")
  */
 export function settingValue(key, value, where) {
   if (!(key in DEFAULT_SETTINGS)) throw new Error(`${where}: unknown key "${key}"`);
-  if (NUMERIC.has(key)) {
+  if (key in RANGES) {
+    const [lo, hi] = RANGES[key];
     const n = Number(value);
-    if (value.trim() === "" || !Number.isFinite(n) || n < 0 || n > 1) throw new Error(`${where}: ${key} must be a number from 0 to 1 (got "${value}")`);
+    if (value.trim() === "" || !Number.isFinite(n) || n < lo || n > hi) throw new Error(`${where}: ${key} must be a number from ${lo} to ${hi} (got "${value}")`);
     return n;
   }
   if (!CHOICES[key].includes(value)) throw new Error(`${where}: ${key} must be one of ${CHOICES[key].join(", ")} (got "${value}")`);
@@ -46,11 +49,12 @@ export function settingValue(key, value, where) {
  * Pure function. Parses the deck text into slides, folding settings and dtab text forward
  * (a slide that sets nothing keeps the previous slide's values; a slide without `dtab` keeps the previous text).
  *
- * @param {string} text - Contents of deck.dtab
- * @returns {{title: string, note: string, dtab: string, settings: object}[]}
+ * Each slide also lists `sets`: the setting keys it writes itself (its deltas).
  *
- * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3")
- * //   .map(s => [s.dtab, s.settings.split]) // [["name Bob", 0.5], ["name Bob", 0.3]]
+ * @param {string} text - Contents of deck.dtab
+ * @returns {{title: string, note: string, dtab: string, settings: object, sets: string[]}[]}
+ *
+ * @example parseDeck("slides\n\t,\n\t\tdtab dtab\n\t\t\tname Bob\n\t,\n\t\tsplit .3").map(s => [s.dtab, s.settings.split, s.sets]) // [["name Bob", 0.5, []], ["name Bob", 0.3, ["split"]]]
  */
 export function parseDeck(text) {
   const deck = dtab.parse(text);
@@ -60,12 +64,35 @@ export function parseDeck(text) {
   let code = "";
   return deck.slides.map((slide, i) => {
     const where = `slide ${i + 1}`;
+    const sets = [];
     for (const [key, value] of Object.entries(slide)) {
       if (PER_SLIDE.has(key)) continue;
       if (typeof value !== "string") throw new Error(`${where}: "${key}" must be a string`);
       settings = { ...settings, [key]: settingValue(key, value, where) };
+      sets.push(key);
     }
     if ("dtab" in slide) code = slide.dtab;
-    return { title: slide.title || "", note: slide.note || "", dtab: code, settings };
+    return { title: slide.title || "", note: slide.note || "", dtab: code, settings, sets };
   });
+}
+
+/**
+ * Pure function. Whether moving from slide `from` to slide `to` passes a slide that sets `key`
+ * (going forward: a slide in (from, to]; going back: one in (to, from], whose change is undone).
+ * When it is false, the presenter's own arrangement (a dragged split) stays.
+ *
+ * @param {{sets: string[]}[]} slides - Parsed deck
+ * @param {number} from - Current slide index
+ * @param {number} to - Target slide index
+ * @param {string} key - Setting name
+ * @returns {boolean}
+ *
+ * @example crossesSetting([{sets: []}, {sets: ["split"]}, {sets: []}], 0, 2, "split") // true
+ * @example crossesSetting([{sets: []}, {sets: ["split"]}, {sets: []}], 1, 2, "split") // false
+ * @example crossesSetting([{sets: []}, {sets: ["split"]}, {sets: []}], 2, 0, "split") // true
+ */
+export function crossesSetting(slides, from, to, key) {
+  const [lo, hi] = from < to ? [from + 1, to] : [to + 1, from];
+  for (let i = lo; i <= hi; i++) if (slides[i].sets.includes(key)) return true;
+  return false;
 }

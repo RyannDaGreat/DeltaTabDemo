@@ -15,20 +15,34 @@ export function textExtent(code, tabSize) {
 }
 
 /**
- * Pure function. Largest scale at which a text block fits inside a pane, capped by `maxScale`.
+ * Pure function. Index of the first line that differs between two texts (the shorter length if one is a prefix).
  *
- * @param {{cols: number, lines: number}} extent - From textExtent
- * @param {{charW: number, lineH: number}} cell - Unscaled character cell size in px
- * @param {{w: number, h: number}} pane - Available size in px
- * @param {number} fill - Fraction of the pane the text may use (0..1)
- * @param {number} maxScale - Upper bound
+ * @example firstChangedLine("a\nb\nc", "a\nB\nc") // 1
+ * @example firstChangedLine("a\nb", "a\nb\nc") // 2
+ * @example firstChangedLine("a", "a") // 0
+ */
+export function firstChangedLine(a, b) {
+  const x = a.split("\n"), y = b.split("\n");
+  for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return i;
+  return x.length === y.length ? 0 : Math.min(x.length, y.length);
+}
+
+/**
+ * Pure function. Scroll offset (px) that keeps `line` visible: 0 when everything fits, else the line is
+ * centered in the visible area, clamped to the content.
+ *
+ * @param {number} line - Line to show (0-based)
+ * @param {number} lines - Total lines
+ * @param {number} lineH - Scaled line height in px
+ * @param {number} visible - Visible height in px
  * @returns {number}
  *
- * @example fitScale({cols: 10, lines: 2}, {charW: 10, lineH: 20}, {w: 200, h: 400}, 1, 9) // 2
- * @example fitScale({cols: 10, lines: 2}, {charW: 10, lineH: 20}, {w: 2000, h: 4000}, 1, 3) // 3
+ * @example followScroll(30, 40, 10, 500) // 0
+ * @example followScroll(30, 100, 10, 500) // 55
+ * @example followScroll(95, 100, 10, 500) // 500
  */
-export function fitScale(extent, cell, pane, fill, maxScale) {
-  const w = Math.max(1, extent.cols) * cell.charW;
-  const h = Math.max(1, extent.lines) * cell.lineH;
-  return Math.min(maxScale, (pane.w * fill) / w, (pane.h * fill) / h);
+export function followScroll(line, lines, lineH, visible) {
+  const content = lines * lineH;
+  if (content <= visible) return 0;
+  return Math.min(content - visible, Math.max(0, line * lineH - visible / 2 + lineH / 2));
 }

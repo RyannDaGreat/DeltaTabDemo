@@ -51,7 +51,7 @@
             {#snippet children(j)}
               {#if j === 0}
                 <span class="label">JSON</span>
-                <AnimatedCode code={lastGood.json} lang="json" durationMs={TRANSITION_MS} dim={!!result.error} />
+                <AnimatedCode code={lastGood.json} lang="json" mode="move" zoom={1} durationMs={TRANSITION_MS} dim={!!result.error} />
                 {#if result.error}<div class="error" transition:fade={{ duration: TRANSITION_MS / 2 }}>{result.error}</div>{/if}
               {:else}
                 <div class="scene-pane"><Scene data={lastGood.data} durationMs={TRANSITION_MS} /></div>

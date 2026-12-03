@@ -102,3 +102,23 @@ export function editSteps(from, to) {
   if (steps.at(-1) !== to) throw new Error("editSteps: steps do not end at the target text");
   return steps;
 }
+
+/**
+ * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
+ * no line (nothing would carry over, so erasing and writing from scratch reads better than a crossfade).
+ *
+ * @param {string} mode - Requested mode: edit | type | retype | move
+ * @param {string} from - Old text
+ * @param {string} to - New text
+ * @returns {string}
+ *
+ * @example effectiveMode("edit", "hello world", "name Bob Smith") // "retype"
+ * @example effectiveMode("edit", "person\n\tage 24", "people\n\t\tage 24") // "edit"
+ * @example effectiveMode("move", "a", "b") // "move"
+ */
+export function effectiveMode(mode, from, to) {
+  if (mode !== "edit" && mode !== "type") return mode;
+  if (!from.trim() || !to.trim()) return mode;
+  const shared = alignLines(from.split("\n"), to.split("\n")).some((op) => op.op === "keep" || op.op === "change");
+  return shared ? mode : "retype";
+}
