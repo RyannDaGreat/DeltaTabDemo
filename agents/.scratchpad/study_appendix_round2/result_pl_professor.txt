@@ -1,0 +1,46 @@
+PART 1. Slide by slide
+
+a01: I understood that dtab's JSON is all strings, so the program must decide that 8080 is a number. Confusing: the title says "four languages", but only dtab and JSON appear. The JSON is a mapping of dtab, not a fourth language. The `\n` in motd also raises a question the slides never answer: does a multiline value end with a newline?
+a02: The person-written JSON types 8080 and false. Confusing: it is almost identical to a01. Only the port and debug values differ, so this could be a callout on a01.
+a03: YAML keeps the comment, drops the braces, and quotes NO and 1.10. Confusing: the slide shows the quotes but not the reason. The reason (YAML 1.1 reads NO as false and 1.10 as 1.1) is only in notes.txt, with no YAML version named. "Still common" is unsupported.
+a04: TOML types its values, moves server to a [server] table, and escapes the newline. Confusing: the footer says two TOML files that share keys cannot be stacked, but no slide shows that. Moving server to the end is table syntax, not a cost the slide demonstrates.
+a05: A tab after a value moves to the next sibling, so a branch fits on one line. Confusing: the same arrow glyph means "a tab after a key steps in" and "a tab after a value moves on". The slide never says so. The notes say YAML and TOML inline with { } and [ ], but only [ ] appears.
+a06: A list of pros and cons. Confusing: the footer says "each line is from the slides you just saw". That is false. "Files stack" is only on a07. "Keys can't have spaces", "trailing spaces matter", and "no empty list" appear on no slide. It also comes before the slides that explain its terms.
+a07: cat merges files: later lines win, dictionaries merge, lists append. Confusing: no rule for type conflicts (a dictionary in one file, a string in the other). Also the headers "defaults.dtab" and "user.dtab" are comments only because of the leading space, a rule the viewer must already know.
+a08: A file without a final newline has its last line joined to the next file's first line. Confusing: the joined text is the header's leading space becoming the separator. "Eggs swallowed the comment" is accurate, but the mechanism is the space. "Most editors end files with a newline" is a hope, not a rule. The slide offers no mitigation.
+a09: A comma is a nameless key, and a dictionary of only nameless keys becomes a list. Confusing: the parenthetical "a Symbol" adds nothing for this audience. The slide does not say the list keeps insertion order as a language rule.
+a10: A repeated key adds entries. Confusing: "later lines win" from the main talk seems to conflict with "a later block adds entries". The difference (named keys merge, nameless keys accumulate) is never stated.
+a11: Mixing named and nameless keys is an error. Confusing: the JSON pane is greyed out and shows the last valid version. So the comparison has nothing on the JSON side to compare.
+a12: A comma in a key writes into several dictionaries. Confusing: the footer says "everything after it on the line lands in all of them". The slide shows only child lines below, not anything after the comma on the same line. The claim is not demonstrated.
+a13: Pseudo-code for the whole parser. Confusing: the order matters (the "under a string value" check precedes the comment check), and no reason is given. "That is the whole parser" is a strong claim. The loop does not mention the set of current dictionaries from a12. Also, an empty dictionary (a key with no children) is vacuously all-nameless, so the last rule would make it an empty list. That contradicts "no empty list" on a06. The slides do not resolve it.
+
+PART 2. Quiz
+
+Q1. The YAML quotes stop YAML from typing the values. NO would become boolean false in YAML 1.1, and 1.10 would become the number 1.1. Only notes.txt (a03) gives this reason. The slide shows the quotes alone.
+
+Q2. In TOML, an unquoted token has a type: 8080 is an integer and false is a boolean. Quotes make "1.10" a string. The slides never show an unquoted 1.10, so this is an inference from TOML's syntax.
+
+Q3. JSON can state a number or a boolean in the file: 8080 and false on a02. dtab cannot. Its file text is always a string (a01, a06). The slides do not show null or other types, so I cannot say from them whether JSON can express more.
+
+Q4. TOML forbids setting a key twice (a04 footer), so a shared key in two files is an error. dtab can stack files because later lines win, dictionaries merge (a07), and nameless keys accumulate (a10). No slide shows a duplicate TOML example, so the footer is the only evidence. The slides also do not mention a second TOML problem: a table header in the second file would scope the keys after it. That is an inference from TOML syntax, and the slide does not show it.
+
+Q5. dtab gains: no types to parse, no quotes or escapes, a trivial merge (a07), and only a few rules to learn. It loses: the file cannot carry types, so the program must convert 8080 and false itself (a06). Typos in values pass silently as strings. An empty list cannot be written (a06). A file boundary disappears under cat, so a missing newline gives wrong data with no error (a08).
+
+PART 3
+
+Is the comparison fair? Partly. My pushback:
+- a02 is a straw man. It sets a typed language against a language that has no types, so the result is fixed in advance. The fair question is what the program pays for untyped values, and the slides only ask it in a06.
+- The "same data" claim is unverified. The YAML block scalar (|-) and the TOML \n escape both imply a trailing-newline rule, but dtab's rule is never stated. You cannot say the motd is the same data in all four.
+- The example is cherry-picked. It has no empty values, no empty lists, no keys with spaces, and no edge where dtab is weak. A skeptic will look for those, and the appendix does not show them.
+- The YAML and TOML panes are drawn with the claims written into the slides (quotes, reordering). The reasons for those claims live in the notes, not on the slide.
+
+Does the order tell a story? Mostly. It runs from syntax to trade to merge to lists to parser. Problems:
+- a06 (the trade) comes before the features it names. It reads as a conclusion before the evidence. Move it after a11 or just before a13.
+- a01 and a02 are nearly duplicates. Merge them and put the typed-value difference in a callout.
+- a11 has a greyed JSON pane with no valid comparison. Cut the pane, or show the error alone.
+- Add the missing cases: an empty value, the empty-dictionary case from a13, and the trailing-newline rule for multiline text.
+- Keep a13 last. It works as a close, but only if the empty-dictionary case is settled first.
+
+Most convincing: a08. It shows a plausible mistake and the concrete wrong output it produces, with no error. a07 is a close second, since it shows the payoff. Least convincing: a06. It makes claims the slides do not support, and the footer says they do.
+
+Too wordy: a06 (nine lines, several unsupported). The footers on a03 and a04 each carry three claims. Shorten them, and move the reasons to the slides.

@@ -1,0 +1,37 @@
+PART 1. Slide by slide
+
+a01: Hook works. The same config in JSON with every value quoted, so the program has to decide 8080 is a number. Confusing: the point only lands if you already know dtab, and the slide doesn't say why you should care.
+a02: Clear. Bare 8080 and false in the JSON show what a person would type. Nothing confusing.
+a03: The YAML is clear, but the quotes on "NO" and "1.10" aren't explained on the slide. You have to read the footer to learn that YAML 1.1 reads NO as false and 1.10 as 1.1.
+a04: The TOML is clear, but the footer carries the real point (two files can't be stacked), and the slide doesn't show that. The move of [server] to the end looks like trivia. The footer is too long.
+a05: The one-line folding is clear once you know the arrows are tabs. The arrows are faint, so a reader could take the line for one long line of text.
+a06: The best summary slide. The "worse" list mixes real rules ("no empty list") with social costs ("few people know it"), which weakens it a little.
+a07: Clear and the strongest practical slide. The real command is in the footer, and the JSON result makes the merge obvious.
+a08: The trap is clear and scary: "no error, just wrong data." Confusing: it shows the bug but not the fix. Only the footer says "most editors end files with a newline."
+a09: Confusing. "A key with no name" and the JavaScript Symbol aside need outside knowledge, and the slide never says why a nameless key matters.
+a10: Redundant. It repeats the list-append point from a07 and adds one more block without a new idea.
+a11: The error box is clear. Confusing: the greyed JSON says "shows the last version without an error" and doesn't say which version or why it matters.
+a12: Clear visually, but the comma-in-a-key feature appears nowhere else in the deck and isn't in the trade. A reader could also mistake "cube1,cube2" for a list.
+a13: Hard to follow. Eight rules in pseudo-code, with terms like "close dictionaries at this depth" never explained. "That is the whole parser" is claimed, not shown.
+
+PART 2. Quiz
+
+Q1. YAML 1.1 reads NO as the boolean false and 1.10 as the number 1.1, so the quotes keep them as strings (a03 footer).
+
+Q2. The slides show TOML quoting every string (a04 footer) and writing 8080 bare as a number (a04 pane). They do not state why 1.10 needs quotes in TOML. The only stated reason for quoting 1.10 is the YAML one on a03, so the answer here is an inference, not something the slides say.
+
+Q3. JSON can write a real number or boolean, like 8080 and false (a02). dtab can't, since every value is a string (a01). JSON can also write an empty list, which the a06 "worse" list says dtab cannot.
+
+Q4. TOML forbids setting a key twice (a04 footer). Concatenating two files that share a key would set it twice, so TOML rejects the result. dtab lets later lines win and merges dictionaries (a06, a07).
+
+Q5. Gain: the file never guesses a type, there are no quotes or escapes, and files stack (a06 "better"). Loss: the program must convert 8080 and false itself, keys can't have spaces, there is no empty list, and tabs and trailing spaces are invisible (a06 "worse"). a08 also shows a silent wrong-data failure at file joins.
+
+PART 3.
+
+Fairness. The comparison is fair on the facts but leans on the weakest case. a03 and a04 show quoting that JSON and YAML users would call a feature of typed formats, and the deck never shows the cost dtab's approach imposes on consumers beyond a06's one line. The claim that YAML 1.1 is "still common" has no evidence on the slide. Push back on a04's "cannot be stacked" as shown only with one file on screen. Also, a01's JSON quotes every value, which is a constructed contrast; a02 corrects it, so a01 should not be the JSON used for comparison.
+
+Order. It tells a story for slides 1 to 6: hook, types, three languages, the trade. After slide 6 it goes into mechanics for 7 slides (a07 to a13), which is where a short attention span gives up. Move a07 (cat is a merge) up to the start, since it is the best "why care" slide. Cut a10 (redundant with a07 and a09). Merge a09 and a10 into one slide. Move a13 to the end as a closer, or cut it, and cut its pseudo-code to the rules that matter. Keep a08 (the newline trap), since it is the most memorable warning.
+
+Most convincing: a07. It shows a real command and the result in one glance. Least convincing: a13. It claims the whole parser fits in one loop and doesn't show it.
+
+Too wordy: a13 (eight dense rules), a04 (footer), and a09 (the Symbol aside in the footer).

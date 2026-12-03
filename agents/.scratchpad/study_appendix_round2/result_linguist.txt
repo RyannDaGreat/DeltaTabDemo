@@ -1,0 +1,47 @@
+PART 1. One line per slide (what I understood / what confused me)
+
+a01 (One config, four languages): The same config in dtab and JSON, with every JSON value a string, so "8080" is quoted. Confusing: the slide never shows what the program does with "8080", and the "four languages" title only makes sense once you notice dtab is one of them.
+a02 (The JSON a person would write): 8080 and false lose their quotes. Clear. The footer adds that "every language gets its own types," but the appendix never shows a dtab version with types.
+a03 (YAML): Clear layout. Confusing: the quotes on NO and 1.10 are explained only in the footer. No unquoted YAML is shown, so the viewer cannot see what goes wrong. The |- block marker is never explained.
+a04 (TOML): Clear that server moves to a [server] table at the end. Confusing: the comment "web app settings" silently disappears from the TOML pane, and nothing says so. The "forbids setting a key twice" claim appears only in the footer; no error is shown, unlike a11.
+a05 (dtab folds branches): The tab arrows make the inline rule visible. Confusing: the arrows look like typed characters to a non-programmer. The YAML pane inlines admins as [ ] but leaves server expanded, so the footer's "{ } and [ ]" is not shown for dictionaries. motd stays multiline on the dtab side with no comment about it.
+a06 (The trade): The better/worse list is readable. Confusing: the footer says "each line is from the slides you just saw." That is false for several lines (see Part 3).
+a07 (cat is a merge): The merge result is clear. Confusing: the file names "defaults.dtab" and "user.dtab" are grey with a leading space, which is exactly how comments look in this deck. A reader could take them for comments. The cat command appears only in the footer.
+a08 (The last newline): The clearest bug slide. "eggs user.dtab" in the JSON shows the damage at once. Confusing: a missing newline is invisible on the page, so the slide shows the symptom but not the cause.
+a09 (A comma is a key with no name): Clear that the list comes out in order. Confusing: "a fresh key that nothing else can name (in JavaScript, a Symbol)" is jargon that never appears on the slide. The nameless keys are never shown.
+a10 (So lists append): Clear. The JSON output matches a09, which makes the point that the second block adds to the list.
+a11 (And mixing is an error): The red error box with the line number is clear, and line 5 is correct. Confusing: "the JSON shows the last version without an error" points at a JSON that is really the version from a09/a10. The "first bread" line has no visible effect on the JSON, so the reader cannot see what the error prevented.
+a12 (A comma in a key: several targets): Clear that cube1,cube2 fills both. Confusing: "a set of current dictionaries" is a term no slide has introduced.
+a13 (The parser loop): Hard to follow. The pseudo-code is dense, "close dictionaries at this depth or deeper" has no visual support, and the first rule ("under a string value") is never explained. The slide calls itself "the whole parser," but the multi-target comma-key rule from a12 is missing from it.
+
+PART 2. Quiz
+
+Q1. Unquoted, YAML would read NO as a boolean false, and 1.10 as the number 1.1, which drops the trailing zero. Source: the a03 footer only. No slide shows the unquoted YAML, so this is the presenter's claim, not something the slide demonstrates.
+
+Q2. The slides show that TOML quotes every string (a04 footer), so an unquoted value is not a string: 8080 is a number. "1.10" is quoted so it stays a string. The slides do not say what 1.10 would become unquoted in TOML, so the exact reason for that quote is not on the slides.
+
+Q3. JSON can express typed values, which a02 shows: 8080 as a number and false as a boolean. dtab cannot, because it stores only strings. The slides also name "no empty list" as a dtab limit (a06), so JSON's [] is another example.
+
+Q4. TOML forbids setting a key twice (a04 footer), so a second file that sets the same key is an error. dtab lets later lines win, and lists append (a07, a10), so two dtab files merge by concatenation. The TOML rule is stated only in the footer; no slide shows the error.
+
+Q5. dtab gains a file that never guesses a type, with no quotes or escapes, and files that stack (a06, "better"). It loses the program's ability to rely on the file for types ("your program converts 8080 and false itself"), keys with spaces, visible tabs and trailing spaces, empty lists, and tool support (a06, "worse").
+
+PART 3
+
+Fair comparison? Mostly, but I would push back in four places.
+1. The dtab side is compared to a JSON written with all strings (a01). The presenter then shows the typed JSON a person would write (a02). Keep the typed version as the baseline, since it is the fair one.
+2. The YAML quoting problem depends on YAML 1.1 rules, and the footer says so. The slide does not say which YAML version the pane uses. Name the version on the slide.
+3. Asymmetric errors: dtab's mixing error gets a red error box (a11), but the TOML duplicate-key error gets none (a04). Show the TOML error, or drop the claim.
+4. The a05 footer says YAML and TOML "can inline too," but only YAML's list is inlined on the slide. TOML's server table is not shown inline at all.
+
+Story. The arc works: example, types, comparisons, folding, trade, then the mechanics (merge, newline, lists, errors, parser). Changes I would make:
+- Move a06 (The trade) to the end, after a13, so the costs are shown after the mechanics. Right now it makes claims the slides have not yet earned.
+- Its "worse" items "keys can't have spaces," "no empty list," and "tabs and trailing spaces are invisible" have no slide. Either add one slide each or cut those lines.
+- Its footer "each line is from the slides you just saw" is false for those lines. Fix or delete the footer.
+- Cut or split a13. It is a summary of rules the slides already show, and it omits the a12 rule.
+- Add a slide that shows the missing newline, or add a marker for it. The reader cannot see the cause in a08.
+
+Most convincing: a08 (The last newline). It shows a concrete wrong value in the output, and it admits the failure is silent.
+Least convincing: a13 (The parser loop). It is dense, undefined in places, and claims to be the whole parser while leaving out a12.
+
+Too wordy: a13 (too many rules per slide) and a03 (the footer carries the main explanation that the slide itself should show).

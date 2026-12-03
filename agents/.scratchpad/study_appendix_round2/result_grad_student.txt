@@ -1,0 +1,42 @@
+PART 1. Slide by slide
+
+- a01 (1 of 13): Understood: one config, and dtab's JSON has every value quoted, so the program must turn 8080 into a number. Confusing: the JSON pane here is dtab's output, but the slide never says so, and a02 shows a second JSON with 8080 unquoted.
+- a02 (2): Understood: this is the JSON a person would hand-write, with typed numbers and booleans. Confusing: nothing on it is dtab, so it reads as a second, unrelated JSON.
+- a03 (3): Understood: YAML drops braces and keeps the comment. Confusing: the slide shows "NO" and "1.10" quoted but not what YAML does without the quotes. That consequence is only in the notes.
+- a04 (4): Understood: TOML quotes strings, moves `server` to a `[server]` table, and escapes the newline. Confusing: the notes say TOML forbids repeating a key, but no example shows it. The comment is also dropped from the TOML pane, which makes it look like only YAML keeps comments. TOML does allow `#` comments.
+- a05 (5): Understood: the arrows are tabs, and one tab after a value moves to the next sibling. Confusing: the notes say YAML and TOML can inline with `{ }`, but only `[ ]` is shown. No `{ }` example is on the slide.
+- a06 (6): Understood: the trade, as a list of better and worse. Confusing: the notes say "each line is from the slides you just saw." Not true. "no empty list" and "few tools, and few people know it" appear on no earlier slide. "keys can't have spaces" appears only in the main talk's rules, not here. It is also wordy: "the file never guesses a type" and "your program converts 8080 and false" are the same point.
+- a07 (7): Understood: two files, concatenated, merge dictionaries (blue wins, size 2 stays) and append lists (eggs, milk). Clear and concrete. Nothing confusing.
+- a08 (8): Understood: with no final newline, the last line of defaults.dtab absorbs the first line of user.dtab, so `user.dtab` becomes a list item. Confusing: the notes call the filename a "comment," but it is not one in the file. The real issue is that dtab gives no error and no warning, which the slide admits.
+- a09 (9): Understood: a comma line is a nameless key, and all-nameless dictionaries become lists. Confusing: the JavaScript Symbol aside is outside the slide's scope, and the intermediate dictionary is never shown.
+- a10 (10): Understood: repeated `shopping` blocks add entries. Confusing: nothing new. The JSON is the same as a09's. It repeats an idea without adding one.
+- a11 (11): Understood: named and nameless keys together is an error, and the error box names line 5. Confusing: the dimmed JSON with the caption "the last version without an error" looks like a valid output of this input, but it comes from the previous version.
+- a12 (12): Understood: `cube1,cube2` writes the same settings into both dictionaries. Confusing: the notes say "everything after it on the line lands in all of them," but the settings are on the lines below. The comma here is inside a key, while the earlier rule was `, item` at the start of a line, and the slide does not reconcile the two.
+- a13 (13): Understood: the parser is one loop over the lines. Confusing: the rules are dense jargon ("close dictionaries at this depth or deeper," "set the string in every current dictionary") and are never explained. A reader who missed the main talk cannot use this slide.
+
+PART 2. Quiz
+
+Q1. YAML would read `NO` as boolean false (YAML 1.1 "Norway problem") and `1.10` as the number 1.1, losing the trailing zero. Quoting keeps both as strings, which is what dtab gives every value. Source: a03 notes. The slide shows the quotes but not the wrong reading; that comes from the notes.
+
+Q2. In TOML the type follows the spelling. Bare `8080` is an integer. Quoted `"1.10"` is a string, so the zero survives. Source: a04, which quotes every string. The "1.10 would become a float" reading is my inference from the YAML case on a03, not something a04 shows.
+
+Q3. JSON can express typed values: `8080` as a number and `false` as a boolean (a02). dtab cannot, because every value is a string (a01 notes).
+
+Q4. TOML forbids setting the same key twice, so two TOML files that share keys cannot be stacked (a04 notes). dtab's later lines win, dictionaries merge, and lists append (a07), so `cat defaults.dtab user.dtab` works.
+
+Q5. Gain: the file never guesses a type, there are no quotes or escapes, and files stack with later lines winning (a06, "better"). Loss: the program must convert 8080 and false itself, keys can't have spaces, tabs and trailing spaces are invisible, there is no empty list, and few tools support it (a06, "worse").
+
+PART 3
+
+Fair comparison? Partly. Push back on four points:
+- The TOML pane drops the comment and reorders the file, so the comparison is not line-for-line. TOML supports `#` comments, so "YAML keeps the comment" implies a limit that TOML doesn't have.
+- The YAML 1.1 claim on a03 is version-specific. YAML 1.2 does not read NO as false. Say "YAML 1.1 parsers (e.g., PyYAML)" and name the version.
+- The JSON on a01 is a generated JSON. a02 shows the real hand-typed one. Both are fine, but a01's caption should say which is which.
+- The all-strings design is an argument, not a fact the slides prove. The only evidence is a06's list, and two of its lines are unsupported.
+
+Story and order: the arc is mostly right: comparison, then trade, then features. But a06 (trade) says "files stack," which is only shown on a07. Move a06 to after a08. Then cut a10 (it repeats a09) and merge a09, a10 and a11 into one slide with the error box. Put a12 with the lists, since it is a key rule too. Cut a13, or move it to the main talk, because the jargon doesn't help an appendix reader. Add a slide on the last-newline trap that shows a checker or warning. Right now the presenter calls the trap "wrong data," with no fix on screen. Add a slide showing dtab's `{ }`-style inline `server` in YAML for a05's claim.
+
+Most convincing: a07. One command, one before-and-after, and it shows the feature.
+Least convincing: a06. It asserts the trade, and two of its lines are not on any slide.
+
+Too wordy: a13 is the worst, because it's dense jargon. a06 is second: eight bullets, and some repeat each other. The a09 notes, with the JavaScript Symbol aside, are also more than the slide needs.

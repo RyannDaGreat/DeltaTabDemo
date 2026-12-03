@@ -1,0 +1,35 @@
+PART 1. Slide by slide
+
+- a01 (One config, four languages): The dtab side is bare and the JSON side quotes every value, so the JSON is an all-strings file, not a person's config. Confusing: nobody writes "8080" in JSON by hand, which a02 fixes.
+- a02 (The JSON a person would write): Clear. Numbers and booleans are bare here, so the type difference is visible. Confusing: the caption says "every language gets its own types" but the slide does not show the types being used.
+- a03 (YAML: the closest cousin): Quotes on "NO" and "1.10" are visible, but the reason is only in the caption. The caption is too long to read on screen.
+- a04 (TOML: everything spelled out): The `[server]` move is clear. The claim "forbids setting a key twice" has no example on the slide, so I have to take it on trust.
+- a05 (dtab folds branches onto one line): The arrows make the tab rule visible, which helps. Confusing: the caption says YAML and TOML "can inline too," but the YAML pane inlines only `admins` and leaves `server` as a block. The slide does not show YAML inlining `server`.
+- a06 (The trade): Useful, but the caption says "Each line is from the slides you just saw." That is false for at least three lines: "keys can't have spaces," "no empty list," and "few tools, and few people know it." No slide shows any of them.
+- a07 (cat is a merge): The clearest slide. Two files, one merged result. Confusing: "Lists append" is stated here, but the list rule is not shown until a10.
+- a08 (One catch: the last newline): The bug is visible in the JSON ("eggs user.dtab"). Confusing: the caption says "swallowed the comment," but the slide does not show the leading-space comment marker or the missing newline, so a reader has to infer both.
+- a09 (A comma is a key with no name): Clear. The list is shown directly.
+- a10 (So lists append): Clear. Two blocks, one list.
+- a11 (And mixing is an error): The error message is clear. Confusing: the JSON pane is dimmed and shows the old list, not the file as written, and the note explaining that is tiny.
+- a12 (A comma in a key: several targets): The output is clear. Confusing: a comma mid-line in `cube1,cube2` is a different thing from a comma at line start (`, eggs`). The slide does not say so.
+- a13 (The parser loop, in dtab): Dense. "under a string value? then it is that string's text" and "close dictionaries at this depth or deeper" are not explained anywhere in the appendix. The caption "That is the whole parser" overclaims for what the slide covers.
+
+PART 3. Quiz
+
+Q1. Unquoted, YAML 1.1 parsers read NO as boolean false and 1.10 as the number 1.1. The quotes keep both as strings. (a03 caption. The slide shows the quotes, not the coerced result.)
+
+Q2. Per a04, TOML quotes every string, and port 8080 is not quoted, so the author typed it as a number. The slide does not say what TOML would do with an unquoted 1.10. That would be outside knowledge, and I am not using it. The slide only shows that version was written as a string.
+
+Q3. JSON can express a typed number or boolean, such as `"port": 8080` (a02). dtab writes only strings. a06 also says dtab has "no empty list," which JSON can express as `[]`.
+
+Q4. a04 says TOML "forbids setting a key twice, so two files that share keys cannot be stacked." dtab files stack, and a07 shows `cat defaults.dtab user.dtab` merging. The TOML claim is stated on a04 but not demonstrated.
+
+Q5. Gains (a06): the file never guesses a type, there are no quotes or escapes, and files stack. Loses (a06): your program must convert 8080 and false itself, keys can't have spaces, tabs and trailing spaces are invisible, there is no empty list, and few tools support it. Only the first three and the type cost are shown on the slides. The rest are asserted.
+
+PART 3
+
+- Fairness: The comparison is fair on one config, but a01's all-strings JSON is a strawman. The later slides correct it, so I would cut a01's JSON or relabel it "program's view." Also, a06 claims costs that the slides do not show. Push back there first. I would show an actual parse of `NO` and `8080` in a YAML tool, so the "YAML reads false" claim is seen, not captioned.
+- Story: Slides 1–5 compare formats. 6 is the trade. 7–12 are merge and list rules. 13 is the parser. Problems: a07 uses list appending before a09–a10 explain it. I would move a09–a10 before a07. a12 (comma in a key) teaches a second meaning of comma and should come right after a09–a10, or be cut if the talk is short. a06 works better at the end, after the merge rules, so the "worse" list has evidence behind it.
+- Most convincing: a07 (cat is a merge). Real files, real output, nothing to decode.
+- Least convincing: a06. Three of its lines have no slide behind them.
+- Too wordy: a13 (dense pseudo-code with undefined terms) and the a03 caption. Cut the a03 caption to "YAML reads NO as false and 1.10 as a number unless quoted."

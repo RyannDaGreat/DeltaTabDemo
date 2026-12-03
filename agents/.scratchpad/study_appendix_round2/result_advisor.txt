@@ -1,0 +1,46 @@
+PART 1. Slide by slide
+
+a01: Hand-written dtab next to JSON where every value is a string. Confusing: the `motd txt` tag is never explained on the slide.
+a02: Same config, with 8080 and false unquoted in JSON. The point lands, but the slide does not show what dtab does differently, so it only sets up the problem.
+a03: YAML with NO and "1.10" quoted. Confusing: the claim that YAML 1.1 parsers read NO as false is only in the footer, and the slide does not name a YAML version.
+a04: TOML with every string quoted and a [server] table at the end. Confusing: the footer says TOML forbids duplicate keys, but no slide shows a duplicate key.
+a05: A dtab branch folded onto one line with tab arrows. The arrows are not explained on the slide. The footer says YAML and TOML can inline with { } too, but the YAML pane only inlines the list.
+a06: "The trade," as better and worse lists. Confusing: the footer says "each line is from the slides you just saw," which is false for several lines (see Part 3).
+a07: cat of two files merges cube and appends shopping. Clear, and the best slide in the set.
+a08: Missing final newline swallows "user.dtab" into the value. Confusing: the missing newline is invisible on the slide, and the JSON pane shows the wrong value with no error mark, unlike slide 11.
+a09: A comma line is a nameless key, and the list comes out in order. Confusing: the footer's JavaScript Symbol aside is outside knowledge the audience cannot check here.
+a10: Two shopping blocks merge into one list. Clear, but nearly a repeat of a09.
+a11: Mixing named and nameless keys is an error at line 5. Clear. The greyed JSON "last version without an error" is unclear about which version it shows.
+a12: `cube1,cube2` fans out to two dictionaries. Confusing: a comma inside a key looks like the list marker, and the claim that everything after it "on the line" lands in both is not shown.
+a13: The parser loop as eight rules. Confusing: "current dictionaries" and "a string value" are never defined on the slide, and the claim "that is the whole parser" overreaches.
+
+PART 2. Quiz
+
+Q1. The YAML 1.1 parser reads an unquoted NO as boolean false, and an unquoted 1.10 as the number 1.1 (a03 footer). dtab writes neither quote because every value is a string (a01).
+
+Q2. TOML quotes every string and leaves non-strings bare (a04). So 8080 is not quoted and is a number, while "1.10" is a string. The slide shows the quoting but never says the word "integer."
+
+Q3. JSON has real numbers and booleans, as in "port": 8080 and "debug": false (a02). dtab cannot express them because every value is a string (a01). The slides show no other example.
+
+Q4. TOML forbids setting a key twice (a04 footer), so two TOML files that share keys cannot be stacked. dtab lets a later line win and lets lists append, so cat can merge the files (a07, a10).
+
+Q5. dtab gains that the file never guesses a type, and it needs no quotes or escapes (a06, "better"). It loses that the program must convert 8080 and false itself, and that keys cannot have spaces, tabs and trailing spaces are invisible, there is no empty list, and few tools exist (a06, "worse"). The newline trap in a08 is a further cost the slide does not list.
+
+PART 3
+
+Fairness: The data comparison is fair, but the advisor would push back in three places.
+- YAML: the quoting claim depends on YAML 1.1. A YAML 1.2 parser reads unquoted NO as a string. Name the version on the slide, or the comparison overstates the problem.
+- Footers claim things the slides do not show: duplicate keys in TOML, inline { } in YAML, keys with spaces, the empty list. Either show them or cut them.
+- The "trade" slide (a06) argues for dtab but shows no cost in code. Nothing shows how much conversion the program needs when every value is a string. A short example would make the cost concrete.
+
+Story: The order mostly works: problem, comparison, mechanics. Three changes:
+- Move a06 to the end. Right now it interrupts the file mechanics (a05 to a08) and the list mechanics (a09 to a12).
+- Merge a09 and a10 into one slide. a10 repeats a09 with a second block.
+- Add a motivating slide before a01 that says who edits these files and why types should be decided by the program. The appendix never states the problem dtab solves.
+- a13 can be cut, or moved into the main talk. It is dense and the rules it states are never defined in the deck.
+
+Most convincing: a07. One command, one merged result, and a benefit that YAML and TOML do not offer.
+
+Least convincing: a06. Four of its nine lines are not shown on any slide, and the footer says they are.
+
+Too wordy: a13 (eight rules plus an undefined vocabulary) and the footers of a03, a08 and a09, which repeat what the slide already shows. Cut the footers to the one fact each slide adds.
