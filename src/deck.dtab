@@ -77,12 +77,13 @@ slides
 			admin true
 	,
 		title What can go where
-		note Keys are names: letters, digits and _ . - / but no spaces. Values run to the end of the line, commas and spaces included.
+		note Keys are names: letters, digits and _ . - / with no spaces (a comma in a key means something else, coming up). Values run to the end of the line, commas and spaces included, even extra spaces: x  1 is " 1".
 		anim edit
 		dtab dtab
 			first_name Bob
 			greeting Hello, world
 			file.json ready
+			x  1
 	,
 		title A key alone is a dictionary
 		note Nothing after the key means it holds a dictionary. Empty, for now.
@@ -156,22 +157,20 @@ slides
 		dtab dtab
 			cube	color red
 	,
-		title Vertical
-		note The tallest way to write it. Like formatted JSON.
+		title After a value, a tab moves on
+		note A tab after a key steps inside it. A tab after a value moves on to the next sibling: color and size both land in cube.
+		anim type
 		dtab dtab
-			cube
-				position
-					x 3
-					y 2
-					z 4
+			cube	color red	size 2
 	,
-		title Horizontal
-		note A tab after a key steps inside it. A tab after a value moves on to the next sibling. So x, y and z all land in position.
+		title Both rules on one line
+		note position is a key, so the tab after it steps inside. x 3 is a value, so the next tab moves on. x, y and z all land in position.
 		dtab dtab
 			cube	position	x 3	y 2	z 4
 	,
 		title Anything in between
 		note Repeated paths merge into one tree. You trade width for height, line by line.
+		anim move
 		dtab dtab
 			cube	position	x 3
 			cube	position	y 2
@@ -224,7 +223,7 @@ slides
 					x 1
 					y 2
 	,
-		title Careful with parents
+		title Careful: lines under it stay on
 		note Turn off position alone and x and y stay on. With position gone, they land in its parent: cube.
 		dtab dtab
 			cube
@@ -314,7 +313,7 @@ slides
 			cube1	click cube.spin()
 	,
 		title Multiline strings
-		note A string can't have children, so lines indented under it become its text. It is also the only way to put a tab in a value.
+		note A string can't have children, so lines indented under it become its text (js is a tag, more in a moment). It is also the only way to put a tab in a value.
 		jsonzoom 1
 		dtab dtab
 			cube1	color tomato
@@ -368,7 +367,7 @@ slides
 			cube4	color gold	position	x 1	y -.9
 	,
 		title Line it up
-		note Stylistically, I like it like this. Extra tabs are free. Extra spaces are kept: x  1 is the string " 1".
+		note Stylistically, I like it like this. Extra tabs are free. Extra spaces are data, as we saw: x  1 is " 1". This app reads it as 1.
 		dtab dtab
 			cube1	color tomato		position	x -1	y  .7
 			cube2	color seagreen		position	x  1	y  .7
