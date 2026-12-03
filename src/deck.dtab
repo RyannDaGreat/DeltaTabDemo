@@ -1,6 +1,7 @@
  DeltaTab talk. This file IS the slideshow. Edit it and the page hot-reloads.
  SEMANTIC BINDING: deck-format
- Format: `slides` is a list. Each `,` line starts a slide. A slide may set:
+ Format: `slides` is a list. Each `,` line starts a slide. `appendix` is a second list in the same format,
+ reached from the overview (Escape, then the Appendix tab); it starts again from the defaults. A slide may set:
    section     starts a new section (for the overview: Escape). Later slides stay in it.
    title       short headline at the top
    note        one tiny narration line at the bottom (key n toggles it)
@@ -10,11 +11,12 @@
    split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
    lsplit      left column top/bottom boundary, 0 to 1. 1 hides the 3D scene.
    anim        edit, type, retype or move. How the dtab text changes into this slide.
-   cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
-               edit: line by line, top to bottom, like a person editing. type: the same steps, typed.
+               edit: like a person editing. Deleted lines go first, then new and changed lines are typed,
+               top to bottom. type: the same, but deletions are backspaced too.
                retype: erase everything, then type from scratch. edit and type become retype by
-               themselves when the old and new text share no line.
+               themselves when the old and new text share no line, and move does when they share no word.
                move: one morph of the whole text (use when the point is that the same tokens rearrange).
+   cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
    json        expanded or compact. Compact keeps short dictionaries on one line.
@@ -482,3 +484,146 @@ slides
 		dtab dtab
 			cube	color tomato
 			cube	rotation	x 20	y 30
+appendix
+	,
+		section Combining files
+		title cat is a merge
+		note Later lines win and dictionaries merge, so combining two configs is as simple as concatenating them: cat defaults.dtab user.dtab. Lists append.
+		json compact
+		zoom 1.6
+		jsonzoom 1.4
+		dtab dtab
+			 defaults.dtab
+			cube
+				color red
+				size 2
+			shopping
+				, eggs
+			 user.dtab
+			cube
+				color blue
+			shopping
+				, milk
+	,
+		title One catch: the last newline
+		note If the first file does not end with a newline, its last line runs into the first line of the next: here eggs and cube. Most editors end files with a newline.
+		dtab dtab
+			cube
+				color red
+			shopping
+				, eggscube
+				color blue
+			shopping
+				, milk
+	,
+		title Six rows
+		note The same six rows for every language. Here is dtab, written in dtab.
+		section Other languages
+		json expanded
+		split .55
+		zoom 1.2
+		jsonzoom .9
+		dtab dtab
+			dtab
+				types string
+				strings as typed, no quotes
+				nesting tabs
+				escapes none
+				comments a space before the entry
+				cat merges
+	,
+		title JSON
+		note JSON: strict and everywhere, but noisy to write by hand, and no comments.
+		dtab dtab
+			json
+				types string, number, boolean, null, array, object
+				strings in double quotes
+				nesting braces and brackets
+				escapes \" \\ \/ \b \f \n \r \t \uXXXX
+				comments none
+				cat invalid: two objects in a row
+	,
+		title YAML
+		note YAML: light to read, but it guesses types. In YAML 1.1 parsers, the country code NO reads as false.
+		dtab dtab
+			yaml
+				types guessed from the text: NO can become false
+				strings plain, quoted, or block
+				nesting indentation with spaces
+				escapes in double quotes, like JSON
+				comments #
+				cat repeated keys: an error by the spec
+	,
+		title TOML
+		note TOML: explicit types and quoted strings. It forbids defining a key twice, so files cannot be stacked.
+		dtab dtab
+			toml
+				types string, integer, float, boolean, dates, array, table
+				strings in quotes, four kinds
+				nesting [table] headers or dotted keys
+				escapes \" \\ \n \t \uXXXX and more
+				comments #
+				cat error: a key cannot be defined twice
+	,
+		title INI
+		note INI: the closest in spirit, but no single standard. Python's configparser rejects a repeated section.
+		dtab dtab
+			ini
+				types none: the program decides
+				strings as typed
+				nesting [section], one level
+				escapes depends on the parser
+				comments ; or #
+				cat depends on the parser
+	,
+		section Inside the parser
+		title A comma is a key with no name
+		note The parser gives each , a fresh key that nothing else can name (in JavaScript, a Symbol). At the end, a dictionary whose keys are all nameless becomes a list, in order.
+		split .5
+		zoom 2
+		jsonzoom 1.6
+		dtab dtab
+			shopping
+				, eggs
+				, milk
+				, bread
+	,
+		title So lists append
+		note Every , is new, so a later block adds entries instead of replacing them. That is also why cat merges lists.
+		dtab dtab
+			shopping
+				, eggs
+				, milk
+			shopping
+				, bread
+	,
+		title And mixing is an error
+		note A dictionary with named and nameless keys is neither a list nor a dictionary, so the parser refuses it.
+		dtab dtab
+			shopping
+				, eggs
+				, milk
+			shopping
+				first bread
+	,
+		title A comma in a key: several targets
+		note The parser keeps a set of current dictionaries. A comma in a key steps into each name, so everything after it on the line lands in all of them.
+		dtab dtab
+			cube1,cube2
+				size 2
+				color red
+	,
+		title The whole parser, in dtab
+		note One pass, line by line. Deeper lines under a string become its text before any of this.
+		split .6
+		zoom 1.1
+		jsonzoom .9
+		dtab dtab
+			parse
+				, count the leading tabs
+				, close dictionaries at that depth or deeper
+				, split the rest at each run of tabs
+				, entry starting with a space: a comment, skip it
+				, key, space, value: write the string everywhere current
+				, key alone: step into it, creating it if needed
+				, finally: all-nameless dictionaries become lists
