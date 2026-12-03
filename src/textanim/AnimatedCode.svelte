@@ -2,7 +2,7 @@
   AnimatedCode: a code pane that animates from its previous text to its new text, like an editor.
   The text is anchored at the top left and drawn at an authored zoom, so it never wanders while it changes.
   A zoom change never happens during an edit: zooming out comes before it, zooming in after it.
-  When the text is taller than the pane, it scrolls to keep the changed line in view.
+  When the text is taller than the pane, it scrolls to keep the changed line in view, and the wheel scrolls it.
 
   mode "edit":   editSteps, one line per step, top to bottom; each step a short token morph (shiki-magic-move).
   mode "type":   the same steps, each typed out with a caret.
@@ -23,7 +23,7 @@
   import { markWhitespace, insertCaret, recolorJsonContainerKeys, markSelection } from "./tokens.js";
   import { typingFrames, editHunk, alignToLines, blockComment, lineSpan, mergeDeletions } from "./typing.js";
   import { editSteps, effectiveMode } from "./steps.js";
-  import { firstChangedLine, followScroll } from "./fit.js";
+  import { firstChangedLine, followScroll, clampScroll } from "./fit.js";
 
   let {
     code = "",
@@ -98,6 +98,22 @@
   }
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const WHEEL_SETTLE_MS = 150; // scroll follows the wheel directly; the eased transform returns after this pause
+  let wheeling = $state(false);
+  let wheelTimer;
+
+  /** Command (sets scroll). Scrolls the text by the wheel, within the content. */
+  function onwheel(event) {
+    const visible = paneH - PAD_TOP_PX - PAD_BOTTOM_PX;
+    const next = clampScroll(scroll + event.deltaY, shown.code.split("\n").length, cellLineH * appliedZoom, visible);
+    if (next === scroll) return;
+    event.preventDefault();
+    scroll = next;
+    wheeling = true;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => (wheeling = false), WHEEL_SETTLE_MS);
+  }
 
   /** Command (sets scroll). Scrolls so the first line that differs between `from` and `to` is visible. */
   function follow(from, to, z) {
@@ -290,6 +306,7 @@
 <div
   class="pane"
   bind:clientHeight={paneH}
+  {onwheel}
   data-busy={busy}
   style:--ws-tab-color={showTabs ? COLORS.tabGlyphShown : "transparent"}
   style:--ws-space-color={showSpaces ? COLORS.spaceGlyphShown : "transparent"}
@@ -297,7 +314,7 @@
   style:--leave-share={DELAY_MOVE}
   style:--enter-share={1 - DELAY_ENTER + 0.3}
 >
-  <div class="stage" class:dim style:transform={`translate(${PAD_LEFT_PX}px, ${PAD_TOP_PX - scroll}px) scale(${appliedZoom})`}>
+  <div class="stage" class:dim class:wheeling style:transform={`translate(${PAD_LEFT_PX}px, ${PAD_TOP_PX - scroll}px) scale(${appliedZoom})`}>
     <pre class="shiki-magic-move-container code" bind:this={preEl}></pre>
   </div>
   <span class="code probe" bind:this={probeEl} aria-hidden="true">M</span>
@@ -315,6 +332,9 @@
     top: 0;
     transform-origin: 0 0;
     transition: transform var(--anim-ms) ease, opacity var(--anim-ms) ease;
+  }
+  .stage.wheeling {
+    transition: opacity var(--anim-ms) ease;
   }
   .stage.dim {
     opacity: var(--dim-opacity);

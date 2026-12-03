@@ -46,3 +46,21 @@ export function followScroll(line, lines, lineH, visible) {
   if (content <= visible) return 0;
   return Math.min(content - visible, Math.max(0, line * lineH - visible / 2 + lineH / 2));
 }
+
+/**
+ * Pure function. Clamps a scroll offset (px) to the content: 0 at the top, and no further than the last line
+ * reaching the bottom of the visible area.
+ *
+ * @param {number} value - Wanted offset
+ * @param {number} lines - Total lines
+ * @param {number} lineH - Scaled line height in px
+ * @param {number} visible - Visible height in px
+ * @returns {number}
+ *
+ * @example clampScroll(300, 100, 10, 500) // 300
+ * @example clampScroll(900, 100, 10, 500) // 500
+ * @example clampScroll(50, 20, 10, 500) // 0
+ */
+export function clampScroll(value, lines, lineH, visible) {
+  return Math.min(Math.max(0, lines * lineH - visible), Math.max(0, value));
+}
