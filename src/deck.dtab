@@ -19,6 +19,7 @@
                retype: erase everything, then type from scratch. edit and type become retype by
                themselves when the old and new text share no line, and move does when they share no word.
                move: one morph of the whole text (use when the point is that the same tokens rearrange).
+               snap: a flick, no animation (a one-character change is clearest as a before/after).
    cursor      on: big deletions and block comments are drag-selected first, as in an editor. off: no selection.
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
@@ -106,12 +107,14 @@ slides
 			file.json ready
 	,
 		title Keys can't have spaces
+		anim snap
 		note It's one of the restrictions of the language: the first space ends the key. Here the key is first, and the value is "name Bob". No error, so watch for it.
 		dtab dtab
 			first name Bob
 			file.json ready
 	,
 		title A key alone is a dictionary
+		anim edit
 		note No space after the key means it holds a dictionary. Empty, for now. (With a space and nothing after it, the value is the empty string.)
 		spaces hide
 		dtab dtab

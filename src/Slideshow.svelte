@@ -96,7 +96,8 @@
     // Going back replays the transition of the slide we leave, in reverse; typing backwards would be slow, so it becomes edit.
     const anim = next > index ? slides[next].settings.anim : slides[index].settings.anim;
     mode = next > index ? anim : anim === "type" ? "edit" : anim;
-    jsonMode = effectiveMode(mode, slides[index].dtab, slides[next].dtab) === "retype" ? "retype" : "move";
+    const how = effectiveMode(mode, slides[index].dtab, slides[next].dtab);
+    jsonMode = how === "retype" || how === "snap" ? how : "move"; // a flick flicks the JSON too
     // Panels are deltas: they move only when a slide on the way sets them, so a dragged split stays put.
     const toL = crossesSetting(slides, index, next, "split") ? slides[next].settings.split : splitL[0];
     const toS = crossesSetting(slides, index, next, "lsplit") ? slides[next].settings.lsplit : splitS[0];
