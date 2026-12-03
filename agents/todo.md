@@ -51,3 +51,4 @@
 - [x] Multiple cursors in the editor, incl. Alt+drag columns (user #70)
 - [x] Retype keeps the shared start (user #71; confirm this is what was meant)
 - [x] Friendly hello label slide; tall labels stay inside the pane (user #72)
+- [x] Appendix: How to break dtab (user #73)
