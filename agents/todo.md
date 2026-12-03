@@ -42,3 +42,5 @@
 - [x] Special characters slide moved into the motivation, slide 3 (user #59)
 - [x] Show the whole deck.dtab and scroll through it; scroll as a slide setting (user #60)
 - [x] Lists can hold dictionaries slide, milk with a brand (user #61)
+- [x] Undo/redo in the playground editor (user #63)
+- [ ] Slide 30 -> 31: snap, or a fresh keyless line? waiting on user (#62)

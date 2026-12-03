@@ -175,6 +175,8 @@ error in the scene pane instead of being silently dropped.
 59. "I think it's a good intro for motivation. Why this? Why not other languages?"
 60. "Also, when it says the deck uses deck.dtab... it would be cooler to SHOW it, and we can scroll through it, lol. (Scroll could even be an optional delta in the slides.)"
 61. "In the lists example, it might, after the error, be worth showing that dicts can be parts of lists too. I don't know what kind of grocery item would be like that, though... maybe milk of a certain brand?"
+62. "Between slides 30 and 31, why does it erase anything?"
+63. "Why can't I undo or redo when editing text? WTF."
 
 ## Story (response to #12 "not telling much of a story", plus the user study)
 Open on the finished four-dice scene and its dtab ("This scene is a text file"), then promise that by the end every character will be readable. Then: why another config language (JSON noise, YAML type guessing), the rules one at a time, deltas (why the name), errors, vertical/horizontal, commas, lists, comments, multiline code, then rebuild the opening scene step by step and return to it ("Now you can read it"). It closes with the whole language on one slide, how to load it (pip/npm), and the playground. Repeated slides that every study participant flagged were cut (36 slides instead of 41).
