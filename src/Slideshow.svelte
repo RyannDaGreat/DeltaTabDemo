@@ -1,6 +1,7 @@
 <!--
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
-  Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen.
+  Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
+  Escape: overview of all slides by section.
   The slide number lives in the URL hash (#/3), so a reload (or a deck hot-reload) stays on the slide.
 -->
 <script>
@@ -13,6 +14,7 @@
   import { easeInOut } from "./scene/state.js";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
+  import Overview from "./Overview.svelte";
 
   let { onplay } = $props();
 
@@ -30,6 +32,8 @@
   let lastGood = $state(parseResult(slides[indexFromHash()].dtab)); // last error-free parse; error slides keep it
   let showNotes = $state(true);
   let mode = $state("edit"); // how the dtab pane animates the current step
+  let overviewOpen = $state(false);
+  let origin = $state("50% 50%"); // the deck recedes toward / returns from this point (the picked card)
   let jsonMode = $state("move"); // the JSON follows dtab's steps with short morphs, or erases and retypes with it
   // The JSON layout (compact/expanded) switches only when the dtab text has reached the slide, like zoom.
   let jsonCompact = $state(slides[indexFromHash()].settings.json === "compact");
@@ -81,8 +85,19 @@
     tweenSplits(toL, toS);
   }
 
+  /** Command (sets index, mode). Jumps straight to slide `to`, no text animation (used by the overview). */
+  function jump(to) {
+    if (to === index) return;
+    mode = "snap";
+    jsonMode = "snap";
+    const toL = crossesSetting(slides, index, to, "split") ? slides[to].settings.split : splitL[0];
+    const toS = crossesSetting(slides, index, to, "lsplit") ? slides[to].settings.lsplit : splitS[0];
+    index = to;
+    tweenSplits(toL, toS);
+  }
+
   function onkeydown(event) {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (overviewOpen || event.metaKey || event.ctrlKey || event.altKey) return;
     const actions = {
       ArrowRight: () => go(index + 1),
       PageDown: () => go(index + 1),
@@ -94,6 +109,10 @@
       n: () => (showNotes = !showNotes),
       e: () => onplay(slide.dtab),
       f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+      Escape: () => {
+        origin = "50% 50%";
+        overviewOpen = true;
+      },
     };
     if (!actions[event.key]) return;
     event.preventDefault();
@@ -103,7 +122,7 @@
 
 <svelte:window {onkeydown} />
 
-<div class="deck">
+<div class="deck" class:receded={overviewOpen} style:transform-origin={origin}>
   <header>
     {#key slide.title}
       <h1 in:fade={{ duration: TRANSITION_MS, delay: TRANSITION_MS / 2 }} out:fade={{ duration: TRANSITION_MS / 2 }}>{slide.title}</h1>
@@ -137,11 +156,34 @@
   </footer>
 </div>
 
+{#if overviewOpen}
+  <Overview
+    {slides}
+    current={index}
+    bind:origin
+    onpick={(i) => {
+      jump(i);
+      overviewOpen = false;
+    }}
+    onclose={() => (overviewOpen = false)}
+  />
+{/if}
+
 <style>
   .deck {
+    transition:
+      transform var(--overview-ms) var(--overview-ease),
+      filter var(--overview-ms) var(--overview-ease),
+      opacity var(--overview-ms) var(--overview-ease);
     display: grid;
     grid-template-rows: var(--title-height) 1fr var(--note-height);
     height: 100%;
+  }
+  .deck.receded {
+    transform: scale(var(--overview-recede-scale));
+    filter: blur(var(--overview-blur));
+    opacity: var(--overview-recede-opacity);
+    pointer-events: none;
   }
   header {
     display: grid;

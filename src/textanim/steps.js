@@ -116,7 +116,7 @@ export function editSteps(from, to, openLines = false) {
  * Pure function. The animation actually used: "edit" and "type" become "retype" when the two texts share
  * no line (nothing would carry over, so erasing and writing from scratch reads better than a crossfade).
  *
- * @param {string} mode - Requested mode: edit | type | retype | move
+ * @param {string} mode - Requested mode: edit | type | retype | move | snap
  * @param {string} from - Old text
  * @param {string} to - New text
  * @returns {string}

@@ -66,3 +66,20 @@ body {
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
 }
+
+/* Slide overview (Escape) */
+:root {
+  --overview-ms: 480ms;
+  --overview-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --overview-blur: 18px;
+  --overview-recede-scale: 0.9;
+  --overview-recede-opacity: 0.25;
+  --overview-max-width: 1500px;
+  --overview-pad: 64px;
+  --card-min-width: 260px;
+  --card-gap: 22px;
+  --card-radius: 10px;
+  --card-code-size: 9px;
+  --card-lift: -3px;
+  --section-gap: 56px;
+}

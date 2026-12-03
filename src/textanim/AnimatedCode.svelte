@@ -8,6 +8,7 @@
   mode "type":   the same steps, each typed out with a caret.
   mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
+  mode "snap":   no animation (jumps from the slide overview).
   onsettle(text) fires whenever an intermediate or final text is in place, so other panes can follow step by step.
 -->
 <script>
@@ -159,7 +160,10 @@
     if (target !== shown.code) {
       pendingTarget = target;
       const how = effectiveMode(mode, shown.code, target);
-      if (how === "move") {
+      if (how === "snap") {
+        show(target);
+        onsettle(target);
+      } else if (how === "move") {
         morph(target, durationMs);
         onsettle(target);
         await wait(durationMs);
