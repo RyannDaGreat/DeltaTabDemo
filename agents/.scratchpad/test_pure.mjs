@@ -1,0 +1,22 @@
+// Runs the @example lines of the pure textanim modules as assertions.
+import { markWhitespace, insertCaret, recolorJsonContainerKeys } from "../../src/textanim/tokens.js";
+import { typingFrames } from "../../src/textanim/typing.js";
+import { textExtent, fitScale } from "../../src/textanim/fit.js";
+import { prettyJson, inlineJson } from "../../src/prettyjson.js";
+import fs from "fs";
+const mods = { markWhitespace, insertCaret, recolorJsonContainerKeys, typingFrames, textExtent, fitScale, prettyJson, inlineJson };
+let fails = 0, n = 0;
+for (const f of ["textanim/tokens.js", "textanim/typing.js", "textanim/fit.js", "prettyjson.js"]) {
+  const lines = fs.readFileSync(new URL("../../src/" + f, import.meta.url), "utf8").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/@example (.*?)(?:\s\/\/ (.*))?$/);
+    if (!m) continue;
+    const expr = m[1], expected = m[2] ?? lines[i + 1].match(/^\s*\*\s*\/\/ (.*)$/)[1];
+    const got = new Function(...Object.keys(mods), "return " + expr)(...Object.values(mods));
+    const want = new Function("return " + expected)();
+    n++;
+    if (JSON.stringify(got) !== JSON.stringify(want)) { fails++; console.log("FAIL", f, expr, "\n got ", JSON.stringify(got), "\n want", JSON.stringify(want)); }
+  }
+}
+console.log(`${n - fails}/${n} examples pass`);
+process.exit(fails ? 1 : 0);

@@ -3,3 +3,5 @@ dist/
 package-lock.json
 *.DS_Store
 agents/.scratchpad/logs/
+agents/.scratchpad/shots*/
+agents/.scratchpad/*.png
