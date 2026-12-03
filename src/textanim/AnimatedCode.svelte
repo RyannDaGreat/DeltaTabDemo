@@ -187,6 +187,20 @@
 
   const lineCount = (text) => text.split("\n").length;
 
+  /**
+   * Pure function. True when typing the one differing span takes fewer keystrokes than editing line by line.
+   * Ties go line by line: it opens new lines before filling them, so nothing below gets pushed sideways.
+   * So does a span that types a newline in front of text on its line (that text would ride along).
+   */
+  function directIsShorter(from, to) {
+    const { start, added } = editHunk(from, to);
+    const restOfLine = to.slice(start + added.length).split("\n")[0];
+    if (added.includes("\n") && restOfLine !== "") return false;
+    const steps = editSteps(from, to, true);
+    const lineByLine = steps.reduce((n, text, i) => n + typingFrames(i ? steps[i - 1] : from, text).length, 0);
+    return typingFrames(from, to).length < lineByLine;
+  }
+
   /** Command (renders typing frames). Types from `shown` to `text` within `ms`. Resolves false if interrupted. */
   async function typeTo(text, ms, gen) {
     const before = typingFrames(shown.code, text).length;
@@ -249,6 +263,11 @@
         onsettle(target);
       } else if (cursor && blockComment(shown.code, target)) {
         if (!(await toggleBlock(target, blockComment(shown.code, target), gen))) return;
+        onsettle(target);
+      } else if (directIsShorter(shown.code, target)) {
+        // One small span differs (e.g. a single newline backspaced): type it as one edit, like a person.
+        const chars = typingFrames(shown.code, target).length;
+        if (!(await typeTo(target, Math.min(maxTypeMs, chars * (1000 / typeCharsPerSecond)), gen))) return;
         onsettle(target);
       } else {
         const planned = editSteps(shown.code, target, true);
