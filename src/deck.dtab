@@ -85,12 +85,16 @@ slides
 		dtab dtab
 			dtab
 				special tab, space, enter, comma
+				types all strings
+			
 			json
 				special enter tab { } [ ] " : , \
 				types . - + e true false null
+			
 			yaml
 				special space enter tab : - ? , [ ] { } # & * ! | > ' " % @ `
 				types guessed from spelling: NO, 1e3, 0o17, ~
+			
 			nestedtext
 				special space enter tab # - > : [ ] { } ,
 				types all strings, like dtab
