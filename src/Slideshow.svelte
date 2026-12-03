@@ -209,6 +209,7 @@
           durationMs={TRANSITION_MS}
           onsettle={onDtabSettle}
           {meaning}
+          scrollTo={slide.scrollLine}
         />
       {/snippet}
       {#snippet json()}

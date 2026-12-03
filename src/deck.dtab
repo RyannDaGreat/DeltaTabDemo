@@ -6,7 +6,7 @@
    title       short headline at the top
    note        one tiny narration line at the bottom (key n toggles it)
    dtab dtab   then the slide's dtab text, one tab deeper. Leave it out to keep the previous text.
-   source self instead of dtab: the slide shows its own entry from this file, this line included.
+   source deck instead of dtab: the slide shows this whole file (scroll with the wheel).
  Settings are deltas: they carry forward until a slide changes them, so set only what changes.
  A dragged split stays until a slide on the way sets split or lsplit.
    split       left/right boundary, 0 to 1. Left column: dtab above, 3D scene below. Right: JSON.
@@ -30,6 +30,8 @@
    json        expanded or compact. Compact keeps short dictionaries on one line.
    zoom        dtab text size. Change it only where the text changes entirely; it applies after the edit.
    jsonzoom    right pane text size (any preview language), same rule.
+   scroll      auto: the dtab pane follows the line being edited. A line number, or the start of a line
+               (text after its tabs), pins that line at the top; changing it glides there.
  The JSON and the 3D scene are computed from the dtab text. Never write them by hand.
  A slide whose dtab has an error shows the error under the last good JSON (on purpose for error slides).
 defaults
@@ -705,9 +707,19 @@ appendix
 	,
 		section This deck
 		title This deck is a dtab file
-		split .5
+		note This is deck.dtab, the file that runs this talk. Scroll through it.
+		anim snap
+		split .62
 		tabs show
-		zoom 1.2
-		jsonzoom 1.1
-		source self
-		note It shows its own entry, this line included.
+		zoom .85
+		jsonzoom .9
+		source deck
+		scroll 1
+	,
+		title Every slide is an entry
+		note A comma starts a slide. Settings are deltas: this slide only sets where the pane scrolls.
+		scroll section The idea
+	,
+		title This slide, in the file
+		note Every slide of this section shows the same text, scrolled somewhere else.
+		scroll title This slide, in the file

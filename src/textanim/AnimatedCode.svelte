@@ -3,6 +3,7 @@
   The text is anchored at the top left and drawn at an authored zoom, so it never wanders while it changes.
   A zoom change never happens during an edit: zooming out comes before it, zooming in after it.
   When the text is taller than the pane, it scrolls to keep the changed line in view, and the wheel scrolls it.
+  scrollTo (a 0-based line) pins that line at the top instead; changing it glides there.
 
   mode "edit":   editSteps, one line per step, top to bottom. New and rewritten lines are typed with a caret;
                  a deleted line glides away (shiki-magic-move token morph), and so do lines that only reindent.
@@ -45,6 +46,7 @@
     dim = false,
     onsettle = () => {},
     meaning = null, // text -> canonical meaning (null for an error); lets restructure keep the meaning
+    scrollTo = null, // line pinned at the top; null follows the edit
   } = $props();
 
   const TAB_SIZE = 4;
@@ -119,10 +121,11 @@
     wheelTimer = setTimeout(() => (wheeling = false), WHEEL_SETTLE_MS);
   }
 
-  /** Command (sets scroll). Scrolls so the first line that differs between `from` and `to` is visible. */
+  /** Command (sets scroll). Scrolls to the pinned line (scrollTo), else so the first line that differs between `from` and `to` is visible. */
   function follow(from, to, z) {
     const visible = paneH - PAD_TOP_PX - PAD_BOTTOM_PX;
-    scroll = followScroll(firstChangedLine(from, to), to.split("\n").length, cellLineH * z, visible);
+    const lines = to.split("\n").length, lineH = cellLineH * z;
+    scroll = scrollTo === null ? followScroll(firstChangedLine(from, to), lines, lineH, visible) : clampScroll(scrollTo * lineH, lines, lineH, visible);
   }
 
   /** Command (renders; updates `shown` unless a caret or selection is drawn). Shows `text` at once. */
@@ -330,6 +333,7 @@
       renderer = new MagicMoveRenderer(preEl, { duration: durationMs, animateContainer: true, containerStyle: false, stagger: 0, delayLeave: 0, delayMove: DELAY_MOVE, delayEnter: DELAY_ENTER });
       show(code); // first paint is instant: a reload must not replay the slide
       appliedZoom = zoom;
+      follow(code, code, zoom);
       onsettle(code);
     });
     return () => (alive = false);
@@ -341,6 +345,12 @@
     const target = code;
     void zoom; // a zoom-only change also goes through transition, which applies it after any text change
     untrack(() => highlighter && transition(target));
+  });
+
+  // A new pinned line with the same text glides there (a transition in progress lands on it by itself).
+  $effect(() => {
+    void scrollTo;
+    untrack(() => highlighter && !busy && follow(shown.code, shown.code, appliedZoom));
   });
 </script>
 

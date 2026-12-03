@@ -93,11 +93,12 @@
     }
   }
 
-  /** Command (sets deckText). The playground's text goes into the slide it edits, if any. */
+  /** Command (sets deckText). The playground's text goes into the slide it edits, if any; a `source deck` slide is the whole deck. */
   function onPlayChange(text) {
     if (!editTarget) return;
     const slide = slides.find((s) => s.part === editTarget.part && s.number === editTarget.number);
-    if (slide && slide.dtab !== text) deckText = replaceSlideDtab(deckText, editTarget.part, editTarget.number, text);
+    if (!slide || slide.dtab === text) return;
+    deckText = slide.source === "deck" ? text : replaceSlideDtab(deckText, editTarget.part, editTarget.number, text);
   }
 
   function openPlayground(text, lsplit, target) {

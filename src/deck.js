@@ -18,12 +18,13 @@ export const DEFAULT_SETTINGS = {
   json: "expanded", // JSON layout: expanded (every entry on its own line) | compact (short containers on one line)
   zoom: 2, // dtab text size, times the base code size; change it only where the text changes entirely
   jsonzoom: 1.6, // right pane text size (any preview language), same unit
+  scroll: "auto", // dtab pane: auto (follow the edit) | a line number | the start of a line, pinned at the top
 };
 
 const RANGES = { split: [0, 1], lsplit: [0, 1], zoom: [0.3, 5], jsonzoom: [0.3, 5] };
 const CHOICES = { anim: ["edit", "type", "restructure", "retype", "move", "snap"], cursor: ["on", "off"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"], preview: ["json", "yaml", "toml"], scalars: ["strings", "native"] };
 const PER_SLIDE = new Set(["title", "note", "dtab", "section", "source"]);
-const SELF_LINE = "\t\tsource self"; // a slide entry line: show this entry's own text as its dtab
+const FREE_TEXT = new Set(["scroll"]); // settings whose value is any text (checked against the slide's dtab)
 
 /**
  * Pure function. Validates and converts one setting from its dtab string.
@@ -39,6 +40,7 @@ const SELF_LINE = "\t\tsource self"; // a slide entry line: show this entry's ow
  */
 export function settingValue(key, value, where) {
   if (!(key in DEFAULT_SETTINGS)) throw new Error(`${where}: unknown key "${key}"`);
+  if (FREE_TEXT.has(key)) return value;
   if (key in RANGES) {
     const [lo, hi] = RANGES[key];
     const n = Number(value);
@@ -103,26 +105,25 @@ export function replaceSlideDtab(text, part, number, dtabText) {
 }
 
 /**
- * Pure function. The raw text of every slide entry that holds a `source self` line, in file order, each under
- * its part's header line (slides or appendix): exactly what that slide shows as its dtab.
+ * Pure function. The 0-based line a `scroll` setting puts at the top of the dtab pane, or null for "auto"
+ * (the pane follows the line being edited). A whole number is a 1-based line number; any other text picks the
+ * first line that starts with it after its leading tabs (so it survives edits above it).
  *
- * @param {string} text - Contents of deck.dtab
- * @returns {string[]}
+ * @param {string} text - The slide's dtab text
+ * @param {string} scroll - The setting: auto, a line number, or the start of a line
+ * @returns {number|null}
  *
- * @example selfSources("slides\n\t,\n\t\ttitle A\n\t,\n\t\ttitle Me\n\t\tsource self\nappendix") // ["slides\n\t,\n\t\ttitle Me\n\t\tsource self"]
+ * @example scrollLine("slides\n\t,\n\t\ttitle Lists\n\t\tnote x", "title Lists") // 2
+ * @example scrollLine("a\nb\nc", "3") // 2
+ * @example scrollLine("a\nb", "auto") // null
+ * Throws when no line starts with the text, e.g. scrollLine("a", "title Nope"): no line starts with "title Nope"
  */
-export function selfSources(text) {
-  const lines = text.split("\n");
-  return lines.flatMap((line, i) => {
-    if (line !== SELF_LINE) return [];
-    let start = i;
-    while (lines[start] !== "\t,") start--;
-    let end = i + 1;
-    while (end < lines.length && lines[end].startsWith("\t\t")) end++;
-    let header = start;
-    while (lines[header].startsWith("\t")) header--;
-    return [[lines[header], ...lines.slice(start, end)].join("\n")];
-  });
+export function scrollLine(text, scroll) {
+  if (scroll === "auto") return null;
+  if (/^\d+$/.test(scroll)) return Math.max(0, Number(scroll) - 1);
+  const line = text.split("\n").findIndex((l) => l.replace(/^\t+/, "").startsWith(scroll));
+  if (line < 0) throw new Error(`no line starts with "${scroll}"`);
+  return line;
 }
 
 export function parseDeck(text) {
@@ -131,8 +132,7 @@ export function parseDeck(text) {
   if (deck.appendix !== undefined && !Array.isArray(deck.appendix)) throw new Error("deck: `appendix` must be a list like `slides`");
   const defaults = { ...DEFAULT_SETTINGS };
   for (const [key, value] of Object.entries(deck.defaults || {})) defaults[key] = settingValue(key, value, "defaults");
-  const sources = selfSources(text); // consumed in order by the slides that show their own source
-  return [...parsePart(deck.slides, "main", defaults, sources), ...parsePart(deck.appendix || [], "appendix", defaults, sources)];
+  return [...parsePart(deck.slides, "main", defaults, text), ...parsePart(deck.appendix || [], "appendix", defaults, text)];
 }
 
 /**
@@ -141,14 +141,15 @@ export function parseDeck(text) {
  * @param {object[]} list - Raw slides from the deck's dtab
  * @param {string} part - "main" or "appendix"
  * @param {object} defaults - Settings in effect before the first slide
- * @param {string[]} [sources=[]] - Texts for slides with `source self`, in order (see selfSources); used up here
+ * @param {string} [deckText=""] - The whole deck file, for slides with `source deck`
  * @returns {object[]} Slides as parseDeck describes, each with its part and its 1-based number in it
  *
  * @example parsePart([{title: "A", dtab: "x 1"}, {title: "B"}], "appendix", DEFAULT_SETTINGS).map(s => [s.part, s.number, s.dtab]) // [["appendix", 1, "x 1"], ["appendix", 2, "x 1"]]
  */
-export function parsePart(list, part, defaults, sources = []) {
+export function parsePart(list, part, defaults, deckText = "") {
   let settings = defaults;
   let code = "";
+  let source = null; // "deck" while the text shown is the whole deck file (it carries forward with the text)
   let section = "";
   return list.map((slide, i) => {
     const where = (part === "main" ? "slide " : "appendix slide ") + (i + 1);
@@ -159,14 +160,20 @@ export function parsePart(list, part, defaults, sources = []) {
       settings = { ...settings, [key]: settingValue(key, value, where) };
       sets.push(key);
     }
-    if ("dtab" in slide) code = slide.dtab;
+    if ("dtab" in slide) (code = slide.dtab), (source = null);
     if ("source" in slide) {
-      if (slide.source !== "self") throw new Error(`${where}: source must be "self"`);
-      if (!sources.length) throw new Error(`${where}: source self needs its own line "source self", two tabs deep`);
-      code = sources.shift();
+      if (slide.source !== "deck") throw new Error(`${where}: source must be "deck"`);
+      code = deckText;
+      source = "deck";
     }
     if ("section" in slide) section = slide.section;
-    return { title: slide.title || "", note: slide.note || "", dtab: code, section, settings, sets, part, number: i + 1 };
+    let top;
+    try {
+      top = scrollLine(code, settings.scroll);
+    } catch (e) {
+      throw new Error(`${where}: scroll: ${e.message}`);
+    }
+    return { title: slide.title || "", note: slide.note || "", dtab: code, source, scrollLine: top, section, settings, sets, part, number: i + 1 };
   });
 }
 
