@@ -40,3 +40,5 @@
 - [x] Edit slides permanently: save links a file that autosaves, open loads one (user #57)
 - [x] Slide: dtab has four special characters vs JSON and YAML (user #58)
 - [x] Special characters slide moved into the motivation, slide 3 (user #59)
+- [x] Show the whole deck.dtab and scroll through it; scroll as a slide setting (user #60)
+- [x] Lists can hold dictionaries slide, milk with a brand (user #61)
