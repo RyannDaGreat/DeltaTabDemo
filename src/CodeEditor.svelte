@@ -1,6 +1,7 @@
 <!--
   CodeEditor: a textarea laid exactly over Shiki-highlighted text, so typing looks like the slides.
-  Tab inserts a tab character (dtab needs real tabs). Whitespace glyphs use the same marking as the slides.
+  Tab inserts a tab character (dtab needs real tabs), as typing, so undo and redo keep working. Whitespace glyphs
+  use the same marking as the slides.
 -->
 <script>
   import { onMount } from "svelte";
@@ -20,12 +21,14 @@
 
   let html = $derived(dtabHtml(highlighter, value, TAB_SIZE));
 
+  /**
+   * Command (edits the textarea). Tab types a tab. Inserted as typing (insertText), not by setting the value:
+   * setting a textarea's value from script wipes the browser's undo history, so undo/redo would stop working.
+   */
   function onkeydown(event) {
     if (event.key !== "Tab") return;
     event.preventDefault();
-    const { selectionStart: a, selectionEnd: b } = textarea;
-    value = value.slice(0, a) + "\t" + value.slice(b);
-    requestAnimationFrame(() => textarea.setSelectionRange(a + 1, a + 1));
+    if (!document.execCommand("insertText", false, "\t")) throw new Error("CodeEditor: this browser cannot insert a tab as typing");
   }
 
   const syncScroll = () => {
