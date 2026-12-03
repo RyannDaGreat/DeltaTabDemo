@@ -54,3 +54,13 @@
 - Still raised: tab meaning flips mid-line (15, 16), the comment-under-parent trap (23), multiline/tag slides crowded (33-35), list merge behavior unstated, parse stops at first error or not, editors turning tabs into spaces.
 ## 2026-12-03, typing animation
 - typingFrames used a character diff: person -> people interleaved tiny deletions and insertions. Now it keeps the common start and end, backspaces the middle, types the new middle. Edit-mode steps that rewrite one line in place are typed instead of morphed (user #26).
+
+## 2026-12-04, after midnight EST: motion and appendix
+- Cursor (user #27, #29): big deletions (a newline, or more than 12 characters) and block comments are drag-selected, then applied at once. Setting `cursor on|off`, on by default. The JSON pane has no cursor: the user liked watching it erase.
+- First line-deletion selection started mid-line (editHunk slid the span to after a tab). alignToLines slides a pure line deletion back to the line start.
+- "Later lines win" (11 -> 12) looked chaotic: scattered single-line deletions between edits, each selected, and the JSON morphing through odd shapes until tokens overlapped. editSteps now deletes first (runs merge into one selection), then edits and inserts top to bottom.
+- Edit mode now types inserted lines (user #34); a deleted line still glides away after its selection.
+- `move` between texts with no shared word was a plain crossfade (13 -> 14, user #35); it now becomes retype.
+- Code panes had no wheel scrolling (user #32): text is moved by a transform, so the pane never overflowed. Wheel now sets the same scroll offset, clamped. Added a JSON TOO TALL check; the four-cube slides needed compact JSON at 48 columns instead of 44.
+- Appendix (user #31): `appendix` list in deck.dtab, its own settings from the defaults, hash #/aN, arrows stay in the part, overview tabs. Facts checked against the parser: cat merges dictionaries and appends lists; a file missing its final newline joins lines and can error. Language comparison facts are from the specs as I know them (TOML forbids redefining keys; YAML 1.1 reads NO as false; Python configparser strict mode rejects repeated sections); not checked against live docs.
+- test_pure import edits by string replace twice duplicated an import name; check the import line after such edits.
