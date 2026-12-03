@@ -9,14 +9,14 @@ import dtab from "deltatab";
 export const DEFAULT_SETTINGS = {
   split: 0.5, // left/right boundary, fraction of width given to dtab
   rsplit: 1, // right pane top/bottom boundary; 1 = JSON only, < 1 shows the 3D scene below
-  anim: "move", // how the dtab pane changes: move | type
+  anim: "edit", // how the dtab pane changes: edit (line by line, top to bottom) | type (edit steps, typed) | move (one morph)
   tabs: "hide", // tab glyphs in the dtab pane: show | hide
   spaces: "hide", // space glyphs in the dtab pane: show | hide
   json: "expanded", // JSON layout: expanded (every entry on its own line) | compact (short containers on one line)
 };
 
 const NUMERIC = new Set(["split", "rsplit"]);
-const CHOICES = { anim: ["move", "type"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
+const CHOICES = { anim: ["edit", "type", "move"], tabs: ["show", "hide"], spaces: ["show", "hide"], json: ["expanded", "compact"] };
 const PER_SLIDE = new Set(["title", "note", "dtab"]);
 
 /**

@@ -1,0 +1,104 @@
+import { diffChars } from "diff";
+
+const INDENT_ONLY_SCORE = 0.95; // same line, different indentation: almost a keep
+const MIN_SIMILARITY = 0.5; // below this, two lines are unrelated (delete one, insert the other)
+
+/**
+ * Pure function. Share of characters two lines have in common, 0..1 (Dice coefficient over a char diff).
+ *
+ * @example lineSimilarity("person", "people") // 0.5
+ * @example lineSimilarity("abc", "xyz") // 0
+ */
+export function lineSimilarity(a, b) {
+  if (!a.length && !b.length) return 1;
+  const common = diffChars(a, b).filter((p) => !p.added && !p.removed).reduce((n, p) => n + p.value.length, 0);
+  return (2 * common) / (a.length + b.length);
+}
+
+/**
+ * Pure function. How well old line `a` turns into new line `b`: 1 equal, 0.95 indentation-only change,
+ * else similarity if at least 0.5, else -Infinity (never pair them).
+ *
+ * @example pairScore("\tage 24", "\t\tage 24") // 0.95
+ * @example pairScore("\tname Bob", "\tbob") // -Infinity
+ */
+export function pairScore(a, b) {
+  if (a === b) return 1;
+  if (a.replace(/^\t+/, "") === b.replace(/^\t+/, "")) return INDENT_ONLY_SCORE;
+  const s = lineSimilarity(a, b);
+  return s >= MIN_SIMILARITY ? s : -Infinity;
+}
+
+/**
+ * Pure function. Monotonic line alignment maximizing total pair score (weighted LCS).
+ *
+ * @param {string[]} a - Old lines
+ * @param {string[]} b - New lines
+ * @returns {{op: "keep"|"change"|"delete"|"insert", a?: number, b?: number}[]} In document order
+ *
+ * @example alignLines(["x", "y"], ["x", "z", "y"]).map(o => o.op) // ["keep", "insert", "keep"]
+ */
+export function alignLines(a, b) {
+  const n = a.length, m = b.length;
+  const best = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--) {
+      const s = pairScore(a[i], b[j]);
+      best[i][j] = Math.max(best[i + 1][j], best[i][j + 1], s === -Infinity ? -Infinity : s + best[i + 1][j + 1]);
+    }
+  const ops = [];
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i === n) ops.push({ op: "insert", b: j++ });
+    else if (j === m) ops.push({ op: "delete", a: i++ });
+    else {
+      const s = pairScore(a[i], b[j]);
+      if (s !== -Infinity && best[i][j] === s + best[i + 1][j + 1]) ops.push({ op: s === 1 ? "keep" : "change", a: i++, b: j++ });
+      else if (best[i][j] === best[i + 1][j]) ops.push({ op: "delete", a: i++ });
+      else ops.push({ op: "insert", b: j++ });
+    }
+  }
+  return ops;
+}
+
+/**
+ * Pure function. Breaks an edit into the steps a person would make, top to bottom: each step deletes,
+ * changes or inserts one line. Consecutive deletions are one step. Every step is a small change, so an
+ * animation between consecutive steps never sends text far away.
+ *
+ * @param {string} from - Old text
+ * @param {string} to - New text
+ * @returns {string[]} Intermediate texts, ending with `to` ([] if equal)
+ *
+ * @example editSteps("person\n\tname Bob\n\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston")
+ * // ["people\n\tname Bob\n\tage 24", "people\n\tage 24", "people\n\tbob\n\tage 24", "people\n\tbob\n\t\tage 24", "people\n\tbob\n\t\tage 24\n\t\tcity Boston"]
+ * @example editSteps("a", "a") // []
+ */
+export function editSteps(from, to) {
+  if (from === to) return [];
+  const a = from.split("\n"), b = to.split("\n");
+  const current = [...a];
+  const steps = [];
+  let pos = 0; // index in `current` of the next line to visit
+  let lastWasDelete = false;
+  for (const op of alignLines(a, b)) {
+    if (op.op === "keep") {
+      pos++;
+      lastWasDelete = false;
+      continue;
+    }
+    if (op.op === "delete") {
+      current.splice(pos, 1);
+      if (lastWasDelete) steps[steps.length - 1] = current.join("\n");
+      else steps.push(current.join("\n"));
+      lastWasDelete = true;
+      continue;
+    }
+    if (op.op === "change") current[pos++] = b[op.b];
+    else current.splice(pos++, 0, b[op.b]);
+    steps.push(current.join("\n"));
+    lastWasDelete = false;
+  }
+  if (steps.at(-1) !== to) throw new Error("editSteps: steps do not end at the target text");
+  return steps;
+}

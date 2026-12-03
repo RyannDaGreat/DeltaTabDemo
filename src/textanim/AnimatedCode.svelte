@@ -14,6 +14,7 @@
   import { THEME, COLORS } from "./theme.js";
   import { markWhitespace, insertCaret, recolorJsonContainerKeys } from "./tokens.js";
   import { typingFrames } from "./typing.js";
+  import { editSteps } from "./steps.js";
   import { textExtent, fitScale } from "./fit.js";
 
   let {
@@ -25,21 +26,33 @@
     durationMs = 500,
     typeCharsPerSecond = 40,
     maxTypeMs = 2500,
+    stepIntervalMs = 420,
+    maxSequenceMs = 2600,
     maxScale = 2.4,
     fill = 0.86,
     dim = false,
+    layoutCode = null, // optional final text of the whole slide; layout is anchored to it (used by the JSON pane)
     onsettle = () => {},
   } = $props();
 
   const TAB_SIZE = 4;
   const TAB_GLYPH = "→";
   const SPACE_GLYPH = "·";
+  const DELAY_MOVE = 0.45; // moves start once leaving tokens have mostly faded (fraction of duration)
+  const DELAY_ENTER = 0.8; // new tokens fade in after the moves have landed
+  const STEP_MORPH_SHARE = 0.6; // a step's morph is shorter than the step: magic move delays its enter fade by 0.7 of the duration
 
   let paneW = $state(0);
   let paneH = $state(0);
   let cell = $state({ charW: 12, lineH: 30 });
   let scale = $state(1);
-  let extentCode = $state(""); // text whose size sets the scale
+  // Layout is decided once per transition, so only edited tokens move while it plays:
+  let fitExtent = $state({ cols: 1, lines: 1 }); // box the scale must fit (covers start, end and layoutCode)
+  let centerExtent = $state({ cols: 1, lines: 1 }); // box that is centered (the end state, or layoutCode)
+  let offset = $derived({
+    x: (paneW - centerExtent.cols * cell.charW * scale) / 2,
+    y: (paneH - centerExtent.lines * cell.lineH * scale) / 2,
+  });
   let preEl;
   let probeEl;
   let renderer;
@@ -71,12 +84,64 @@
     cell = { charW: rect.width / probeEl.textContent.length, lineH: rect.height };
   }
 
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const extentOf = (...texts) => {
+    const all = texts.filter((t) => t !== null).map((t) => textExtent(t, TAB_SIZE));
+    return { cols: Math.max(...all.map((e) => e.cols)), lines: Math.max(...all.map((e) => e.lines)) };
+  };
+
+  /** Command (sets layout state). Fixes the scale and anchor for a transition from `from` to `target`. */
+  function layoutFor(from, target) {
+    fitExtent = extentOf(from, target, layoutCode);
+    centerExtent = extentOf(target, layoutCode);
+  }
+
+  /**
+   * Command (renders a morph into the pane, updates `shown`). Morphs to `text` over `ms`.
+   * enhanceMatching is off: it pairs equal tokens anywhere in the text, which sends words flying across the pane.
+   */
+  function morph(text, ms) {
+    const { to } = syncTokenKeys(shown, keyed(text), { enhanceMatching: false });
+    shown = to;
+    renderer.options.duration = ms;
+    renderer.options.globalScale = scale;
+    renderer.setCssVariables();
+    renderer.render(decorate(to));
+  }
+
+  /**
+   * Command (renders typing frames). Types from `shown` to `text` within `ms`, driven by elapsed time.
+   * Resolves false if a newer transition took over.
+   */
+  function typeTo(text, ms, gen) {
+    const frames = typingFrames(shown.code, text);
+    const start = performance.now();
+    let lastIndex = -1;
+    return new Promise((resolve) => {
+      const step = (now) => {
+        if (gen !== generation) return resolve(false);
+        const index = Math.floor(((now - start) / ms) * frames.length);
+        if (index < frames.length - 1) {
+          if (index !== lastIndex && index >= 0) renderer.replace(decorate(keyed(frames[index].text), frames[index].caret));
+          lastIndex = index;
+          return requestAnimationFrame(step);
+        }
+        shown = keyed(text);
+        renderer.replace(decorate(shown));
+        resolve(true);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
   /**
    * Command (renders into the pane, updates `shown`, calls onsettle). Animates from `shown` to `target`.
-   * A newer call interrupts an older one: the older typing snaps to its end first, so nothing restarts from stale text.
-   * Typing is driven by elapsed time (frames are skipped when the page is slow) and never takes longer than maxTypeMs.
+   *   move: one morph of the whole text.
+   *   edit: editSteps (one line per step, top to bottom), each a short morph; onsettle fires per step.
+   *   type: the same steps, each typed out with a caret.
+   * A newer call interrupts an older one: the older one snaps to its end first, so nothing restarts from stale text.
    */
-  function transition(target) {
+  async function transition(target) {
     const gen = ++generation;
     if (pendingTarget !== null) {
       shown = keyed(pendingTarget);
@@ -84,46 +149,38 @@
       onsettle(pendingTarget);
       pendingTarget = null;
     }
-    const next = keyed(target);
     if (!renderer || target === shown.code) {
-      renderer?.replace(decorate(next));
-      shown = next;
-      extentCode = target;
+      shown = keyed(target);
+      renderer?.replace(decorate(shown));
+      layoutFor(target, target);
       onsettle(target);
       return;
     }
-    renderer.options.globalScale = scale;
-    if (mode !== "type") {
-      const { to } = syncTokenKeys(shown, next);
-      shown = to;
-      extentCode = target;
+    if (mode === "move") {
+      layoutFor(target, target);
       onsettle(target);
-      renderer.render(decorate(to));
+      morph(target, durationMs);
       return;
     }
-    const frames = typingFrames(shown.code, target);
-    const area = (text) => textExtent(text, TAB_SIZE).cols * textExtent(text, TAB_SIZE).lines;
-    extentCode = area(shown.code) > area(target) ? shown.code : target;
-    const totalMs = Math.min(maxTypeMs, (frames.length * 1000) / typeCharsPerSecond);
-    const start = performance.now();
+    const steps = editSteps(shown.code, target);
+    layoutFor(shown.code, target);
     pendingTarget = target;
-    let lastIndex = -1;
-    const step = (now) => {
-      if (gen !== generation) return;
-      const index = Math.min(frames.length - 1, Math.floor(((now - start) / totalMs) * frames.length));
-      if (index < frames.length - 1) {
-        if (index !== lastIndex && index >= 0) renderer.replace(decorate(keyed(frames[index].text), frames[index].caret));
-        lastIndex = index;
-        requestAnimationFrame(step);
-        return;
+    const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
+    const typedChars = steps.reduce((n, text, i) => n + typingFrames(i ? steps[i - 1] : shown.code, text).length, 0);
+    const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
+    for (const text of steps) {
+      if (mode === "type") {
+        const ok = await typeTo(text, typingFrames(shown.code, text).length * msPerChar, gen);
+        if (!ok) return;
+        onsettle(text);
+      } else {
+        morph(text, stepMs * STEP_MORPH_SHARE);
+        onsettle(text);
+        await wait(stepMs);
+        if (gen !== generation) return;
       }
-      pendingTarget = null;
-      shown = next;
-      renderer.replace(decorate(next));
-      extentCode = target;
-      onsettle(target);
-    };
-    requestAnimationFrame(step);
+    }
+    pendingTarget = null;
   }
 
   onMount(() => {
@@ -132,7 +189,7 @@
       if (!alive) return;
       highlighter = h;
       measureCell();
-      renderer = new MagicMoveRenderer(preEl, { duration: durationMs, animateContainer: true, containerStyle: false, stagger: 0 });
+      renderer = new MagicMoveRenderer(preEl, { duration: durationMs, animateContainer: true, containerStyle: false, stagger: 0, delayMove: DELAY_MOVE, delayEnter: DELAY_ENTER });
       shown = keyed("");
       transition(code);
     });
@@ -146,7 +203,7 @@
   });
 
   $effect(() => {
-    scale = fitScale(textExtent(extentCode || " ", TAB_SIZE), cell, { w: paneW, h: paneH }, fill, maxScale);
+    scale = fitScale(fitExtent, cell, { w: paneW, h: paneH }, fill, maxScale);
   });
 </script>
 
@@ -158,7 +215,7 @@
   style:--ws-space-color={showSpaces ? COLORS.spaceGlyphShown : "transparent"}
   style:--anim-ms={durationMs + "ms"}
 >
-  <div class="stage" class:dim style:transform={`translate(-50%, -50%) scale(${scale})`}>
+  <div class="stage" class:dim style:transform={`translate(${offset.x}px, ${offset.y}px) scale(${scale})`}>
     <pre class="shiki-magic-move-container code" bind:this={preEl}></pre>
   </div>
   <span class="code probe" bind:this={probeEl} aria-hidden="true">MMMMMMMMMMMMMMMMMMMM</span>
@@ -172,9 +229,9 @@
   }
   .stage {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform-origin: center;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
     transition: transform var(--anim-ms) ease, opacity var(--anim-ms) ease;
   }
   .stage.dim {

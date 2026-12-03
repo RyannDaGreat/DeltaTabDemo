@@ -18,6 +18,7 @@
 
   const TRANSITION_MS = 500; // every animated change, for now
   const SCENE_HIDDEN = 0.999; // rsplit at or above this means no scene
+  const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
   const COMPACT_JSON_WIDTH = 44; // columns a one-line container may use in compact JSON
 
   const slides = parseDeck(deckText);
@@ -29,7 +30,11 @@
   let result = $derived(parseResult(settled));
   let lastGood = $state(parseResult(""));
   let showNotes = $state(true);
-  let forward = $state(true); // direction of the last step; typing only plays forward
+  let mode = $state("edit"); // how the dtab pane animates the current step
+  let jsonFinal = $derived.by(() => {
+    const r = parseResult(slide.dtab);
+    return r.error ? null : prettyJson(r.data, slide.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  });
   let jsonText = $derived(prettyJson(lastGood.data, slide.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0));
   let splitL = $state([slides[indexFromHash()].settings.split]);
   let splitR = $state([slides[indexFromHash()].settings.rsplit]);
@@ -58,7 +63,9 @@
   function go(to) {
     const next = Math.min(slides.length - 1, Math.max(0, to));
     if (next === index) return;
-    forward = next > index;
+    // Going back replays the transition of the slide we leave, in reverse; typing backwards would be slow, so it becomes edit.
+    const anim = next > index ? slides[next].settings.anim : slides[index].settings.anim;
+    mode = next > index ? anim : anim === "type" ? "edit" : anim;
     index = next;
     tweenSplits(slides[next].settings.split, slides[next].settings.rsplit);
   }
@@ -99,7 +106,7 @@
           <span class="label">dtab</span>
           <AnimatedCode
             code={slide.dtab}
-            mode={forward ? slide.settings.anim : "move"}
+            {mode}
             showTabs={slide.settings.tabs === "show"}
             showSpaces={slide.settings.spaces === "show"}
             durationMs={TRANSITION_MS}
@@ -110,13 +117,13 @@
             {#snippet children(j)}
               {#if j === 0}
                 <span class="label">JSON</span>
-                <AnimatedCode code={jsonText} lang="json" durationMs={TRANSITION_MS} dim={!!result.error} />
+                <AnimatedCode code={jsonText} layoutCode={jsonFinal} lang="json" durationMs={JSON_MORPH_MS} dim={!!result.error} />
                 {#if result.error}
                   <div class="error" transition:fade={{ duration: TRANSITION_MS / 2 }}>{result.error}</div>
                 {/if}
               {:else}
                 <div class="scene-pane" class:hidden={splitR[0] >= SCENE_HIDDEN}>
-                  <Scene data={lastGood.data} durationMs={TRANSITION_MS} />
+                  <Scene data={lastGood.data} durationMs={TRANSITION_MS} active={splitR[0] < SCENE_HIDDEN} />
                 </div>
               {/if}
             {/snippet}

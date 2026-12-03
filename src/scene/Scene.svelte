@@ -11,7 +11,7 @@
   import { diceMaterials } from "./dice.js";
   import { cubeApi, stepParticles } from "./actions.js";
 
-  let { data = null, durationMs = 500 } = $props();
+  let { data = null, durationMs = 500, active = true } = $props();
 
   const HDR_FILES = {
     studio: "studio_small_09_1k.hdr",
@@ -148,6 +148,7 @@
 
     let lastNow = performance.now();
     renderer.setAnimationLoop(() => {
+      if (!active) return; // hidden: skip the frame entirely
       const now = performance.now();
       const t = easeInOut((now - startTime) / durationMs);
       shown = blendCubes(from, target.cubes, t);
