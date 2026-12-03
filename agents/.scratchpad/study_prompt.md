@@ -40,6 +40,11 @@ Q9. What JSON does this produce? (the · marks a space)
     →·position
     →→x 1
 Q10. In the line `x··1` (two spaces), what exactly is the value of x?
+Q11. Write dtab that produces exactly {"note": ""} (an empty string, not an empty dictionary).
+Q12. Write dtab that produces exactly {"pad": "   hi"} (three spaces before hi). Mark spaces with ·.
+Q13. Write dtab that produces the value: say "hi" and \n stay   (quotes, a backslash and three spaces, exactly as shown). Key: msg.
+Q14. How would you put a TAB character inside a value? Show it.
+Q15. Does dtab have escape sequences (like \" or \n or \t)? One sentence.
 
 PART 3. In character, briefly:
 - The 3 most important questions the talk left unanswered for you.
