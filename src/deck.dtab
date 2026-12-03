@@ -95,6 +95,10 @@ slides
 				special space enter tab : - ? , [ ] { } # & * ! | > ' " % @ `
 				types guessed from spelling: NO, 1e3, 0o17, ~
 			
+			toml
+				special enter = [ ] { } " ' # . , \
+				types spelled out: "quotes", true, 0x1F, 1979-05-27
+			
 			nestedtext
 				special space enter tab # - > : [ ] { } ,
 				types all strings, like dtab
