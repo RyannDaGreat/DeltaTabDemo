@@ -2,8 +2,8 @@
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
   Escape: overview of all slides by section. Shift+Left/Right: previous/next slide with no animation at all.
-  Hovering the top bar shows controls. Left: view all slides (as Escape), enter playground (as e). Right
-  (ViewControls, shared with the playground): previous / next slide, show cube,
+  Hovering the top bar shows controls. Left, moving and editing: view all slides (as Escape), previous / next, enter
+  playground (as e), open / save the deck. Right (ViewControls, shared with the playground), what you see: show cube,
   show spaces, show tabs, GitHub. A ticked box overrides the deck from then on; show cube acts like dragging the split.
   The slide number lives in the URL hash (#/3, or #/a2 for the appendix), so a reload (or a deck hot-reload) stays on the slide.
   Arrows stay within the current part (main talk or appendix); the overview (Escape) switches between them.
@@ -208,6 +208,8 @@
     <span class="corner left">
       <HoverBar>
         <button title="View all slides (Esc)" aria-label="View all slides" onclick={openOverview}><Icon icon={overviewIcon} /></button>
+        <button title="Previous slide (←)" aria-label="Previous slide" onclick={() => go(index - 1)}><Icon icon={previousIcon} /></button>
+        <button title="Next slide (→)" aria-label="Next slide" onclick={() => go(index + 1)}><Icon icon={nextIcon} /></button>
         <button title="Edit this slide in the playground (e)" aria-label="Enter playground" onclick={openPlayground}><Icon icon={playgroundIcon} /></button>
         {@render fileControls?.()}
       </HoverBar>
@@ -222,12 +224,7 @@
           langOverride = v || null;
           setPreviewLang(langOverride ?? slide.settings.preview);
         }}
-      >
-        {#snippet before()}
-          <button title="Previous slide (←)" aria-label="Previous slide" onclick={() => go(index - 1)}><Icon icon={previousIcon} /></button>
-          <button title="Next slide (→)" aria-label="Next slide" onclick={() => go(index + 1)}><Icon icon={nextIcon} /></button>
-        {/snippet}
-      </ViewControls>
+      />
     </span>
   </header>
 
