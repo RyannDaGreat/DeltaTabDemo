@@ -1,0 +1,33 @@
+**PART 1: slide by slide** (I read all 13 slides and notes.txt)
+
+- **a01 (cat is a merge):** Clear. `cube` is blue because user.dtab wins, and the lists join. Confusing: the `cat` command is only in the footer, and the JSON shows the merged result, not the merge.
+- **a02 (last newline):** Clear. A missing newline joins `eggs` and `cube`. Confusing: the red error sits on the JSON pane, which is greyed out, but the error belongs to the dtab file.
+- **a03 (one config, four languages):** Clear and fast. Confusing: the JSON pane quotes `"8080"` and `"false"`. That is not how JSON would normally write them, and it undercuts slide 07.
+- **a04 (YAML):** Clear. Confusing: the quotes on NO and 1.10 are explained only in the footer, and the slide never says YAML 1.1 is the version meant.
+- **a05 (TOML):** Clear. Confusing: the rule "TOML forbids setting a key twice" appears only in the footer, and nothing on screen shows what breaks.
+- **a06 (folding):** Clear. Confusing: the → glyphs are never explained (I assume they are tabs). The slide says TOML can inline too, but shows only YAML.
+- **a07 (worse):** Clear, and honest. Confusing: "the program converts 8080" is never shown. Slide 03 contradicts it.
+- **a08 (better):** Clear sentence by sentence, but it is five claims with no example. Several repeat a01, a04 and a05 without pointing back.
+- **a09 (comma is a key with no name):** Understood, but the footer uses "Symbol" with no explanation, and "nameless key" is never defined on screen.
+- **a10 (lists append):** Clear. Confusing: the duplicate `shopping` block is only visible on the dtab side. The JSON hides that it was two blocks.
+- **a11 (mixing is an error):** Clear. The error on line 5 (`first bread`) is easy to find. Confusing: the greyed JSON does not show the mixed line, so the comparison has nothing to compare.
+- **a12 (comma in a key):** Clear in the example. Confusing: `cube1,cube2` (no space) looks like the `, item` list syntax, and the slide does not say the difference.
+- **a13 (whole parser):** Lost me. Seven bullets, the JSON pane repeats the same words as strings, and the rule about deeper lines is only in the footer.
+
+**PART 2: quiz**
+
+- **Q1:** The notes say YAML 1.1 reads `1.10` as the number `1.1`, and reads `NO` as `false`. Quotes keep both as strings. dtab has one type, so it needs no quotes.
+- **Q2:** In TOML, quotes mark a string and bare values have a type. `8080` is an integer, so it is bare. `"1.10"` is quoted so it stays the string `1.10` and does not become a float.
+- **Q3:** The slides say JSON can have keys with spaces, and slide 07 lists "no numbers or booleans" as a dtab weakness. So JSON can express a real number or boolean. Slide 03 hides this by quoting them, so the slides don't show it.
+- **Q4:** TOML forbids setting a key twice (a05 footer). Two TOML files that both set `country` would clash. dtab's later lines win and dictionaries merge, so `cat` works. Also, a TOML `[server]` header captures every line after it, so appended text lands in the wrong table. The slides state the duplicate-key rule but do not show the clash.
+- **Q5:** Gains: one type, nothing guessed, no quotes or escapes, comments as syntax, files stack with `cat` (a08). Loses: the program has to do the typing, numbers and booleans become strings, keys cannot have spaces, and tabs and trailing spaces matter (a07). Also few tools and few people who know it.
+
+**PART 3**
+
+- **Is the comparison fair?** Not fully. Push back on three points:
+  1. JSON on a01 and a03 is written with `"8080"` and `"false"` as strings, but YAML and TOML keep them typed. That makes JSON look like it has no types, which it does have. That is the same claim slide 07 admits is a weakness.
+  2. "YAML" means YAML 1.1 in the footer, but the slide title says just YAML. Say the version on screen.
+  3. The comparison shows only the cost of JSON's braces and quotes. It never says what JSON, YAML or TOML get in return: JSON parsers everywhere, schemas, and tool support. Slide 07 says "few tools" for dtab, but the other formats are never credited for theirs.
+- **Does the order tell a story?** Mostly. a01 (merge) and a03 (one config) are a good hook. But a07 and a08 are out of place. Move a08 before a07 so the good news comes first, or drop a08 and fold its one point into a07's footer. Cut a13. a09 to a12 already explain the rule in pieces, and a13 repeats them. Add one example to a08, using a03 or a01.
+- **Most convincing:** a03. Same data, four languages, the difference is visible in five seconds. Least convincing: a08. It is five assertions with no example, and most repeat earlier slides.
+- **Too wordy:** a13 by far. a09's footer is also dense and uses jargon ("Symbol"). Every footer repeats the spoken line in small type, so a reader who skims never gets the rule. Move the key rules from the footers onto the slides.

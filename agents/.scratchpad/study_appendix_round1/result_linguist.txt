@@ -1,0 +1,46 @@
+PART 1. Slide by slide
+
+- a01 (cat is a merge): Later lines win and dictionaries merge, so two files concatenate. Confusing: the slide shows `user.dtab` overriding `color`, but the notes say "dictionaries merge," and the reader has to work out that `shopping` lists appended.
+- a02 (the last newline): A file without a final newline joins its last line to the next file's first line, giving `eggscube`. The red box says "dtab line 5," which is a list entry next to a named key. Confusing: the JSON pane is dimmed and shows a different, valid result, so the error is not visible in the data.
+- a03 (one config, four languages): The same settings as JSON, with `"8080"` and `"false"` quoted. Confusing: the slide says "the same data," but JSON quotes numbers and booleans while the later YAML and TOML panes do not.
+- a04 (YAML): Keeps the comment, drops braces. `NO` and `1.10` are quoted. Confusing: `debug false` is left unquoted in the same pane, and the slide does not say why `false` is safe and `NO` is not. The `|-` marker is unexplained.
+- a05 (TOML): Every string quoted, `[server]` moved to the bottom, escapes in the message. Confusing: `port = 8080` is bare, and nothing on the slide says why. The move to `[server]` is not explained.
+- a06 (folding branches): Tab arrows show a whole branch on one line. Clear once you see the arrows, but the arrows are the only cue, and the gaps in the `server` line look like accidental spacing.
+- a07 (where dtab is worse): Five costs. Clear. Its bullets are themselves dtab list entries, which is a nice touch.
+- a08 (where dtab is better): Five benefits. Clear in wording, but the reader can't check any of them from the slide.
+- a09 (comma is a key with no name): The JSON array is clear. The "fresh nameless key" idea is only in the notes, not on the slide. The JavaScript Symbol aside is outside my knowledge and not on the slide.
+- a10 (so lists append): The clearest slide in the set. Two blocks become one list.
+- a11 (mixing is an error): The `first bread` line is a named key among list entries. The JSON pane shows the list with `bread` but silently drops `first`, which is confusing next to a box that says the JSON shows "the last version without an error."
+- a12 (comma in a key): `cube1,cube2` writes to two dictionaries. Clear in the JSON. Confusing: the comma here means something different from the comma list marker, and nothing on the slide distinguishes them.
+- a13 (the parser in dtab): A clever ending. The parser is described in dtab. Confusing: "close dictionaries at that depth or deeper" and "split the rest at each run of tabs" are jargon for a non-programmer. The JSON pane repeats the dtab word for word.
+
+PART 2. Quiz
+
+Q1. In YAML, `NO` and `1.10` are quoted so they stay strings. The slide shows only the quotes. The reason comes from the a04 notes: YAML reads `1.10` as the number 1.1, and YAML 1.1 parsers read `NO` as false. The slide itself does not name a YAML version, so the claim is version-specific. Newer YAML versions handle `NO` differently, which the slides do not cover.
+
+Q2. Quotes mark a string, and a bare value is typed. `8080` is bare, so TOML treats it as a number. `"1.10"` is quoted, so it stays the string `1.10` and does not become the number 1.1. The slide shows the contrast but does not say this. The reason is my inference from the a04 notes, applied to TOML, which the slides do not spell out.
+
+Q3. JSON can have a key with spaces. The a07 slide says "keys can't have spaces; JSON keys can." JSON can also write an empty list, which the a07 slide lists as a dtab gap.
+
+Q4. TOML forbids setting a key twice, so the second file's `port` would clash with the first file's `port`. dtab lets later lines win (a08: "files stack with cat"). This is the reason given in the a05 notes. The slides do not show what TOML does with a duplicate key.
+
+Q5. dtab gains one type, so nothing is guessed, and no quotes or escapes are needed (a08). It loses numbers and booleans, keys with spaces, and empty lists, and whitespace becomes invisible and significant (a07).
+
+PART 3
+
+Is the comparison fair? No, in three places.
+- "The same data" (a03) is not true across panes. JSON writes `"8080"` and `"false"` as strings, while YAML (a04) and TOML (a05) write them as typed values. So the reader sees JSON as "all strings" and the others as "typed." Either the JSON pane is dtab's string model rather than idiomatic JSON, which the slide should say, or the other panes should show the same thing.
+- a08 overclaims. Two of its five "better" points are matched by YAML on the appendix's own slides: YAML keeps comments (a04, "YAML keeps the comment"), and YAML and TOML can inline branches (a06, "YAML and TOML can inline too"). "Files stack with cat" is the only one no other pane matches.
+- a04 gives a YAML 1.1 reason without naming the version. That is the strongest single argument against YAML, and it needs the version named. This comes from my outside knowledge: YAML 1.2 changed the handling of bare `NO`.
+
+Does the order tell a story? Partly. The order is: a feature (a01), a caveat (a02), a comparison (a03–a06), a verdict (a07–a08), list internals (a09–a12), the parser (a13).
+- Move a02 after a11. It is a list error, but lists are not explained until a09. The newline story needs the list rules first.
+- Move a01 after a02 or after a11 for the same reason. It uses "lists append" before a10 explains it.
+- Keep a06 with the comparison. It is the only slide with visible tab arrows, and the reader needs to see them before a13 explains tabs.
+- Add one slide that shows what each parser returns for `port 8080`: a string in dtab and JSON, a number in TOML. This would make the fairness argument on a03 concrete instead of asserted.
+
+Most convincing: a04. The same value, `1.10`, breaks in one format and is protected in another. Also a10, which is clear.
+Least convincing: a08. It claims benefits that the other panes share (see above), and it gives the reader no way to check them.
+Most abstract: a09. It needs the notes.
+
+Too wordy: a13. Seven bullets plus a JSON pane that repeats them. Cut the JSON pane. The a02 and a11 red box text is also wordy and confusing; cut "The JSON shows the last version without an error," since the reader cannot see the cause from the JSON pane.

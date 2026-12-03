@@ -21,6 +21,8 @@
    spaces      show or hide the space glyphs
    preview     json, yaml or toml: the language of the right pane. json is dtab's own output (every value a
                string); yaml and toml show the same data the way those languages write it, for comparison.
+   scalars     strings or native. JSON preview only: strings is what dtab gives the program; native types
+               numbers and booleans, as people write JSON by hand (yaml and toml are always typed).
    json        expanded or compact. Compact keeps short dictionaries on one line.
    zoom        dtab text size. Change it only where the text changes entirely; it applies after the edit.
    jsonzoom    right pane text size (any preview language), same rule.
@@ -486,40 +488,11 @@ slides
 			cube	rotation	x 20	y 30
 appendix
 	,
-		section Combining files
-		title cat is a merge
-		note Later lines win and dictionaries merge, so combining two configs is as simple as concatenating them: cat defaults.dtab user.dtab. Lists append.
-		json compact
+		section Other languages
+		title One config, four languages
+		note A small app config, and the JSON dtab gives your program: every value a string. The program decides that 8080 is a number.
 		zoom 1.6
 		jsonzoom 1.4
-		dtab dtab
-			 defaults.dtab
-			cube
-				color red
-				size 2
-			shopping
-				, eggs
-			 user.dtab
-			cube
-				color blue
-			shopping
-				, milk
-	,
-		title One catch: the last newline
-		note If the first file does not end with a newline, its last line runs into the first line of the next: here eggs and cube. Most editors end files with a newline.
-		dtab dtab
-			cube
-				color red
-			shopping
-				, eggscube
-				color blue
-			shopping
-				, milk
-	,
-		title One config, four languages
-		note A small app config. On the right, the same data as JSON: braces, quotes, an escaped \"hi\", and no comment, because JSON has none.
-		section Other languages
-		json expanded
 		dtab dtab
 			 web app settings
 			server
@@ -535,19 +508,23 @@ appendix
 				Welcome!
 				Say "hi".
 	,
+		title The JSON a person would write
+		scalars native
+		note By hand, people type the numbers and booleans. From here on, every language gets its own types.
+	,
 		title YAML: the closest cousin
 		preview yaml
-		note YAML keeps the comment and drops the braces. But NO and 1.10 need quotes: YAML reads 1.10 as the number 1.1, and YAML 1.1 parsers read NO as false. dtab has one type, so nothing needs quotes.
+		note YAML keeps the comment and drops the braces. But 1.10 needs quotes or YAML reads the number 1.1, and NO needs them for YAML 1.1 parsers, still common, which read it as false.
 	,
 		title TOML: everything spelled out
 		preview toml
-		note TOML marks every type and quotes every string. server moves to a [server] table at the end, and the message needs escapes. TOML also forbids setting a key twice, so files do not stack.
+		note TOML quotes every string, moves server to a [server] table at the end, and escapes the message. It forbids setting a key twice, so two files that share keys cannot be stacked.
 	,
 		title dtab folds branches onto one line
 		preview yaml
 		zoom 1.5
 		tabs show
-		note A tab after a value moves on, so a whole branch fits on one line, no braces. YAML and TOML can inline too, with { } and [ ].
+		note A tab after a value moves on, so a branch fits on one line without braces. YAML and TOML can inline too, with { } and [ ].
 		dtab dtab
 			 web app settings
 			server	host 0.0.0.0	port 8080	debug false
@@ -558,36 +535,63 @@ appendix
 				Welcome!
 				Say "hi".
 	,
-		title Where dtab is worse
+		title The trade
 		preview json
+		scalars strings
 		tabs hide
 		split 1
-		zoom 1.8
-		note Fair is fair. The cost of few rules: the program does the typing, and whitespace matters.
-		dtab dtab
-			worse
-				, no numbers or booleans: the program converts 8080
-				, keys can't have spaces; JSON keys can
-				, tabs and trailing spaces are invisible, and they matter
-				, no empty list
-				, new: few tools, few people know it
-	,
-		title Where dtab is better
-		note What you get for it.
+		zoom 1.6
+		note Few rules, and what they cost. Each line is from the slides you just saw.
 		dtab dtab
 			better
-				, one type: nothing is guessed
-				, no quotes, no escapes
-				, comments are part of the syntax
-				, later lines win: files stack with cat
-				, a line can hold a whole branch
+				, the file never guesses a type: your program decides
+				, no quotes or escapes, ever
+				, files stack: later lines win
+			worse
+				, your program converts 8080 and false itself
+				, keys can't have spaces
+				, tabs and trailing spaces are invisible, and they matter
+				, no empty list
+				, few tools, and few people know it
+	,
+		section Combining files
+		title cat is a merge
+		split .5
+		json compact
+		note Later lines win and dictionaries merge, so two configs combine by concatenating them: cat defaults.dtab user.dtab. Lists append.
+		dtab dtab
+			 defaults.dtab
+			cube
+				color red
+				size 2
+			shopping
+				, eggs
+			 user.dtab
+			cube
+				color blue
+			shopping
+				, milk
+	,
+		title One catch: the last newline
+		note If defaults.dtab does not end with a newline, its last line swallows the next file's first line. Here eggs swallowed the comment: no error, just wrong data. Most editors end files with a newline.
+		dtab dtab
+			 defaults.dtab
+			cube
+				color red
+				size 2
+			shopping
+				, eggs user.dtab
+			cube
+				color blue
+			shopping
+				, milk
 	,
 		section Inside the parser
 		title A comma is a key with no name
-		note The parser gives each , a fresh key that nothing else can name (in JavaScript, a Symbol). At the end, a dictionary whose keys are all nameless becomes a list, in order.
-		split .5
+		json expanded
 		zoom 2
 		jsonzoom 1.6
+		note The parser gives each , a fresh key that nothing else can name (in JavaScript, a Symbol). At the end, a dictionary whose keys are all nameless becomes a list, in order.
 		dtab dtab
 			shopping
 				, eggs
@@ -595,7 +599,7 @@ appendix
 				, bread
 	,
 		title So lists append
-		note Every , is new, so a later block adds entries instead of replacing them. That is also why cat merges lists.
+		note Every , is new, so a later block adds entries instead of replacing them. That is why cat merges lists.
 		dtab dtab
 			shopping
 				, eggs
@@ -619,17 +623,18 @@ appendix
 				size 2
 				color red
 	,
-		title The whole parser, in dtab
-		note One pass, line by line. Deeper lines under a string become its text before any of this.
-		split .6
-		zoom 1.1
-		jsonzoom .9
+		title The parser loop, in dtab
+		split 1
+		zoom 1.4
+		note One pass over the lines. That is the whole parser.
 		dtab dtab
-			parse
-				, count the leading tabs
-				, close dictionaries at that depth or deeper
+			for_each_line
+				, under a string value? then it is that string's text
+				, close dictionaries at this depth or deeper
 				, split the rest at each run of tabs
-				, entry starting with a space: a comment, skip it
-				, key, space, value: write the string everywhere current
-				, key alone: step into it, creating it if needed
-				, finally: all-nameless dictionaries become lists
+				, starts with a space: a comment, skip it
+				, key, space, value: set the string in every current dictionary
+				, key alone: step into it
+				, named and nameless keys together: error
+			at_the_end
+				, all-nameless dictionaries become lists

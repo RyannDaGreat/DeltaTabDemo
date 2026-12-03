@@ -1,0 +1,59 @@
+PART 1. Slide by slide
+
+a01 (cat is a merge): Understood: later lines win, dictionaries merge, lists append. Confusing: the grey "defaults.dtab" and "user.dtab" labels sit inside the same pane as the data, so they look like content. The file boundary is never shown.
+
+a02 (One catch: the last newline): Understood: a missing final newline joins two lines into "eggscube". Confusing: the red error ("line 5") only appears because the next line happens to be a named key. A missing newline before a list item fails silently. The caption "the JSON shows the last version without an error" is unclear, since the dimmed JSON does not match either input file.
+
+a03 (One config, four languages): Understood: the same data as JSON. Confusing: the JSON pane quotes "8080" and "false". Idiomatic JSON writes 8080 and false bare, so this is an all-strings JSON, which makes the JSON look heavier than it needs to be.
+
+a04 (YAML: the closest cousin): Understood: YAML needs quotes on NO and "1.10" for type reasons. Confusing: the claim "YAML 1.1 parsers read NO as false" is version-specific, and the slide never says which YAML version the pane uses. The same pane leaves debug false bare, which shows YAML is typed.
+
+a05 (TOML: everything spelled out): Understood: every value is typed and quoted, and [server] moves to the end. Confusing: "files do not stack" is stated as a fact, but the slide shows only a key-twice rule. The reordering to [server] is not explained as a consequence of anything.
+
+a06 (dtab folds branches onto one line): Understood: a tab after a value starts the next sibling, so a branch fits on one line. Confusing: this is the feature that depends on tabs, which a07 calls invisible. The arrows make the tabs visible here, but only in the slide.
+
+a07 (Where dtab is worse): Understood: the costs of few rules. Confusing: "no empty list" has no example. "The program converts 8080" is the same problem as YAML's NO, moved into application code, and the slide does not say so.
+
+a08 (Where dtab is better): Understood: the advantages as listed. Confusing: "comments are part of the syntax" is a win only against JSON, because a04 shows YAML keeps comments too. "Files stack with cat" is only true with a final newline (a02). "No escapes" is not explained: how do you write a value with a tab or a leading space?
+
+a09 (A comma is a key with no name): Understood: a list is a dictionary with generated keys, converted at the end. Confusing: the title says "no name", but the key on the line is literally a comma. The Symbol parenthetical is hand-waving, and the slide does not say what "," alone on a line does.
+
+a10 (So lists append): Understood: a second block appends to the list. Confusing: nothing new beyond a09 and a01. It is a repeat.
+
+a11 (And mixing is an error): Understood: mixing "first bread" with list entries is refused at line 5. Confusing: the JSON pane shows the list from a10 with no sign of what happened to "first". The reader cannot tell whether JSON would drop it silently.
+
+a12 (A comma in a key: several targets): Understood: cube1,cube2 writes the children into both. Confusing: the notes say "everything after it on the line", but the example puts the children on separate indented lines. The slide also does not say what happens to a literal comma in a key, which dtab cannot write.
+
+a13 (The whole parser, in dtab): Understood: the parser as a short list of steps. Confusing: it is called "whole", but the notes name a step (deeper lines become text) that is not on the slide. The mixing error and the final-newline issue are also missing. The JSON pane repeats the same seven lines.
+
+PART 2. Quiz
+
+Q1. The slides say YAML would read 1.10 as the number 1.1 (quotes keep the trailing zero), and that YAML 1.1 reads NO as false (quotes keep the string). dtab has one type, so nothing needs quotes. Caveat: a04 does not name the YAML version, and YAML 1.2 does not read NO as false.
+
+Q2. TOML types every bare value. port = 8080 is an integer, so it is bare. version = "1.10" is quoted so it stays a string. A bare 1.10 would be a float. a05 does not state this reason; it is inferred from "TOML marks every type" and a04.
+
+Q3. From a07: a key with a space in it (JSON keys can have spaces, dtab keys cannot). Other JSON capabilities the slides do not mention but that a pedant would name: an empty list, and typed numbers and booleans in the file itself.
+
+Q4. The premise is overstated. TOML forbids setting a key twice (a05), so a duplicate key from the second file is an error. The bigger risk is that a [server] table at the end of file 1 would capture file 2's top-level keys, and no slide shows that. dtab's cat works because later lines win and lists append (a01, a10). TOML can be concatenated if the keys are disjoint and the table scope is safe. It is not impossible, but it is not safe either.
+
+Q5. Gains: one type to learn, no quotes or escapes, simpler parsing, and merging by cat. Losses: the file no longer says what a value is, so every consumer must convert types, and a typo like "8080 " or "NO" is decided by the consumer. Lists cannot be empty, and a key cannot hold a space or comma. The slides do not say which of these matter for a real config, and that is the question the talk should answer.
+
+PART 3.
+
+Fair? Pushback:
+- a03 quotes all values in the JSON. That is not how JSON is written, so the comparison is tilted.
+- a04 relies on YAML 1.1 behavior without naming the version.
+- a05 says "files do not stack" as a flat rule, but concatenation works or fails depending on keys and table scope.
+- a08's "better" list is compared only against JSON (comments, escapes), and "files stack" is untrue without a final newline.
+- No slide shows how to write a value that contains a tab, a leading space, or a comma. Without that, "no escapes" is a claim without its cost.
+
+Does the order tell a story? Mostly yes: merge, caveat, comparison, verdict, mechanics. Changes:
+- Cut a10. It repeats a09 with the cat point already made in a01. Merge a09 and a10 into one slide with two steps.
+- Move a06 next to a04 and a05, because it is the one-line form that the braces comparison depends on. Or cut it and keep the tab-invisibility point in a07.
+- Add one slide on the silent failures: a02's missing newline, a07's 8080 typed by the program, and the invisible tab. The talk currently names them in three places and never puts them together.
+- Rewrite a13 as a complete list (add the deeper-lines-become-text step and the mixing error), or cut it. As it stands it is labeled "whole" and is not.
+
+Most convincing: a11. It is concrete, it has a line number, and it shows a real semantic choice that JSON does not make. a01 is a close second because it is the clearest demo.
+Least convincing: a08. Its claims are unsupported, and one of them (comments) is contradicted by a04.
+
+Too wordy: a13 (seven bullets, each a sentence) and a04 (the caption makes three separate claims: comments, NO, and 1.10). Shorten both.

@@ -1,0 +1,56 @@
+PART 1. Slide by slide
+
+1. a01 (cat is a merge): Two files, later keys win, lists append, and `cat` does the merge. Confusing: the file names are grey headers inside one pane, and the JSON shows only the merged result, so the merge itself is never shown.
+2. a02 (last newline): The files fuse when the first lacks a final newline. Confusing: the red error points to line 5, but the cause is line 4 (`eggscube`). The error is the list-versus-named-key error from a11, not a newline error. The JSON pane shows the good a01 output, not the broken file, and no file boundary is drawn.
+3. a03 (one config, four languages): Clear. Confusing: the title says four languages, but only dtab and JSON appear. JSON quotes `"8080"` and `"false"`, which the deck later relies on, but the slide never says so.
+4. a04 (YAML): The quotes on NO and 1.10 are visible, but the reason is only in the footer. Confusing: `port 8080` and `debug false` stay unquoted, so YAML will parse them as a number and a boolean. The "same data" claim breaks on this slide.
+5. a05 (TOML): The `[server]` move is clear. Confusing: "TOML forbids setting a key twice, so files do not stack" has no example on the slide, and the footer packs three claims into one line.
+6. a06 (folding): The arrows show the tab rule. Confusing: the arrows look like spacing. The footer says YAML and TOML inline with `{ }` and `[ ]`, but only `[ ]` appears.
+7. a07 (where dtab is worse): Short and honest. Confusing: "no empty list" appears nowhere else, and "few people know it" is adoption, not language design.
+8. a08 (where dtab is better): Clear wording, but each bullet repeats a01, a04, a05 or a06. "Comments are part of the syntax" is never shown.
+9. a09 (a comma is a key with no name): Clear. Confusing: "in JavaScript, a Symbol" is in the footer only, and the slide never shows a Symbol.
+10. a10 (so lists append): Clear. The JSON pane is identical to a09, and nothing marks what changed in the dtab pane.
+11. a11 (and mixing is an error): The point is strong: dtab refuses what JSON silently drops. Confusing: the JSON pane is dimmed, so "first bread" is just missing. The caption "shows the last version without an error" does not say what was lost.
+12. a12 (a comma in a key): The most self-evident slide: input on the left, two matching outputs on the right. Confusing only against a09: a leading comma makes a list entry, and a comma inside a key makes several targets. The slide does not contrast them.
+13. a13 (the whole parser): A good closing summary. Confusing: the JSON pane copies the dtab text, the layout shifts width, "everywhere current" depends on a12 and is unexplained, and the last rule (deeper lines under a string become its text) is the most important exception and sits in the footer.
+
+PART 2. Quiz
+
+Q1. The slides show the quotes but not the reason. The a04 footer gives it: YAML reads `1.10` as the number 1.1, and YAML 1.1 parsers read `NO` as false. The quotes keep both as strings.
+
+Q2. TOML marks every type. Bare `8080` is a number, and `"1.10"` is quoted so it stays a string. The slide does not say what a bare `1.10` would become.
+
+Q3. Keys with spaces. Slide 7 says "keys can't have spaces; JSON keys can." Slide 7 also lists "no empty list," which JSON can express.
+
+Q4. Slide 5 says TOML forbids setting a key twice, so two files that share a key become invalid when concatenated. dtab keeps the later line (slides 1 and 8). Caveat: slide 5 asserts this and shows no example.
+
+Q5. dtab gains one type, so nothing is guessed, and no quotes or escapes (slides 3, 4, 8). It loses numbers and booleans as types, keys with spaces, and empty lists. Tabs and trailing spaces become invisible and matter, and the program does all the typing (slide 7).
+
+PART 3
+
+Is the comparison fair? Partly. Push back here:
+- The "same data" claim fails on types. JSON (slide 3) holds strings. YAML (slide 4) and TOML (slide 5) hold a number and a boolean. That difference is the argument, but the slides call the data the same. Show the parsed types in each language, or say they differ.
+- The YAML 1.1 behavior and the TOML duplicate-key rule are asserted, not shown. A listener who knows YAML will ask which version. Put the version on the slide, add the example, or drop the claim.
+- The folding claim about `{ }` is unshown (slide 6).
+- Slide 7 helps your case because it concedes costs. Slide 8 only asserts benefits.
+
+Does the order tell a story? Partly. The deck opens on the payoff (cat merge) with no setup, and the one-config slide that sets up the comparison comes third. Suggested order:
+- Start with a03, then a04, a05 and a06 (the comparison and folding).
+- Then a07 and a08 (worse, better).
+- Then a01 and a02 (merging and its gotcha).
+- Then a09 through a12 (commas and lists).
+- End with a13.
+
+What to move, cut or add:
+- Cut a08. Its points already appear on earlier slides; fold any new ones into a07.
+- Merge a09 and a10 into one slide with two steps. The JSON on a10 repeats a09.
+- Cut the right pane of a13. It is a copy of the dtab text.
+- Fix a02. Draw the file boundary, and point the error at the line that causes it, or explain the cascade.
+- Add a slide showing the parsed types of each format side by side. This backs the central claim.
+- Add the TOML duplicate-key error (for Q4) as an example.
+
+Most convincing: a12. The input and two outputs match, and nothing needs explaining. Runner-up: a11, the strongest argument, but the dimmed JSON pane undercuts it.
+
+Least convincing: a08. It lists assertions with no evidence.
+
+Too wordy: a13 (seven lines of description, plus a duplicate JSON pane). Also a05's footer, which carries three claims at once.

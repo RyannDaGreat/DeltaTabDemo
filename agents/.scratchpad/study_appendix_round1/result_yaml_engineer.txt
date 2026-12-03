@@ -1,0 +1,35 @@
+PART 1. Slide by slide
+
+- a01 (cat is a merge): Two files, `shopping , eggs` and `shopping , milk`, become one list in the JSON. The JSON is fine. Nothing confusing.
+- a02 (the last newline): The title and notes describe a missing newline between two files, but the slide shows one file, and the red error is about mixing list entries with named keys (line 5), which is a different lesson. The visual does not match its title. Fix or cut.
+- a03 (one config): The JSON quotes `"8080"` and `"false"`. Real JSON would not quote them. This is dtab's all-strings model written into JSON, so JSON looks worse than it is. Says "four languages" but shows only JSON.
+- a04 (YAML): This is the clearest slide. `port: 8080` and `debug: false` are unquoted, so YAML types them, while `"NO"` and `"1.10"` are quoted. The reason (YAML 1.1 reads them as a boolean and a float) is only in the presenter line, not on the slide.
+- a05 (TOML): Clear layout: `[server]` moved to the end, escapes in `motd`. "TOML marks every type" is slightly off, since the ints and bools are unquoted and typed by syntax. "TOML forbids setting a key twice" is in the notes only, not on the slide.
+- a06 (folding): The arrows are the only sign of the tab rule, and they are easy to miss. The notes say YAML and TOML inline with `{ }` and `[ ]`, but the slide shows only `[ ]`.
+- a07 (worse): Honest list with no examples. "Keys can't have spaces" and "no empty list" need a demo or a sentence each.
+- a08 (better): Five claims, no demos, and the notes say only "What you get for it." It also praises comments as syntax while a07 says leading whitespace is invisible. Those two slides contradict each other.
+- a09 (comma is a nameless key): The slide shows the result (an array) and says "key with no name." The mechanism is only in the notes.
+- a10 (lists append): Repeats a01. Cut it or merge it into a01.
+- a11 (mixing is an error): Clear. The greyed-out JSON "showing the last version" is confusing, because it is not the dtab result.
+- a12 (comma in a key): `cube1,cubes2` as a key is a rule that was not in the main talk. The slide demonstrates it but does not say it is new.
+- a13 (whole parser): The densest slide, and the JSON pane repeats the same text. The most important caveat, that deeper lines under a string become its text, sits in the status bar.
+
+PART 2. Quiz
+
+Q1. Because dtab has one type, `NO` and `1.10` are plain strings there. In YAML they would be read as typed values (a boolean and a float). The quotes keep them strings. The slide shows the quotes; the reason is in the a04 presenter line.
+
+Q2. TOML types by syntax. `8080` unquoted is an integer. `"1.10"` quoted is a string. Unquoted `1.10` would be a float, so the quotes keep the value as written.
+
+Q3. From a07: JSON keys can have spaces, and dtab keys cannot. (JSON can also write an empty list, which a07 says dtab cannot.)
+
+Q4. From a05: TOML forbids setting a key twice, so a second file that repeats a key is an error instead of an override. Inference, not on a slide: a TOML `[table]` header in the second file would also capture the keys after it, so concatenation breaks in another way too. dtab's later lines win, so `cat` is a merge.
+
+Q5. Gains: one type, nothing guessed, no quotes or escapes, comments as syntax, files stack with `cat`, one line can hold a branch. Loses: the program must convert numbers and booleans (a07 says "the program does the typing"), keys with spaces, the empty list, and tooling (a07: "few tools, few people know it"). Whitespace also becomes meaningful and invisible.
+
+PART 3
+
+- Fairness: The JSON in a03 is rigged, because it quotes numbers and booleans. The strongest pushback is on TOML and YAML: concatenating files is not what they are for. Both have merge tools and anchors, and the slides never mention them. "Nothing is guessed" (a08) is also overstated, since a07 concedes the program does the typing.
+- Story: The arc is good: payoff (a01), comparison (a03 to a06), verdict (a07, a08), list internals (a09 to a11), parser (a13). Fix the order: a02 belongs after the file-merge material, and a10 is a repeat. Add one slide that shows a worse case with a real example (a07 needs one). Consider adding one slide that shows a real typing error caused by dtab's strings, so a07 is not just assertions.
+- Most convincing: a04. Same data, side by side, and the exact pitfall it claims to avoid is on screen.
+- Least convincing: a08. Five assertions with no demo. a02 is worse because its visual contradicts its title.
+- Too wordy: a13. Cut the JSON pane (it repeats the text) and move the string caveat up onto the slide.

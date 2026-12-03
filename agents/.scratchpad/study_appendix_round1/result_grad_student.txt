@@ -1,0 +1,37 @@
+PART 1. Slide by slide
+
+a01 (cat is a merge): The later user.dtab overrides color to blue, keeps size 2, and appends milk to shopping. The "cat defaults.dtab user.dtab" command appears only in the footer, so the slide itself doesn't show the merge step.
+a02 (One catch: the last newline): The eggs/cube join is clear. The red error box is about line 5 (a named key under a list), which is a different rule from the title. The reader will think the error is the newline problem.
+a03 (One config, four languages): Clear. The JSON pane shows that 8080 and false become strings. The footer's point about JSON having no comments is easy to miss.
+a04 (YAML: the closest cousin): The dtab and YAML panes line up well. Why NO and 1.10 are quoted is only in the footer. The "YAML 1.1" claim is asserted, not shown. The "|-" marker has no explanation.
+a05 (TOML: everything spelled out): Clear on quotes and the [server] table moving down. "TOML forbids setting a key twice, so files do not stack" is only in the footer, and the slide doesn't show what would happen.
+a06 (dtab folds branches onto one line): The idea is clear. The → glyphs are tabs, and the slide never says so. The YAML pane is the same as a04, so the right side makes no new point.
+a07 (Where dtab is worse): Clear and honest. "No empty list" is listed without an example of what you'd write or what breaks.
+a08 (Where dtab is better): Clear, but thin. "What you get for it." says nothing. "One type: nothing is guessed" sits next to a07's "the program converts 8080" without a bridge.
+a09 (A comma is a key with no name): Clear. The "Symbol" reference in the footer is an outside-the-slide analogy, and the reader can't check it here.
+a10 (So lists append): The strongest slide. Two different dtab blocks give the identical JSON, which shows the append rule without words.
+a11 (And mixing is an error): Clear. The error box is on line 5 ("first bread"), which is correct. The greyed-out JSON with "the JSON shows the last version" is confusing, because the reader can't tell what the JSON would be.
+a12 (A comma in a key: several targets): Clear. The footer says "everything after it on the line lands in all of them," but the example puts the properties on indented lines below the key, not on the line.
+a13 (The whole parser, in dtab): Dense. The seven rules are written as a list, then repeated almost word for word in the JSON pane. The "deeper lines become text" rule is only in the footer.
+
+PART 2. Quiz
+
+Q1. In YAML, NO and 1.10 are quoted so they stay strings. Per the a04 footer, YAML would read 1.10 as the number 1.1, and YAML 1.1 parsers read NO as false. dtab has one type, so it writes them bare. The only source for this is the footer, not the slide body.
+
+Q2. TOML marks types: quotes mean string, and no quotes means a non-string type. So 8080 is a number and "1.10" stays a string. The a05 footer says "TOML marks every type and quotes every string," which is the rule I'm using.
+
+Q3. JSON can express keys with spaces. The a07 slide says "keys can't have spaces; JSON keys can." JSON also has numbers and booleans, and an empty list, which a07 lists as dtab gaps.
+
+Q4. The a05 footer says TOML "forbids setting a key twice, so files do not stack." dtab says "later lines win," and a08 says "files stack with cat." The slides don't say what happens to the [server] table when files are joined, so I can't answer that part from the slides.
+
+Q5. dtab gains one type (nothing guessed), no quotes or escapes, comments as syntax, later lines win so files stack, and one-line branches (a08). It loses typed numbers and booleans (the program does the converting, a07), keys with spaces, empty lists, and visible whitespace, since tabs and trailing spaces "matter" but are invisible (a07). It also has few tools and few users (a07).
+
+PART 3.
+
+Is the comparison fair? Partly. All four panes use the same small config, which is clean for dtab. The one example avoids the hard cases for dtab: there's no typed value that the program must convert and no key with spaces. a07 admits the 8080 case, but no slide shows what a dtab program does with it. I'd push back here. Show a typed value end to end, and show a YAML or TOML error next to the dtab result.
+
+Does the order tell a story? Roughly: merge (a01), catch (a02), comparison (a03 to a06), costs and benefits (a07, a08), then the list rules (a09 to a12), then the parser (a13). The sequence works. Two changes: move a02 next to a01 with the newline rule as its own slide, and split the error box out of it. Move a13 to the end of the list section, or cut it. It repeats a09 to a12 in dense text. Consider adding a slide between a06 and a07 that shows a typed value end to end, since that is the honest cost.
+
+Most convincing: a10. Two dtab inputs, one JSON output, no text needed. The least convincing: a08. It is a list of claims with no evidence, and "one type: nothing is guessed" conflicts with a07 unless someone explains the difference.
+
+Too wordy: a13 (the dense rule list and the repeated JSON pane). The footer of a04 is also long for a caption, and it carries the only explanation of the NO and 1.10 quoting, which should be on the slide.
