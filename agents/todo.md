@@ -39,3 +39,4 @@
 - [x] Top bar left: View all slides / Enter playground buttons (user #56)
 - [x] Edit slides permanently: save links a file that autosaves, open loads one (user #57)
 - [x] Slide: dtab has four special characters vs JSON and YAML (user #58)
+- [x] Special characters slide moved into the motivation, slide 3 (user #59)
