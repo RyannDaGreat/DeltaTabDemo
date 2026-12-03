@@ -15,12 +15,13 @@
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",
     "@fontsource/commit-mono": "^5.3.0",
+    "@iconify-icons/mdi": "^2.0.0",
+    "@iconify/svelte": "^5.2.4",
     "deltatab": "^0.5.8",
     "deltatab-tools": "github:RyannDaGreat/dtab",
     "diff": "^9.0.0",
     "shiki": "^4.6.0",
     "shiki-magic-move": "^1.3.2",
-    "simple-icons": "^16.39.0",
     "smol-toml": "^1.9.1",
     "three": "^0.187.0"
   }

@@ -2,6 +2,8 @@
   Slideshow: dtab top left, optional 3D scene bottom left, JSON on the right at full height (it is the tallest).
   Keys: → / Space / PageDown next, ← / PageUp back, Home / End, n notes, e open in playground, f fullscreen,
   Escape: overview of all slides by section.
+  Hovering the top bar shows controls (ViewControls, shared with the playground): previous / next slide, show cube,
+  show spaces, show tabs, GitHub. A ticked box overrides the deck from then on; show cube acts like dragging the split.
   The slide number lives in the URL hash (#/3, or #/a2 for the appendix), so a reload (or a deck hot-reload) stays on the slide.
   Arrows stay within the current part (main talk or appendix); the overview (Escape) switches between them.
 -->
@@ -16,13 +18,19 @@
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
   import Panels from "./Panels.svelte";
   import Overview from "./Overview.svelte";
-  import GithubLink from "./GithubLink.svelte";
+  import ViewControls from "./ViewControls.svelte";
+  import Icon from "@iconify/svelte";
+  import previousIcon from "@iconify-icons/mdi/arrow-left-circle-outline";
+  import nextIcon from "@iconify-icons/mdi/arrow-right-circle-outline";
 
   let { onplay } = $props();
 
   const TRANSITION_MS = 500; // every animated change, for now
   const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
   const COMPACT_JSON_WIDTH = 48; // columns a one-line container may use in compact JSON
+  const SCENE_SPLIT = 0.5; // scene boundary for show cube when the slide hides the scene
+  const SCENE_HIDDEN = 1; // lsplit that hides the scene
+  const SCENE_SHOWN_BELOW = 0.999; // as Panels decides it
 
   const slides = parseDeck(deckText);
   /** Query (reads location.hash). Deck index named by the hash: #/3 is main slide 3, #/a2 appendix slide 2. */
@@ -48,6 +56,10 @@
   }
   let lastGood = $state(lastGoodAt(indexFromHash())); // last error-free parse; error slides keep it
   let showNotes = $state(true);
+  let tabsOverride = $state(null); // the top bar's show tabs checkbox; null = follow each slide's tabs setting
+  let spacesOverride = $state(null); // same for show spaces
+  let showTabs = $derived(tabsOverride ?? slide.settings.tabs === "show");
+  let showSpaces = $derived(spacesOverride ?? slide.settings.spaces === "show");
   let mode = $state("edit"); // how the dtab pane animates the current step
   let overviewOpen = $state(false);
   let origin = $state("50% 50%"); // the deck recedes toward / returns from this point (the picked card)
@@ -77,6 +89,13 @@
   }
   let splitL = $state([slides[indexFromHash()].settings.split]);
   let splitS = $state([slides[indexFromHash()].settings.lsplit]);
+  let sceneShown = $derived(splitS[0] < SCENE_SHOWN_BELOW);
+
+  /** Command (tweens splitS). Shows the scene pane (at the slide's boundary if it has one) or hides it. */
+  function toggleScene(show) {
+    const shown = slide.settings.lsplit < SCENE_HIDDEN ? slide.settings.lsplit : SCENE_SPLIT;
+    tween(splitS[0], show ? shown : SCENE_HIDDEN, TRANSITION_MS, (v) => (splitS = [v]));
+  }
 
 
   $effect(() => {
@@ -148,7 +167,14 @@
     {#key slide.title}
       <h1 in:fade={{ duration: TRANSITION_MS, delay: TRANSITION_MS / 2 }} out:fade={{ duration: TRANSITION_MS / 2 }}>{slide.title}</h1>
     {/key}
-    <span class="corner"><GithubLink /></span>
+    <span class="corner">
+      <ViewControls cube={sceneShown} spaces={showSpaces} tabs={showTabs} oncube={toggleScene} onspaces={(v) => (spacesOverride = v)} ontabs={(v) => (tabsOverride = v)}>
+        {#snippet before()}
+          <button title="Previous slide (←)" aria-label="Previous slide" onclick={() => go(index - 1)}><Icon icon={previousIcon} /></button>
+          <button title="Next slide (→)" aria-label="Next slide" onclick={() => go(index + 1)}><Icon icon={nextIcon} /></button>
+        {/snippet}
+      </ViewControls>
+    </span>
   </header>
 
   <main>
@@ -159,8 +185,8 @@
           {mode}
           cursor={slide.settings.cursor === "on"}
           zoom={slide.settings.zoom}
-          showTabs={slide.settings.tabs === "show"}
-          showSpaces={slide.settings.spaces === "show"}
+          {showTabs}
+          {showSpaces}
           durationMs={TRANSITION_MS}
           onsettle={onDtabSettle}
           {meaning}
