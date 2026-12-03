@@ -21,7 +21,7 @@
 
   const TRANSITION_MS = 500; // every animated change, for now
   const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
-  const COMPACT_JSON_WIDTH = 44; // columns a one-line container may use in compact JSON
+  const COMPACT_JSON_WIDTH = 48; // columns a one-line container may use in compact JSON
 
   const slides = parseDeck(deckText);
   /** Query (reads location.hash). Deck index named by the hash: #/3 is main slide 3, #/a2 appendix slide 2. */

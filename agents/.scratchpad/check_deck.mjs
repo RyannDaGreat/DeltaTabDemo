@@ -25,7 +25,7 @@ slides.forEach((s, i) => {
   if (need > have) console.log(`TOO WIDE slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
 });
 import { prettyJson } from "../../src/prettyjson.js";
-const COMPACT_JSON_WIDTH = 44; // same value as in Slideshow.svelte
+const COMPACT_JSON_WIDTH = 48; // same value as in Slideshow.svelte
 let lastData = {};
 slides.forEach((s, i) => {
   const r = parseResult(s.dtab);
@@ -41,4 +41,13 @@ slides.forEach((s, i) => {
   const need = textExtent(s.dtab, 4).lines * CODE_PX * LINE_EM * s.settings.zoom + PAD_V_PX;
   const have = MAIN_H * s.settings.lsplit;
   if (need > have) console.log(`TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${Math.round(have)}px`);
+});
+// JSON height check: does the JSON fit its full-height pane without scrolling? (Same JSON as the width check.)
+lastData = {};
+slides.forEach((s, i) => {
+  const r = parseResult(s.dtab);
+  if (!r.error) lastData = r.data;
+  const json = prettyJson(lastData, s.settings.json === "compact" ? COMPACT_JSON_WIDTH : 0);
+  const need = textExtent(json, 4).lines * CODE_PX * LINE_EM * s.settings.jsonzoom + PAD_V_PX;
+  if (need > MAIN_H) console.log(`JSON TOO TALL slide ${i + 1} (${s.title}): needs ${Math.round(need)}px, pane ${MAIN_H}px`);
 });
