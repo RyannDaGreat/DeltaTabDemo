@@ -1,0 +1,143 @@
+PART 1
+
+01 | boredom 2 | confusion 1 | follows yes | Good hook. "Read every character" is a claim I will hold you to.
+02 | boredom 2 | confusion 2 | follows yes | "NO becomes false" is a YAML 1.1 problem. YAML 1.2 core schema reads it as a string, so you are arguing with an old spec. "Braces and quotes" is not a reason.
+03 | boredom 2 | confusion 2 | follows yes | Clear rule. The value ends at a tab, so a tab is a token terminator. You state it, which I appreciate.
+04 | boredom 3 | confusion 1 | follows yes | "This is for simplicity" is not a justification. Every consumer now has to parse numbers and booleans. Say that out loud.
+05 | boredom 2 | confusion 3 | follows yes | Leading and trailing spaces are data and invisible in most editors. I had to count the dots on `pad` to be sure. "No escape syntax" is asserted, not defended.
+06 | boredom 3 | confusion 1 | follows yes | Charset is stated, but not case sensitivity, Unicode, whether a key can start with a digit, or whether `/` is a path separator. Every config spec answers these.
+07 | boredom 2 | confusion 2 | follows yes | `person` and `person ` differ by one invisible character: `{}` versus `""`. In a language made of whitespace, that is a sharp edge.
+08 | boredom 2 | confusion 2 | follows yes | "The last key above it" carries the whole nesting rule. What happens on a jump of two levels? Not stated.
+09 | boredom 3 | confusion 1 | follows yes | Same rule, one more level. "Strings at the leaves" needs a definition of leaf.
+10 | boredom 3 | confusion 2 | follows yes | The merge is shown before it is named. "Delta" is a weak name for a merge within one file.
+11 | boredom 2 | confusion 2 | follows yes | A later string silently replaces an earlier one. Slide 12 says errors are loud. Duplicate keys are silent. Which is it?
+12 | boredom 2 | confusion 3 | follows yes | First real error, and a clear message. The grey JSON claims "the last version without an error" but shows `age 25`, which matches no version of this file. Define "last good."
+13 | boredom 4 | confusion 1 | follows yes | Slide 8 again with one entry. I checked my phone here. Cut it.
+14 | boredom 3 | confusion 3 | follows yes | Same character, now a tab means "step inside." Two slides ago it meant indentation. One character with two jobs, and you have not said so.
+15 | boredom 3 | confusion 4 | follows no | Slide 14 said each tab steps deeper. Now a tab after a value means something else. I had to go back. Context-sensitive tabs belong in the rules up front.
+16 | boredom 3 | confusion 4 | follows yes | This reads like a token-stream puzzle. A state machine could parse it. By eye I counted the tabs twice.
+17 | boredom 2 | confusion 2 | follows yes | Repeated paths merge, stated as a rule. "You trade width for height" is a slogan.
+18 | boredom 2 | confusion 3 | follows yes | Comma fan-out, foreshadowed on slide 6. Fine. Does it work mid-path or only at the end? Slide 38 answers half.
+19 | boredom 2 | confusion 3 | follows yes | A list is a dictionary whose children are all comma entries, so list-ness is inferred from the children. Slide 2 mocked YAML for guessing. This is inference too.
+20 | boredom 2 | confusion 2 | follows yes | Good error: line number, clear message. But "dtab won't guess" is contradicted by slide 19, where the container type is decided by its contents.
+21 | boredom 3 | confusion 1 | follows yes | Setup slide with no content. I checked my phone here.
+22 | boredom 2 | confusion 3 | follows yes | A space turns a line off. Clear, but the mechanism is used here before slide 26 explains it.
+23 | boredom 2 | confusion 3 | follows yes | The most dangerous rule in the talk. Comment out a parent and its children silently move up. No error, changed data. "Careful" in the subtitle is a warning, not a spec.
+24 | boredom 3 | confusion 2 | follows yes | Block comments are per-line spaces. The format has no block comment. Cmd+/ is an editor feature, not a language feature.
+25 | boredom 3 | confusion 2 | follows yes | Same mechanism as 24 with prose. Fold it in. I zoned out for a second here.
+26 | boredom 3 | confusion 3 | follows no | You explain why commenting works after four slides that depend on it. Move this before 22.
+27 | boredom 3 | confusion 3 | follows yes | Comments end at line end and can follow a tab after a value. Does a comma inside a comment ever matter? Answer it on the slide.
+28 | boredom 2 | confusion 2 | follows yes | Good pivot. "Your program decides what the strings mean" is the most honest sentence in the talk. It also means the format has no semantics of its own.
+29 | boredom 3 | confusion 1 | follows yes | CSS color names. What happens with `notacolor`? Your error story stops at the parser boundary.
+30 | boredom 3 | confusion 2 | follows yes | The app accepts `.5` as a number. That is the app's grammar, not dtab's. The same file can mean different things in different apps.
+31 | boredom 3 | confusion 1 | follows yes | Degrees "because this app says so." Units are an undocumented contract with the consumer. Fine, but say so.
+32 | boredom 3 | confusion 2 | follows yes | "Code in a config runs only if the app chooses to" is an eval on a string. Show me what happens with an untrusted file. The slide does not say.
+33 | boredom 3 | confusion 4 | follows yes | Block strings, motivated by 32. But "any text at all fits in a value" overreaches. Empty lines, trailing newlines, and the base indent are not shown. A deeper line under a plain string becomes its text here, but under a commented key it goes to the parent on 23. Two rules for one indent.
+34 | boredom 3 | confusion 2 | follows yes | The tag is stripped, so `click txt` has a value that gets thrown away. What if the line has a value and a block too? A tag that vanishes is a second kind of comment.
+35 | boredom 3 | confusion 2 | follows yes | The JSON keeps a tab from the extra indent, so indentation past the base is data. Which line sets the base? Unstated.
+36 | boredom 4 | confusion 1 | follows yes | Four lines, same content as 37 without the spaces. I checked my phone here. Cut one of 36 or 37.
+37 | boredom 3 | confusion 3 | follows yes | "Stylistically I like it like this," and the JSON now has `" .7"` and `" 1"`. You showed that alignment is data, then recommended alignment. The app trims it; the file still carries it.
+38 | boredom 3 | confusion 3 | follows yes | Commas fan out, but the JSON is cut off and cube4 is not visible. Show what the reader needs to check.
+39 | boredom 3 | confusion 3 | follows yes | Same result as 38 in a shorter form. Put them side by side, not on two slides.
+40 | boredom 2 | confusion 2 | follows yes | Says "every character explained," but `background sky` never is. This slide re-shows; it does not explain.
+41 | boredom 2 | confusion 2 | follows yes | The cheat sheet is the best slide here. It is still not a grammar: no blank-line rule, no duplicate-list-key rule, and "that is all of it" is not a guarantee.
+42 | boredom 3 | confusion 2 | follows yes | Three names: dtab, DeltaTab, deltatab. Which is canonical? No spec link.
+43 | boredom 2 | confusion 1 | follows yes | Fine close. Editable slides are a nice touch.
+
+PART 2
+
+I answered all 15 questions in the quiz body. The heading said Q1..Q7, but the quiz lists Q1 through Q15.
+
+Q1.
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+Q2. {"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+Q3. Line 2 tries to turn `name`, which already holds the string "Bob", into a dictionary, and dtab refuses to change a string into a container.
+
+Q4. {"x": {}}. The tab after `x` steps inside it. The rest of the line starts with a space, so its key is empty, which makes it a comment. The "hello" is silently dropped, and that contradicts "errors are loud."
+
+Q5.
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+Q6.
+```
+db→user→name admin
+```
+
+Q7. String.
+
+Q8.
+```
+cube
+→color red
+→·size 2
+```
+
+Q9. {"cube": {"color": "red", "x": "1"}}. This follows slide 23. But slide 33 says a deeper line under a plain string becomes its text, and `color red` is a plain string. The talk's own rules disagree here, and I want the author to settle it.
+
+Q10. " 1", a string with one leading space. The first space is the separator and the second is data.
+
+Q11.
+```
+note·
+```
+
+Q12.
+```
+pad····hi
+```
+Four spaces: one separator and three data. Slide 5's three-dot `pad` gives two data spaces, so the count matters.
+
+Q13.
+```
+msg·say·"hi"·and·\n·stay···
+```
+The value ends in three spaces.
+
+Q14.
+```
+msg txt
+→a→b
+```
+The first → is the block indent and is stripped. The second → is a real TAB in the value, giving "a<TAB>b". The talk never shows this. I inferred it from slide 33, "it is also how a value holds a tab." A one-line value cannot hold a tab.
+
+Q15. No. A backslash is a plain character, so `\n` is two characters. Newlines and tabs come only from block strings, not from escapes.
+
+PART 3
+
+Three questions the talk left open:
+1. Where is the grammar? Give me a BNF or a conformance suite. Blank lines, CRLF, encoding, and the base indent of a block are all unstated.
+2. Does the parser stop at the first error, or skip and continue? The grey "last version" JSON does not say.
+3. What does "code in a config" mean for security? The `click` string is eval'd by the app. What happens with an untrusted file?
+
+Lost or bored: 13, 21, 25, and 36 (I checked my phone). I lost the thread at 15, 16, and 26 (tab rules and comments), and again at 33 to 35 (blocks).
+
+Out of order:
+- 26 explains a mechanism that 22 to 25 already use. Move it before 22.
+- 10 shows the merge before 11 names it. Put 10 after 11.
+- 14 and 15 change what a tab means. State the rule before the horizontal examples.
+
+Proposed order: 1 to 9, 11, 10, 17, 12, 13, 14, 15, 16, then comments (26, 22, 23, 24, 27), then commas (18, 38, 39), then lists (19, 20), then blocks (33, 34, 35), then the app (28 to 32, 37), then 40 to 43.
+
+Cut: 13 (repeats 8), 21 (empty setup), 36 (repeats 37), 25 (fold into 24), 39 (merge into 38), 40 (repeats 41).
+
+Missing:
+- A grammar, and a list of blank-line rules.
+- Error recovery: does it stop or continue?
+- Duplicate keys: silent overwrite or error?
+- Lists: if a second `shopping` block adds commas, does it append or replace? Slide 19 does not say.
+- Semantic errors in the app, such as an unknown color.
+
+Would I try it? Not for config I would ship to a team. A tab that is both indent and step, invisible trailing spaces, and a comment that silently reparents its children would bite people. For a personal scene file that I read line by line, yes.

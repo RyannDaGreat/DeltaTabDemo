@@ -1,0 +1,148 @@
+**PART 1**
+
+01 | 2 | 1 | yes | Cubes on slide one. Okay, I'm in. The hook is "read every character," which isn't a reason to care yet.
+02 | 3 | 1 | yes | JSON vs YAML vs dtab. Fine, but I'm still waiting for why I should use it.
+03 | 3 | 2 | yes | Key, space, value. Clear. The "value runs to the next tab" rule is the one I'd forget.
+04 | 3 | 2 | yes | Everything is a string. Fine, but "admin true" becoming a string bugs me, and "for simplicity" isn't a reason.
+05 | 4 | 3 | yes | Dense. Dot-counting for spaces is annoying. "No escape syntax" is useful. Almost checked my phone.
+06 | 4 | 1 | yes | Keys. Two lines. Obvious. `file.json` as a key is a fun trick, but I zoned out.
+07 | 3 | 2 | yes | Bare key = `{}`. The empty-string rule is buried in the footer. Which one is it?
+08 | 3 | 2 | yes | Tabs go inside. This is the actual point of the language, and the slide says it cleanly.
+09 | 4 | 2 | yes | Nesting. Same rule as 08, one more level. Repetitive.
+10 | 3 | 3 | yes | "Delta" finally explained. Merging is useful. The `pet cat` example is a bit fiddly.
+11 | 4 | 2 | yes | Later lines win. Short. Feels like a footnote to 10.
+12 | 3 | 3 | yes | The error box is nice. I'd want one real case where I'd want to replace a string with a dict.
+13 | 4 | 1 | yes | Vertical. Same as 08 with one line. Trivial. Zoned out a bit.
+14 | 4 | 3 | yes | Horizontal. Now the same tab is a "step," and I don't see why I'd want one line.
+15 | 4 | 4 | no | The same tab now means "move on" instead of "step inside." The flip is abrupt. State the rule before the example.
+16 | 3 | 4 | yes | Both rules on one line. I had to reread `x 3→y 2→z 4` three times. The footer saved me.
+17 | 3 | 2 | yes | Repeated paths merge. "Trade width for height" is a good line.
+18 | 3 | 2 | yes | `bob,billy`. Clear once I see the output. The comma shows up cold, but 06 promised it.
+19 | 2 | 2 | yes | Lists. First useful thing. I would actually use this.
+20 | 3 | 3 | yes | Error for mixing lists and named keys. Makes sense. "dtab won't guess" is a good line.
+21 | 3 | 2 | yes | Comments, with a cube. Okay. I'm curious how the cube gets turned off.
+22 | 2 | 2 | yes | Space turns a line off. Grey text. Clear, and practical.
+23 | 3 | 4 | yes | The trap: `x` and `y` stay on and land in `cube`. Good slide, but the explanation is only in the footer.
+24 | 3 | 2 | yes | Block comment, line by line. Cmd+/ is a useful tip. Grey text everywhere is tiring.
+25 | 3 | 2 | yes | Notes. Same trick as 22. I'd have guessed it.
+26 | 3 | 3 | yes | Empty key is a comment. This is the "aha" slide. The JSON is just `{}`, so it's not much to look at.
+27 | 4 | 3 | yes | Comments mid-line. Five slides on comments now. I'm done with comments.
+28 | 2 | 2 | no | Finally a 3D cube. This should have come earlier, not after 27 slides of comment rules. Slide 1 already promised the cube.
+29 | 1 | 1 | yes | Color. Tomato cube. Now I care.
+30 | 2 | 2 | yes | Position. The app turns `"1"` into a number. Why does `.5` work but `555` stays text?
+31 | 2 | 1 | yes | Rotation in degrees. Clear.
+32 | 2 | 2 | yes | `click cube.spin()`. Code in a config sounds like a security hole. The footer says the app chooses. That should be in the body.
+33 | 3 | 4 | yes | Multiline strings. The footer says a value can hold a tab. I can't see how, and the JSON only shows `\n`. Confusing.
+34 | 2 | 2 | yes | The `txt` tag is not data. Clear.
+35 | 3 | 3 | yes | Any language. Nice example, but the JSON is noisy, and I can't tell what the app does with `query` or `report`.
+36 | 1 | 1 | yes | Four cubes. Visual payoff. Good.
+37 | 2 | 3 | yes | Extra spaces are data, but the app reads `" 1"` as 1. Confusing that spaces are data and also ignored. Needs one sentence on why.
+38 | 2 | 2 | yes | Commas fan out. One line sizes four cubes. Useful. The JSON is long.
+39 | 2 | 3 | yes | `x,y,z .5` gives twelve values. I had to count paths to check it.
+40 | 2 | 1 | yes | Recap of the scene. Good. Would work better as the cheat sheet near the start.
+41 | 3 | 2 | yes | Whole language on one slide. Good reference. I'd have wanted it earlier.
+42 | 3 | 2 | yes | Install and usage. The JSON-in-a-string on the right is ugly. But this answers "how do I use it."
+43 | 2 | 1 | yes | Try it. Fine. Short.
+
+**PART 2**
+
+The heading said Q1..Q7, but the quiz lists Q1..Q15, so I answered all 15. In the dtab blocks, `→` is a tab and `·` is a space.
+
+**Q1**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2**
+```json
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+```
+The bare `a` line just merges into the existing `a`. The `→e,f→g 3` line is under `a` and fans out to `e` and `f`.
+
+**Q3**
+`name Bob` makes `name` a string. `name→first Bob` tries to turn that string into a dictionary, and dtab raises an error instead of overriding it. Shapes can't change.
+
+**Q4**
+```json
+{"x": {}}
+```
+The tab after `x` steps inside. Then ` hello` starts with a space, so its key is empty. An empty key is a comment, so it's dropped and `x` stays an empty dictionary.
+
+**Q5**
+```
+script python
+→print("hi")
+→print("bye")
+```
+JSON: `{"script": "print(\"hi\")\nprint(\"bye\")"}`. The tag is not data.
+
+**Q6**
+`db→user→name admin`
+
+**Q7**
+String.
+
+**Q8**
+```
+cube
+→color·red
+→·size 2
+```
+The space in front of `size` makes it a comment.
+
+**Q9**
+```json
+{"cube": {"color": "red", "x": "1"}}
+```
+The `position` line is commented out, so its children `x 1` land in `cube`.
+
+**Q10**
+`" 1"`. The first space is the separator. The second space is part of the value.
+
+**Q11**
+```
+note·
+```
+One space, then nothing. The value is `""`.
+
+**Q12**
+```
+pad····hi
+```
+The first space is the separator, so three more make the value `"   hi"`.
+
+**Q13**
+```
+msg·say "hi" and \n stay···
+```
+The value is `say "hi" and \n stay   ` with three trailing spaces. The `\n` is two literal characters.
+
+**Q14**
+The slides don't show a tab-only value. I can only see one case working: an extra indent inside a multiline value (slide 35 writes `\t` that way). That also adds a newline, so it's not a clean answer.
+```
+msg txt
+→first
+→→second
+```
+JSON: `"first\n\tsecond"`.
+
+**Q15**
+No. dtab has no escape sequences, so `\"`, `\n` and `\t` are just literal characters. A tab can only enter a value by being indented inside a multiline string.
+
+**PART 3**
+
+- Three questions the talk left open for me:
+  1. How do I write an empty list? Every list needs a comma entry, so I can't see how.
+  2. Does a second block of `, eggs` append to the list or replace it? Slide 10 says delta, but the list case isn't shown.
+  3. How do I put a tab in a one-line value? Slide 5 says a tab ends the value, and slide 33 says it fits. Those two don't line up for me.
+- Lost or bored: 05 and 06 (nothing new), 14–16 (the tab flips meaning), 23 (the lines-under-it trap, explained only in the footer), 26–27 (comments again), 33 (multiline tab claim).
+- Out of order: 28 (the cube) should come before the comment rules, since the cube is the reason to care. 10–11 (delta) should come after 17, once the tree is clear. 21–27 (comments) should come last, as polish.
+  - My order: 01, 02, 04, 03, 05, 06–09, 13, 14–17, 28–39, 10–12, 18–20, 21–27, 40–43.
+- What I'd cut: 25 (repeats 22), 13 (repeats 08), 27 (mid-line comments), 24 (editor tip, belongs in the docs), and one of 34/35.
+- What's missing: a "why should I care" line on slide 1, not only the cube. An explanation for the spaces-are-data-but-the-app-trims-them case (37). A rule for empty lists and for tabs inside a one-line value (Q14).
+- Overall: Maybe. The cube demo and the lists are cool, and the comment trick is neat. But tabs versus spaces decide everything in this language, and my editor will eat a tab somewhere in the first day, so I'd want a linter before I trust it.

@@ -1,0 +1,129 @@
+PART 1
+
+01 | boredom 2 | confusion 1 | follows yes | Good, a scene I can actually read. Hopeful. Still waiting for the catch.
+02 | boredom 2 | confusion 1 | follows yes | Fair. YAML's NO-becomes-false bit burned me. Tabs, though. My editor will fight me on that.
+03 | boredom 2 | confusion 2 | follows yes | First space splits key and value. Clear. The dot marker is hard to tell from the text on this slide.
+04 | boredom 2 | confusion 2 | follows yes | Strings only. Good for me, I've been bitten by admin: true. But I'm not sure how I'd write a number.
+05 | boredom 3 | confusion 3 | follows yes | Dense. Pad and empty are the traps. I read "empty·" twice. No escapes is a relief. Lots of rules on one slide.
+06 | boredom 2 | confusion 1 | follows yes | Fine. Dots and slashes in keys. Can't object.
+07 | boredom 2 | confusion 2 | follows yes | "Empty, for now" makes me wary. The empty-string rule is only in the status bar.
+08 | boredom 3 | confusion 2 | follows yes | Tabs make the tree. My editor converts tabs to spaces. The slide never warns me about that.
+09 | boredom 2 | confusion 2 | follows yes | Same rule again. Fine.
+10 | boredom 3 | confusion 2 | follows yes | Good hook. I want to see that billy survives the second block. The JSON shows it, but the slide doesn't point at it.
+11 | boredom 2 | confusion 2 | follows yes | Later lines win. Obvious. This is a footnote to 10. I'd merge them.
+12 | boredom 3 | confusion 3 | follows yes | The error is a good touch. The JSON greys out and I'm not told why the old value stays. "Shapes don't change" is a rule I'll have to memorize.
+13 | boredom 1 | confusion 1 | follows yes | Plain tree. Pulled me back in.
+14 | boredom 2 | confusion 3 | follows yes | Horizontal. The arrow after cube looks like a typo at first. Took two reads.
+15 | boredom 3 | confusion 3 | follows yes | This is the rule that would have bitten me. I'd want it before slide 14, so the horizontal form isn't ambiguous.
+16 | boredom 4 | confusion 4 | follows yes | Three rules on one line. Dense arrows. I'm tired now.
+17 | boredom 3 | confusion 3 | follows yes | "Trade width for height" is a nice line. Repeated paths merging is useful.
+18 | boredom 3 | confusion 3 | follows yes | Commas show up here. Slide 6 warned me they mean something else, so at least I was warned.
+19 | boredom 4 | confusion 4 | follows yes | The shopping list is clear. A lone comma that appends is clever and also a trick. I'd be wary of it.
+20 | boredom 3 | confusion 3 | follows yes | Good. A tool that refuses to guess. The mixed-type error is clear.
+21 | boredom 2 | confusion 2 | follows yes | Comments. Something I need right now.
+22 | boredom 3 | confusion 3 | follows yes | Space turns a line off. The grey text is hard to read on the dark background. Clear once I see it.
+23 | boredom 3 | confusion 4 | follows yes | Lines under a disabled key stay on. I did not expect that. The "land in its parent" rule is only in the status bar.
+24 | boredom 3 | confusion 3 | follows yes | One space per line. The Cmd+/ tip is the first practical thing on this list.
+25 | boredom 4 | confusion 2 | follows yes | Notes use the same trick as comments. Lovely, but this is the same idea again.
+26 | boredom 3 | confusion 4 | follows yes | Empty key is a comment. Clever. The reason comes after the demos, so I was hunting for it while reading 21 to 25.
+27 | boredom 4 | confusion 3 | follows yes | Mid-line comments. Useful, but I already got the idea. I'd cut it.
+28 | boredom 3 | confusion 2 | follows yes | Now there's an app. This is where I relax, because it explains why any of this matters.
+29 | boredom 2 | confusion 2 | follows yes | CSS color names. Fine.
+30 | boredom 3 | confusion 3 | follows yes | The app turns "1" into a number. So dtab doesn't. The status bar says it, but I'd want that before the JSON.
+31 | boredom 2 | confusion 1 | follows yes | Degrees. Fine.
+32 | boredom 3 | confusion 4 | follows yes | Click is JavaScript in a config file. My security alarm went off. "Only if the app chooses" is reassuring, but I'd want a warning here.
+33 | boredom 5 | confusion 5 | follows no | I stopped reading and sighed. js is used as a tag before it's explained. Tab-in-a-value shows up without setup. I'd have checked my phone here.
+34 | boredom 3 | confusion 3 | follows yes | The tag only changes highlighting. Good to know. My editor will still disagree with me.
+35 | boredom 4 | confusion 3 | follows yes | Any language. Mostly "it can hold anything." I'd have checked my phone here too. The "app ignores unknown keys" line hides how configs grow.
+36 | boredom 1 | confusion 1 | follows yes | Four cubes. Visual payoff. Good.
+37 | boredom 2 | confusion 4 | follows yes | Extra spaces are data. This is exactly the mistake I'd make with alignment. Good warning, and it lands.
+38 | boredom 2 | confusion 3 | follows yes | Commas fan out. Now it clicks. One line sizes four cubes.
+39 | boredom 2 | confusion 3 | follows yes | x,y,z .5 sets twelve values. Clear, but the line is dense.
+40 | boredom 2 | confusion 1 | follows yes | The recap. The scene reads now. Good.
+41 | boredom 3 | confusion 2 | follows yes | Whole-language cheat sheet. A relief. The list line's indent looks odd.
+42 | boredom 2 | confusion 2 | follows yes | Install lines. "pip install dtab" and "npm install deltatab" don't match. The js tag is not explained here either.
+43 | boredom 2 | confusion 1 | follows yes | Try it. Good. Tired now.
+
+PART 2
+
+Note: the quiz list runs Q1 to Q15, so I answered all 15.
+
+Q1
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+
+Q3
+A key can't be replaced by a dictionary, so the error is raised instead of silently overriding the string "Bob" with a container, which the slides call a shape change.
+
+Q4
+{"x": {}}. The tab after x steps inside it, and " hello" starts with a space, so its key is empty and it's a comment. The value "hello" is discarded. This is my reading of the slide 26 rule, not something the slides show directly.
+
+Q5
+script python
+→print("hi")
+→print("bye")
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+Q8
+cube
+→color red
+→ size 2
+
+Q9
+Best guess: {"cube": {"color": "red\nx 1"}}. The slides don't cover this. Position is commented out, so x 1 is indented under color, which is a string. Slide 33 says lines under a string become its text, so I guessed that. Slide 12's error is also possible. I would not trust this answer.
+
+Q10
+" 1", with one leading space. The first space is the separator. The second space is data.
+
+Q11
+note·
+The trailing space is the value. The slides show empty· giving "".
+
+Q12
+pad····hi
+The first space is the separator. The next three are data.
+
+Q13
+msg say "hi" and \n stay···
+The three trailing spaces are data. Backslashes and quotes are literal.
+
+Q14
+msg txt
+→a→b
+The one-line form can't hold a tab, since a tab ends the value. I'm guessing the multiline form works here, because slide 33 says it is how a value holds a tab. The slides never show this syntax, so it is a guess.
+
+Q15
+No. Backslashes are plain characters, so \n stays two characters (slide 5), and the only ways to get a newline or tab are multiline strings and the tag rules.
+
+PART 3
+
+Three unanswered questions:
+1. What happens when a string gets children, like color red with x 1 indented under it? Is it an error or text?
+2. How do I write a tab inside a value, and does my editor turn it into spaces?
+3. Does a list (comma entries) merge with later lines, or does it get replaced?
+
+Lost or bored: 5 (too much on one slide), 16 (three rules on one line), 23 (the "land in its parent" rule is only in the status bar), 33 (tags before they're explained, tab-in-value with no setup), and 35 (I stopped caring about "any language").
+
+Order problems:
+- Slide 15 (the tab-after-value rule) should come before slide 14 (horizontal). Otherwise the horizontal form looks ambiguous.
+- Slide 26 (why an empty key is a comment) should come before 21 to 25, so the reason is there before the demos.
+- Slide 30 (the app converts strings to numbers) should come before the JSON shows "1" as a string.
+- Slide 32 (code in a config) needs a warning before 33, and the js tag should be explained before it is used.
+
+Cut: 27 (repeats 21 to 25), 25 (repeats 22), 34 (fold into 33). Keep 41, the cheat sheet.
+
+Missing: a warning that editors convert tabs to spaces, a rule for what happens when a string has children, and one line on trailing spaces being data.
+
+Overall: Maybe. The one-line rules are clear, and the errors are loud, which I like. The part about running JavaScript from a config makes me wary, so I'd try it on a small, non-critical config first.

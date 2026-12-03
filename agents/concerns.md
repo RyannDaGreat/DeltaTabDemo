@@ -47,3 +47,10 @@
   - "Careful with parents" read as an unannounced trap: retitled "Careful: lines under it stay on".
   - A comma in a key looked like a contradiction of the key rule: the key note now says a comma means something else, coming up. The multiline note now says `js` is a tag before the tag slide.
 - Not addressed: silent comments vs "errors are loud" (two participants), the app's number coercion rule, TOML comparison.
+
+## 2026-12-03, user study round 4 (string rules, ~late night EST)
+- Q11 empty value, Q12 leading spaces, Q13 literal quotes and backslash, Q15 "no escapes": 6 of 6 correct each.
+- Q14 tab in a value: all 6 found a working form, but 3 said the deck never shows one. Added "A tab in a value" (multiline txt with a tab between columns).
+- Still raised: tab meaning flips mid-line (15, 16), the comment-under-parent trap (23), multiline/tag slides crowded (33-35), list merge behavior unstated, parse stops at first error or not, editors turning tabs into spaces.
+## 2026-12-03, typing animation
+- typingFrames used a character diff: person -> people interleaved tiny deletions and insertions. Now it keeps the common start and end, backspaces the middle, types the new middle. Edit-mode steps that rewrite one line in place are typed instead of morphed (user #26).

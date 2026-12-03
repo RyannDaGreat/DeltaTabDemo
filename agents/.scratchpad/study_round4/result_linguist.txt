@@ -1,0 +1,147 @@
+**PART 1**
+
+01 | boredom 1 | confusion 2 | follows yes | The promise is big, but the side-by-side makes me curious.
+02 | boredom 2 | confusion 1 | follows yes | The JSON complaint is fair, and the three lines make the case fast.
+03 | boredom 2 | confusion 2 | follows yes | First real rule. The dot for the space helps. I want to know whether trailing spaces count.
+04 | boredom 2 | confusion 2 | follows yes | "One type: string" is clean. The stated reason, "simplicity," is thin, but I accept it.
+05 | boredom 2 | confusion 3 | follows yes | Dense. I counted the dots after "pad" twice to see that the JSON has two spaces. The "\n" on screen looks like an escape, so I had to recheck the no-escape rule.
+06 | boredom 2 | confusion 1 | follows yes | Simple. The comma tease works.
+07 | boredom 2 | confusion 2 | follows yes | Clear. The parenthetical about the empty string is an easy trap. I would give it its own line.
+08 | boredom 2 | confusion 2 | follows yes | Now there is grammar. Nesting reads like a tree. Good.
+09 | boredom 4 | confusion 1 | follows yes | Same rule as 08, one level deeper. I was ready to move on.
+10 | boredom 3 | confusion 3 | follows yes | "Delta" arrives before any change is shown. I had to compare the two blocks to see the merge.
+11 | boredom 2 | confusion 2 | follows yes | Later lines win. The JSON with only "25" makes it plain.
+12 | boredom 3 | confusion 3 | follows yes | Failing loudly is good. "Values change, shapes don't" is asserted, not argued. The error box sits on dim JSON, so I nearly missed it.
+13 | boredom 4 | confusion 1 | follows yes | One entry, one level. I would have zoned out. I already had this from 08.
+14 | boredom 2 | confusion 3 | follows yes | Horizontal is elegant: a path flattened onto one line. The faint arrow after "cube" looked like a space at first.
+15 | boredom 3 | confusion 4 | follows no | A tab after a key steps in. A tab after a value moves on. Same character, two meanings, decided by the token before it. I rewound twice. I needed this before 14.
+16 | boredom 3 | confusion 4 | follows yes | Both rules on one line. I traced it with my finger. The JSON confirms it, but it is dense for a first look.
+17 | boredom 2 | confusion 2 | follows yes | "Trade width for height" explains why the vertical form exists. It would have helped before 16.
+18 | boredom 2 | confusion 2 | follows yes | "bob,billy" is a good shorthand. The promise from slide 6 pays off.
+19 | boredom 3 | confusion 2 | follows yes | A lone comma makes a list. Clever. The slide does not say whether a list item can be a dictionary.
+20 | boredom 2 | confusion 3 | follows yes | "dtab won't guess" is the principle I want. The error box is clear.
+21 | boredom 2 | confusion 2 | follows yes | "The most common comment turns a line off." Fine, though the cube looks like plain data.
+22 | boredom 3 | confusion 3 | follows yes | "The text stays, the data loses it" is the right phrasing. The space before "size" is easy to miss.
+23 | boredom 3 | confusion 4 | follows yes | "Lines under it stay on" is a trap. x and y jump up into cube. I had to reread to find where x went. This warning belongs with 22.
+24 | boredom 4 | confusion 2 | follows yes | This repeats 22 line by line. The editor shortcut is useful. I was checking my phone here.
+25 | boredom 3 | confusion 2 | follows yes | Same mechanism under a new name. "The hero of this talk" is charming. I would fold it into 26.
+26 | boredom 2 | confusion 3 | follows yes | "A comment is an entry with an empty key." This is the real reveal, and it should come first. "Delete a key's letters" is loose wording.
+27 | boredom 2 | confusion 3 | follows yes | A comment after a value, after a tab. The brand color example makes it clear.
+28 | boredom 2 | confusion 2 | follows yes | A welcome change of frame. But the slide asks me to accept a program before I know what it reads.
+29 | boredom 1 | confusion 1 | follows yes | Color. Simple and visual. A relief after the tab rules.
+30 | boredom 2 | confusion 2 | follows yes | ".5" stays a string and the app converts it. I agree with that split.
+31 | boredom 2 | confusion 1 | follows yes | Rotation in degrees. Plain.
+32 | boredom 3 | confusion 3 | follows yes | "Code in a config runs only if the app chooses to." That matters. A config that carries JavaScript still makes me uneasy.
+33 | boredom 3 | confusion 4 | follows yes | Multiline strings, indented text, and the tab rule all arrive in one footer sentence. I needed a second pass.
+34 | boredom 2 | confusion 2 | follows yes | "The tag is not data." This is the best linguistic idea so far: annotation kept outside the content.
+35 | boredom 3 | confusion 3 | follows yes | Python and SQL in one file is a strong demo. The "\n\t" in the JSON is hard to read at this size.
+36 | boredom 2 | confusion 1 | follows yes | Four cubes, one line each. The render gives the payoff.
+37 | boredom 3 | confusion 4 | follows no | "Line it up" recommends aligning with spaces, and the JSON then shows " .7" and " 1". The style advice breaks the data. The warning should come first.
+38 | boredom 3 | confusion 3 | follows yes | A comma in the path sizes four cubes in one line. The payoff is clear.
+39 | boredom 2 | confusion 3 | follows yes | "x,y,z .5" gives twelve values from one line. Good, though the path tabs still take effort to trace.
+40 | boredom 2 | confusion 2 | follows yes | This is the right recap. "Every character explained" is not true: the " .7" with its extra space is never explained.
+41 | boredom 2 | confusion 2 | follows yes | A good one-page reference. It needs a line for tabs inside values and for the no-escape rule.
+42 | boredom 4 | confusion 3 | follows yes | Install commands and two languages' code. I would have checked my phone. The escaped code in the JSON box is hard to read.
+43 | boredom 2 | confusion 1 | follows yes | A clear call to action: the link, and "press e" to edit.
+
+**PART 2**
+
+The heading asked for Q1..Q7, but the quiz runs Q1..Q15. I answered all 15.
+
+**Q1**
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+
+**Q2**
+`{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+**Q3**
+Line 2 tries to turn `name`, which is already the string "Bob", into a dictionary. dtab refuses to replace a string with a container and reports an error.
+
+**Q4**
+`{"x": {}}`. The tab after `x` steps inside `x`. The text after the space in `" hello"` makes that line a comment, an entry with an empty key, so nothing is stored and `x` stays an empty dictionary.
+
+**Q5**
+```
+script python
+→print("hi")
+→print("bye")
+```
+
+**Q6**
+`db→user→name admin`
+
+**Q7**
+String.
+
+**Q8**
+```
+cube
+→color red
+→·size 2
+```
+(· marks the space that turns the line off.)
+
+**Q9**
+`{"cube": {"color": "red", "x": "1"}}`. The commented `position` line is gone, so its child `x` lands in its parent, `cube`.
+
+**Q10**
+`" 1"`. The first space separates key from value. The second is data, so the value is a space followed by the digit 1.
+
+**Q11**
+```
+note·
+```
+(· marks the single space after the key.)
+
+**Q12**
+```
+pad····hi
+```
+(One space separates the key. Three more are the value.)
+
+**Q13**
+```
+msg·say "hi" and \n stay···
+```
+
+**Q14**
+The talk never says this directly. I inferred it from slides 33 and 35: a deeper indent inside a multiline value puts a real tab character in the value.
+```
+note txt
+→first line
+→→second line
+```
+This gives `"first line\n\tsecond line"`.
+
+**Q15**
+No. A backslash is only a backslash, so `\n` stays two characters, and dtab's only layout tools are tabs and indentation.
+
+**PART 3**
+
+- **Unanswered questions:**
+  1. Can a list item be a dictionary or another list? Slide 19 shows strings only.
+  2. Is a tab inside a value only produced by indentation, or is there a rule I missed? Slide 33 asserts it and slide 35 shows it.
+  3. Does "delta" stay inside one file, or can a second file merge into the first?
+
+- **Lost or bored:** I zoned out or checked my phone at 9, 13, 24 and 42. I got lost at 15, 16, 23, 33 and 37.
+
+- **Order:**
+  - Move 15 (tab after a value) before 14. Horizontal form depends on it.
+  - Move 17 before 16.
+  - Move 26 (an empty key is a comment) before 22 and 25. Then the "turn off" examples read as applications of one rule.
+  - Put the extra-spaces warning from 37 before 37. Or change the alignment advice to tabs, since extra tabs are free.
+  - Give the tab-inside-a-value rule (33) its own slide.
+
+- **Cut:** 9 (repeats 8), 13 (repeats 8), 24 (repeats 22), 25 (fold into 26). I would move the install code in 42 to an appendix.
+
+- **Missing:** A rule for tabs inside values. Error examples beyond the two shown. A warning about trailing spaces.
+  - One bug to fix: the recurring cube scene (slides 1, 36, 40) uses aligned spacing such as `y  .7`. The JSON then reads `" .7"`, so the example teaches the wrong lesson.
+
+- **Overall:** I would not use dtab for my own notes. The rules are consistent, but several depend on invisible spaces, and the tab changes meaning depending on the token before it. I might use it as a data format that a program reads, if a validator checks it first.

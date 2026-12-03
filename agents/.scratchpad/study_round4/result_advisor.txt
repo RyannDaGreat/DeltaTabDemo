@@ -1,0 +1,138 @@
+PART 1
+
+01 | boredom 2 | confusion 3 | follows yes | Good hook. I can't read the dtab side yet, so I'm taking the claim on trust. The JSON pane is long for a first slide.
+02 | boredom 2 | confusion 1 | follows yes | The motivation is clear. "JSON is noisy" is asserted in one line, though. Show the cost, don't just name it.
+03 | boredom 1 | confusion 1 | follows yes | Clean. The first-space rule is the core idea, and it lands in one example.
+04 | boredom 2 | confusion 2 | follows yes | "Few rules" is a fair motive. But why is a string-only type acceptable for `admin true`? That needs a justification, not a shrug.
+05 | boredom 2 | confusion 2 | follows yes | Too many rules at once: spaces, empty values, quotes, backslashes, tabs. The footer's "one thing a one-line value can't hold" is a limit I'd want stated plainly, not buried.
+06 | boredom 3 | confusion 1 | follows yes | Rule list. Fine, but it reads like reference material. The forward pointer to commas is a tease with no motive yet.
+07 | boredom 2 | confusion 2 | follows yes | The empty-dictionary rule is good. The empty-string rule is in the footer only, though it belongs here with the same weight.
+08 | boredom 2 | confusion 3 | follows yes | This is the core mechanism and it gets two lines. "Belongs to the last key above it" is the sentence I'd need to read twice. Worth a bigger example.
+09 | boredom 4 | confusion 2 | follows yes | Zoned out. "The same rule again" is repetition of 08. Cut it or merge it.
+10 | boredom 3 | confusion 3 | follows yes | The title promises a "why Delta", and the slide only shows merging. The reason for the name arrives later, on 11.
+11 | boredom 3 | confusion 2 | follows yes | Near-duplicate of 10. The actual delta idea is a footer sentence. Fold this into 10.
+12 | boredom 2 | confusion 3 | follows yes | The error screen is the best slide so far. It shows what the language refuses. The greyed JSON is hard to parse, though.
+13 | boredom 3 | confusion 1 | follows yes | Trivial. Vertical and horizontal as separate slides is padding.
+14 | boredom 3 | confusion 3 | follows yes | The tab after `cube` looks like indentation but works as a step. That is confusing before the rule is stated.
+15 | boredom 2 | confusion 4 | follows no | The same tab character now has two meanings: step in after a key, move on after a value. The rule shows up here with no setup. The footer says it, the slide doesn't.
+16 | boredom 3 | confusion 4 | follows yes | Dense. I re-read it three times. This is the hardest slide and it is one dense line. Split the explanation.
+17 | boredom 3 | confusion 2 | follows yes | Good summary: repeated paths merge. "You trade width for height" is a sharp line. Could come before 16 as the overview.
+18 | boredom 2 | confusion 2 | follows yes | The comma appears with no motive. I only see why it matters on slide 38. Move the motive here or move this later.
+19 | boredom 2 | confusion 2 | follows yes | Lists from commas. Clean, and the rule "only comma entries makes a list" is the right claim.
+20 | boredom 2 | confusion 3 | follows yes | "dtab won't guess" is a good principle. It repeats the 12 pattern, so the two error slides could become one.
+21 | boredom 2 | confusion 3 | follows no | Comments arrive with no bridge from the errors slide. The cube example is new, and the mechanism is not yet explained.
+22 | boredom 2 | confusion 3 | follows yes | "The text stays, the data loses it" is the best sentence in this run. It is still a parser accident presented as a feature.
+23 | boredom 2 | confusion 4 | follows yes | The key trap: commenting out a parent leaves its children live, and they land in the grandparent. Surprising consequence, needs a warning before it, not after.
+24 | boredom 3 | confusion 2 | follows yes | Editor shortcut. This is tooling, not the language. It doesn't belong in the core talk.
+25 | boredom 4 | confusion 2 | follows yes | Zoned out. Notes are the same mechanism as 22 with a different label. Merge into 22.
+26 | boredom 2 | confusion 3 | follows yes | This is the real idea behind the comment slides: a comment is an entry with an empty key. It should come first, before 21 to 25.
+27 | boredom 2 | confusion 2 | follows yes | Natural extension. Comments after a value and mid-path. Fine.
+28 | boredom 2 | confusion 2 | follows yes | The app demo is motivating. But fifteen slides of syntax come before any visible result. Move it up.
+29 | boredom 2 | confusion 1 | follows yes | "Color means something to this app, not to dtab." That separation matters. It belongs in the early slides.
+30 | boredom 2 | confusion 2 | follows yes | "The app turns '1' and '.5' into numbers." That contradicts slide 04's "one type: string" unless the boundary is stated explicitly.
+31 | boredom 3 | confusion 1 | follows yes | Rotation repeats position with a unit note. Cut or merge.
+32 | boredom 2 | confusion 3 | follows yes | "Code in a config" is a serious claim, and the footer is the only trust statement. Give it a slide of its own.
+33 | boredom 2 | confusion 4 | follows yes | Tag, indent-as-text, and tabs-in-value are all in one footer. Split this into two slides.
+34 | boredom 2 | confusion 2 | follows yes | "The tag is not data" is a useful reassurance. One slide for one word is too much. Fold into 33.
+35 | boredom 3 | confusion 3 | follows yes | Multiple languages in one file. The real point, "this app ignores keys it doesn't know," is in the footer. The JSON box is too small to read.
+36 | boredom 4 | confusion 1 | follows yes | Zoned out. Same structure as 15 to 17 with more lines. Repetition.
+37 | boredom 3 | confusion 3 | follows yes | The extra-spaces point is the real lesson. "Stylistically, I like it" is an aside, so the reader gets the lesson without the reason. The JSON with " .7" looks like a bug to the audience.
+38 | boredom 3 | confusion 2 | follows yes | This is the payoff of 18, and the order makes sense now. Good.
+39 | boredom 3 | confusion 2 | follows yes | "Twelve values" is a nice concrete count. But it is 38 again with a different line.
+40 | boredom 2 | confusion 2 | follows yes | The callback to slide 01 is good structure. The slide only repeats the scene and explains nothing. The promise "every character explained" is not delivered here.
+41 | boredom 2 | confusion 2 | follows yes | This summary is the strongest slide in the talk. "Everything else is your program deciding what the strings mean" is the core idea. It belongs at the front.
+42 | boredom 2 | confusion 1 | follows yes | Install instructions. Fine. But the escaped JSON on the right is clutter, and it sits oddly next to "no escape syntax."
+43 | boredom 2 | confusion 1 | follows yes | Ends with a try-it pointer. Good. Give it a concrete task, not just an editor key.
+
+PART 2
+
+Q1
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+
+Q2
+{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}
+The line `→e,f→g 3` fans out to e and f, so g is written under each.
+
+Q3
+`name Bob` makes name a string. The next line tries to turn that string into a dictionary, and dtab refuses to replace a string with a container.
+
+Q4
+{"x": {}}
+The space after the tab starts an entry with an empty key, so ` hello` is a comment. Comments are dropped, so x stays an empty dictionary.
+
+Q5
+script python
+→print("hi")
+→print("bye")
+Gives {"script": "print(\"hi\")\nprint(\"bye\")"}. The tag `python` is for the editor, not data.
+
+Q6
+db→user→name admin
+
+Q7
+String.
+
+Q8
+cube
+→color red
+→·size 2
+
+Q9
+{"cube": {"color": "red", "x": "1"}}
+The commented `·position` line leaves no key above `→→x 1`, so x lands in cube, as on slide 23.
+
+Q10
+" 1". The first space is the separator. The second space is part of the value, so x is a space followed by 1.
+
+Q11
+note·
+The key, one separator space, and an empty value gives {"note": ""}.
+
+Q12
+pad····hi
+One separator space plus three value spaces, so the value is "   hi".
+
+Q13
+msg·say·"hi"·and·\n·stay···
+The value is `say "hi" and \n stay` followed by three spaces, with no escaping.
+
+Q14
+msg txt
+→a→b
+Gives {"msg": "a\tb"}. Lines under a string are its text, and the tab between a and b is kept as data.
+
+Q15
+No. dtab has no escape syntax: quotes, backslashes and `\n` are plain characters, and a one-line value can't hold a tab, so a tab needs a multiline string.
+
+PART 3
+
+Top 3 unanswered questions:
+1. What does the parser do with a tab in a one-line value? Slide 05 says the tab ends the value. Is the rest dropped, or is it an error?
+2. Slide 37 says extra tabs are free, but on 15 a tab after a value moves on and a tab after a key steps in. How do I know which tab is which when I'm aligning columns?
+3. Does merge work across files, or only inside one file? Who checks that the keys the app expects are present?
+
+Lost or bored:
+- Lost: 15 and 16 (the tab rule changes meaning mid-line), 23 (the comment trap), and 33 (tag, text, and tabs all at once).
+- Bored or zoned out: 9, 25, and 36. Also 11, 13, and 31 are repetition.
+
+Out of order or unmotivated, and the order I'd try:
+- 18 and 38: give the comma its motive before the first use, or move 18 after 16.
+- 21 to 27: start with 26 ("a comment is an entry with an empty key"), then 22, 21, 23, 27. Put 24 and 25 at the end, or cut them.
+- 28 (the app demo): move it up, right after 02 or 03. Fifteen slides of syntax before any result is too long.
+- 41 (the whole language): move it to the front as an overview, then use the details to explain it.
+- 10 and 11: state "why Delta" once, in one slide.
+
+What I would cut: 09, 11, 13, 24, 25, 31, 34 (fold it into 33), 36, and 39. Merge 19 and 20 with the error slides where that fits.
+
+What is missing:
+- A real config example, measured against JSON. "JSON is noisy" is asserted, not shown. Count characters or lines for the same data.
+- A limits slide: no escapes, no types, a tab can't sit in a one-line value, and comments and tab rules are easy to get wrong. Say it plainly.
+- The trust statement for code in config (slide 32) on its own slide.
+- The file-level merge rule.
+
+Overall: Not yet. The core idea, tabs make the tree and every value is a string, is small and clear, and I could use it for a flat config. But the tab that steps in or moves on, plus the comment-by-space trap, would make me hesitate on anything I need to edit under pressure.

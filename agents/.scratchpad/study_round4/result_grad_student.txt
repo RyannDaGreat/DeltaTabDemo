@@ -1,0 +1,171 @@
+PART 1
+
+01 | 1 | 1 | yes | Good hook. The dtab and JSON side by side makes the point fast. The `x,y,z .5` line is a teaser I can't parse yet, so I'm not confused, just waiting.
+02 | 1 | 1 | yes | Clear comparison. "Values are strings" is stated here before I see any evidence for it.
+03 | 1 | 1 | yes | Simple. The · is a space, and the JSON confirms it.
+04 | 1 | 2 | yes | Clear. Only one type, so `admin true` is just the string "true". I still wonder how the app handles numbers, and slide 30 answers that.
+05 | 2 | 3 | yes | Dense, but it's the core rule. The `empty·` line (value "") and the `\n` line (literal backslash) are the ones I had to reread. Slide 5 says a tab can't go in a one-line value, but doesn't say how to get one in, so I'm holding that question until slide 33.
+06 | 1 | 1 | yes | Simple. The dot in `file.json` being legal is a useful detail.
+07 | 1 | 2 | yes | Natural next step. "Empty, for now" makes me want to know what goes inside. The "(a space and nothing after it is the empty string)" note is in the footer only.
+08 | 2 | 2 | yes | Clear. "A deeper line belongs to the last key above it" is exactly what I needed. I'd also like to know what a deeper line under a value does. That comes later, on slide 15.
+09 | 2 | 2 | yes | Clear, but it's the same rule as 08 again. The "→ →" for depth two is easy to count.
+10 | 2 | 3 | yes | The merge makes sense. Pet is added under bob and billy is left alone. I expected to be told why `people` appears twice without an error, and it's never stated.
+11 | 2 | 2 | yes | Clear. Age goes 24 to 25 and the old value is gone.
+12 | 2 | 3 | yes | The error is useful. But the footer says "The JSON shows the last version without an error." I can't tell if dtab rejects the whole file or just keeps the old result. That matters for real use.
+13 | 3 | 1 | yes | Zoned out a little. It's the same nesting as 08 with one line, so I skimmed.
+14 | 2 | 2 | yes | Clear. But the footer says each tab "steps one level deeper," which is about to be wrong.
+15 | 3 | 3 | no | The rule flips here. Slide 14 says every tab goes deeper, and now a tab after a value goes sideways. The slide shows it but doesn't say it contradicts the last one. Needs one sentence naming the two rules.
+16 | 3 | 4 | yes | Hard to trace. I had to follow each tab one at a time: `x 3→` moves on, and `y 2→` moves on, so all three land in position. Clear once I did it, but it's a lot to parse.
+17 | 3 | 2 | yes | Good relief. "Trade width for height" is a memorable line.
+18 | 3 | 3 | yes | Motivated by slide 6's "a comma in a key means something else." Now I want to know if commas work in values too. Slide 39 partly answers that.
+19 | 2 | 3 | yes | Clear. A lone comma as the key is an odd-looking rule, but the output matches.
+20 | 3 | 3 | yes | Good error case. "dtab won't guess" is a clear principle and I like it.
+21 | 3 | 2 | yes | Slide is a setup, not an explanation. "Here is a cube to try it on" is fine, but I was waiting for the rule.
+22 | 3 | 3 | yes | Clear. The greyed `·size 2` shows the line is off and the JSON drops it. Good.
+23 | 2 | 4 | yes | The most important trap so far. Turn off `position` and its children land in `cube`, so `x` and `y` quietly move up a level. Hard to spot in a real file. The warning should come before the comment rule, not after.
+24 | 3 | 2 | yes | Repetitive. The same rule as 22, shown line by line. I checked my phone briefly here. The Cmd+/ tip is useful.
+25 | 3 | 2 | yes | Clear. But it calls the same thing a "note" here and a "comment" on the next slide. Two names for one rule makes me doubt they're the same.
+26 | 3 | 3 | yes | The mechanism is clear: an empty key is a comment. The output `"cube": {}` shows the commented lines leave no trace. Slide 25 should come after this one.
+27 | 3 | 4 | yes | Tough. A comment after a tab on a value line makes sense from slide 15. But the comma in "brand color, keep it" worries me: does that comma fan out inside a comment? The slide doesn't say. And a comment between path steps (`in meters→ size 2`) is a rule I'd have to take on trust.
+28 | 3 | 3 | yes | Good turn. I'm glad to see the app, and the cube gives me something to check. The "your program decides" point is right here.
+29 | 2 | 2 | yes | Clear and satisfying. I can see the tomato cube.
+30 | 2 | 3 | yes | The app parses "1" and ".5." I want to know which strings the app accepts, and what it does with a bad value.
+31 | 2 | 2 | yes | Clear. The app defines the units, which matches slide 28.
+32 | 3 | 4 | yes | Important safety point. "Code runs only if the app chooses to" is good, but I'd want it stated before a string like this appears.
+33 | 3 | 4 | no | Contradicts slide 5. Slide 5 says everything after the first space is the value, but `click js` gives a value of the block text, and `js` vanishes. I had to work out that the tag isn't data. Also, the block text is the only way to hold a tab, and slide 5 needed this earlier.
+34 | 2 | 3 | yes | Resolves 33. Changing `js` to `txt` doesn't change the JSON, so the tag is not data. Good.
+35 | 3 | 4 | yes | Dense. In `report python`, the print line has two tabs in the file and one in the JSON. So the block's own indentation is stripped by one level. I had to work that out myself. Not stated on the slide.
+36 | 2 | 2 | yes | Payoff slide. I was bored and checked my phone here. Four cubes is a repeat of what I already understand.
+37 | 3 | 4 | yes | Confusing. `y  .7` gives `" .7"`, and the footer says the app reads `" 1"` as 1. But slide 5 says spaces are data. So either the app trims, or my understanding of "data" is wrong. Needs a clear answer.
+38 | 3 | 4 | yes | Good payoff for comma fan-out, but the `size` path is long and I had to trace it carefully.
+39 | 3 | 3 | yes | Good. Twelve values from one line is a nice demo. It's an extension of 18, and I'd have liked that said.
+40 | 2 | 2 | yes | Recap. I'm bored by the re-listing, but it's a fair payoff. The `background sky` line is cut off in the JSON, so I'd want the full output here.
+41 | 2 | 2 | yes | Good cheat sheet. It only works if I already know the rules, but it's a solid reference to come back to.
+42 | 2 | 3 | yes | Clear. The `py` and `js` tags are the same tag mechanism from slide 33. Good to see the install steps. The JSON key is "javascript," not "js," which I noticed.
+43 | 2 | 2 | yes | Clear. Press e to edit is a good way to end.
+
+PART 2
+
+Legend: → is a TAB. · is a SPACE.
+
+Q1
+```
+server
+→host localhost
+→ports
+→→, 80
+→→, 443
+debug true
+```
+Result: `{"server": {"host": "localhost", "ports": ["80", "443"]}, "debug": "true"}`
+
+Q2
+```
+a→b→c 1
+a→b→d 2
+a
+→e,f→g 3
+```
+Result: `{"a": {"b": {"c": "1", "d": "2"}, "e": {"g": "3"}, "f": {"g": "3"}}}`
+
+Q3
+Line 2 turns `name` from a string into a dictionary. dtab does not let a string become a container, so it is an error.
+
+Q4
+```
+x→ hello
+```
+Result: `{"x": {}}`. The tab after `x` steps inside it. Then ` hello` starts with a space, so its key is empty. That makes it a comment, and comments produce no data.
+
+Q5
+```
+script python
+→print("hi")
+→print("bye")
+```
+Result: `script` is `print("hi")\nprint("bye")`. The tag `python` is not part of the value.
+
+Q6
+```
+db→user→name admin
+```
+
+Q7
+String.
+
+Q8
+```
+cube
+→color red
+→·size 2
+```
+The space after the tab makes the `size` line a comment.
+
+Q9
+```
+cube
+→color red
+→·position
+→→x 1
+```
+Result: `{"cube": {"color": "red", "x": "1"}}`. With `position` turned off, `x` lands in `cube`.
+
+Q10
+The value is ` 1`: one space, then the digit 1. The second space is data, because the value is everything after the first space.
+
+Q11
+```
+note·
+```
+The first space is the separator, and nothing follows it, so the value is `""`.
+
+Q12
+```
+pad····hi
+```
+The first · is the separator. The other three are the value's leading spaces.
+
+Q13
+```
+msg·say "hi" and \n stay···
+```
+The three trailing · are spaces. The `\n` is a backslash and an n. Trailing spaces are invisible in most editors, so I'm not fully sure this survives copy-paste.
+
+Q14
+```
+code txt
+→a→b
+```
+The first tab is the block's indentation. The second tab is data, so the value is `a` TAB `b`.
+
+Q15
+No: dtab has no escape syntax, so a backslash is a plain character, and a tab can only enter a value as a literal tab inside a multiline block.
+
+PART 3
+
+The 3 most important unanswered questions:
+1. When a line errors (slides 12 and 20), does the parser reject the whole file, or does the app keep the last good version? I can't tell from the slides.
+2. Do commas fan out inside comments (slide 27: "brand color, keep it")? And can commas appear in values or only in keys?
+3. Does a multiline block end with a newline? And do trailing spaces survive the editor?
+
+Where I got lost or bored:
+- Bored: 13, 24, 36, 40. Repeats of earlier rules.
+- Lost: 15 and 16 (the tab rule flips). 23 (commented parents move children up). 33 (the tag contradicts slide 5). 35 (block indentation). 37 (spaces are data, but the app seems to trim).
+
+Order problems and a suggested fix:
+- Slide 14 says every tab goes deeper, and slide 15 contradicts it. Name the two tab rules together at slide 14, or move 15 before 14.
+- Slide 33 (multiline strings) should come right after slide 5. Slide 5 says a tab can't be held in a one-line value, and the fix doesn't come until 33.
+- Slide 23 (lines under a commented key land in the parent) should come before 22's rule is fully used, as a warning.
+- Slide 26 (why an empty key is a comment) should come before slide 25 (notes). Then pick one name, "comment," and drop "note."
+- Slide 37 (line it up) belongs near 15, where extra tabs and spaces first matter.
+
+What I would cut: 13 (duplicates 08), 24 (duplicates 22), 36 (duplicates 28-35), and 31 (duplicates 30). 40 is a fair recap, but 41 already does that job.
+
+What's missing:
+- A single table of the tab rules: after a key steps in, after a value moves on, and a comment can sit between steps.
+- Whether blank lines are allowed. Slide 10 has one, but the slide never says so.
+- A rule for trailing spaces, and a warning that editors may strip them.
+- What an error looks like in the app and whether the file still loads.
+- The rules for a comma in a value, and for a comma inside a comment.
+
+Would I try dtab? Probably yes for small config files, because there are few rules. But I'd want clear errors and a way to see whitespace before I trust it with tabs and trailing spaces.
