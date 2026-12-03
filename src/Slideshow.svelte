@@ -12,13 +12,11 @@
   import { effectiveMode } from "./textanim/steps.js";
   import { easeInOut } from "./scene/state.js";
   import AnimatedCode from "./textanim/AnimatedCode.svelte";
-  import Scene from "./scene/Scene.svelte";
-  import SplitPane from "./lib/SplitPane.svelte";
+  import Panels from "./Panels.svelte";
 
   let { onplay } = $props();
 
   const TRANSITION_MS = 500; // every animated change, for now
-  const SCENE_HIDDEN = 0.999; // lsplit at or above this means no scene
   const JSON_MORPH_MS = 300; // short, so the JSON keeps up with dtab edit steps
   const COMPACT_JSON_WIDTH = 44; // columns a one-line container may use in compact JSON
 
@@ -113,38 +111,22 @@
   </header>
 
   <main>
-    <SplitPane orientation="horizontal" bind:splits={splitL}>
-      {#snippet children(i)}
-        {#if i === 0}
-          <SplitPane orientation="vertical" bind:splits={splitS}>
-            {#snippet children(j)}
-              {#if j === 0}
-                <span class="label">dtab</span>
-                <AnimatedCode
-                  code={slide.dtab}
-                  {mode}
-                  zoom={slide.settings.zoom}
-                  showTabs={slide.settings.tabs === "show"}
-                  showSpaces={slide.settings.spaces === "show"}
-                  durationMs={TRANSITION_MS}
-                  onsettle={onDtabSettle}
-                />
-              {:else}
-                <div class="scene-pane" class:hidden={splitS[0] >= SCENE_HIDDEN}>
-                  <Scene data={lastGood.data} durationMs={TRANSITION_MS} active={splitS[0] < SCENE_HIDDEN} />
-                </div>
-              {/if}
-            {/snippet}
-          </SplitPane>
-        {:else}
-          <span class="label">JSON</span>
-          <AnimatedCode code={jsonText} lang="json" mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
-          {#if result.error}
-            <div class="error" transition:fade={{ duration: TRANSITION_MS / 2 }}>{result.error}</div>
-          {/if}
-        {/if}
+    <Panels bind:split={splitL} bind:lsplit={splitS} data={lastGood.data} error={result.error} durationMs={TRANSITION_MS}>
+      {#snippet dtab()}
+        <AnimatedCode
+          code={slide.dtab}
+          {mode}
+          zoom={slide.settings.zoom}
+          showTabs={slide.settings.tabs === "show"}
+          showSpaces={slide.settings.spaces === "show"}
+          durationMs={TRANSITION_MS}
+          onsettle={onDtabSettle}
+        />
       {/snippet}
-    </SplitPane>
+      {#snippet json()}
+        <AnimatedCode code={jsonText} lang="json" mode={jsonMode} zoom={jsonZoom} durationMs={JSON_MORPH_MS} dim={!!result.error} />
+      {/snippet}
+    </Panels>
   </main>
 
   <footer>
@@ -176,38 +158,6 @@
   main {
     position: relative;
     min-height: 0;
-  }
-  .label {
-    position: absolute;
-    top: var(--space-m);
-    left: var(--space-m);
-    z-index: 2;
-    color: var(--faint);
-    font-size: var(--label-font-size);
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
-  }
-  .error {
-    position: absolute;
-    left: 50%;
-    bottom: var(--space-l);
-    transform: translateX(-50%);
-    z-index: 3;
-    max-width: 90%;
-    padding: var(--space-s) var(--space-m);
-    color: var(--error);
-    border-left: 2px solid var(--error);
-    background: var(--bg-raised);
-    font-family: var(--font-mono);
-    font-size: var(--error-font-size);
-  }
-  .scene-pane {
-    position: absolute;
-    inset: 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .scene-pane.hidden {
-    visibility: hidden;
   }
   footer {
     display: flex;

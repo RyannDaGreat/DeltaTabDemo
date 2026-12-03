@@ -22,6 +22,8 @@
   --font-mono: "Commit Mono", monospace;
   --code-font-size: 20px;
   --code-line-height: 1.5;
+  --code-pad-left: 56px; /* same as PAD_LEFT_PX in AnimatedCode.svelte, so the editor lines up with the slides */
+  --code-pad-top: 64px; /* same as PAD_TOP_PX there: clear of the pane label */
   --title-font-size: 30px;
   --small-font-size: 14px;
   --note-font-size: 15px;

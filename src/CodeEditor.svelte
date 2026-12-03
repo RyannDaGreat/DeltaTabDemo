@@ -9,7 +9,7 @@
   import { markWhitespace } from "./textanim/tokens.js";
   import { toKeyedTokens } from "shiki-magic-move/core";
 
-  let { value = $bindable(""), showTabs = true, showSpaces = false } = $props();
+  let { value = $bindable(""), showTabs = true, showSpaces = false, zoom = 1 } = $props(); // zoom: as on the slides
 
   const TAB_SIZE = 4;
   let highlighter = $state(null);
@@ -52,6 +52,7 @@
 
 <div
   class="editor"
+  style:--zoom={zoom}
   style:--ws-tab-color={showTabs ? COLORS.tabGlyphShown : "transparent"}
   style:--ws-space-color={showSpaces ? COLORS.spaceGlyphShown : "transparent"}
 >
@@ -69,13 +70,12 @@
     position: absolute;
     inset: 0;
     margin: 0;
-    padding: var(--space-l);
-    padding-top: calc(var(--space-l) * 2);
+    padding: var(--code-pad-top) var(--space-l) var(--space-l) var(--code-pad-left);
     border: 0;
     overflow: auto;
     white-space: pre;
     font-family: var(--font-mono);
-    font-size: var(--code-font-size);
+    font-size: calc(var(--code-font-size) * var(--zoom));
     line-height: var(--code-line-height);
     tab-size: 4;
     background: transparent;

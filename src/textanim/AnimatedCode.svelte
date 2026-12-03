@@ -42,8 +42,8 @@
   const TAB_SIZE = 4;
   const TAB_GLYPH = "→";
   const SPACE_GLYPH = "·";
-  const PAD_LEFT_PX = 56;
-  const PAD_TOP_PX = 64; // clear of the pane label
+  const PAD_LEFT_PX = 56; // same as --code-pad-left in styles.css (the playground editor uses it)
+  const PAD_TOP_PX = 64; // clear of the pane label; same as --code-pad-top in styles.css
   const PAD_BOTTOM_PX = 40;
   const DELAY_MOVE = 0.45; // moves start once leaving tokens have mostly faded (fraction of duration)
   const DELAY_ENTER = 0.8; // new tokens fade in after the moves have landed
