@@ -60,7 +60,7 @@ slides
 			dtab tabs make the tree, values are strings
 	,
 		title Key, space, value
-		note The first space splits the key from the value. The rest of the line, spaces and all, is the value.
+		note The first space splits the key from the value. The value runs to the end of the line, or to the next tab, spaces and all.
 		spaces show
 		zoom 2
 		jsonzoom 1.6
@@ -76,9 +76,16 @@ slides
 			height 5.5
 			admin true
 	,
+		title What can go where
+		note Keys are names: letters, digits and _ . - / but no spaces. Values run to the end of the line, commas and spaces included.
+		anim edit
+		dtab dtab
+			first_name Bob
+			greeting Hello, world
+			file.json ready
+	,
 		title A key alone is a dictionary
 		note Nothing after the key means it holds a dictionary. Empty, for now.
-		anim edit
 		spaces hide
 		dtab dtab
 			person
@@ -159,7 +166,7 @@ slides
 					z 4
 	,
 		title Horizontal
-		note After a key and its value, the next entry is a sibling. So x, y and z all land in position.
+		note A tab after a key steps inside it. A tab after a value moves on to the next sibling. So x, y and z all land in position.
 		dtab dtab
 			cube	position	x 3	y 2	z 4
 	,
@@ -218,7 +225,7 @@ slides
 					y 2
 	,
 		title Careful with parents
-		note Turn off position alone and x and y stay on. They now belong to cube, the last line above them that is still on.
+		note Turn off position alone and x and y stay on. With position gone, they land in its parent: cube.
 		dtab dtab
 			cube
 				color red
@@ -268,51 +275,9 @@ slides
 				color red	 brand color, keep it
 				 in meters	size 2
 	,
-		title Strings can hold code
-		note click is just a string. Here it is one line of JavaScript.
-		spaces hide
-		dtab dtab
-			cube	color red
-			cube	click cube.spin()
-	,
-		title Multiline strings
-		note A string can't have children, so deeper lines can only be its text. This is also how a value holds a tab.
-		split .42
-		jsonzoom 1
-		dtab dtab
-			cube	color red
-			cube	click js
-				cube.emitParticles()
-				await cube.sleep(0.5)
-				cube.makeNoise()
-	,
-		title The tag is for your editor
-		note js or python: the JSON is identical. Only the highlighting changes. The tag is not data.
-		dtab dtab
-			cube	color red
-			cube	click python
-				cube.emitParticles()
-				await cube.sleep(0.5)
-				cube.makeNoise()
-	,
-		title Any language
-		note Each block highlights in its own language.
-		dtab dtab
-			cube	color red
-			cube	click js
-				cube.emitParticles()
-				await cube.sleep(0.5)
-				cube.makeNoise()
-			cube	report python
-				for side in range(6):
-					print(side + 1)
-			cube	query sql
-				SELECT color FROM cubes
-				WHERE size > 1
-	,
 		title Let's make it physical
-		note Now a 3D scene reads the same JSON. Each top-level dictionary is a cube.
-		split .5
+		note Your program decides what the strings mean. So here is a program: a small 3D app that reads this JSON. Each top-level key is a cube.
+		spaces hide
 		lsplit .5
 		json compact
 		zoom 1.5
@@ -321,39 +286,81 @@ slides
 			cube1
 	,
 		title Color
-		note Any CSS color name.
+		note color means something to this app, not to dtab. It takes any CSS color name.
 		anim type
 		dtab dtab
 			cube1	color tomato
 	,
 		title Position
+		note The app turns the strings "1" and ".5" into numbers.
 		dtab dtab
 			cube1	color tomato
 			cube1	position	x 1	y .5
 	,
 		title Rotation
-		note In degrees.
+		note In degrees, because this app says so.
 		dtab dtab
 			cube1	color tomato
 			cube1	position	x 1	y .5
 			cube1	rotation	x 30	y 45
 	,
-		title Click it
-		note dtab only hands over strings. This app chooses to run click as JavaScript.
+		title Strings can hold code
+		note click is just a string. This app runs it as JavaScript when you click the cube. Code in a config runs only if the app chooses to.
 		anim edit
-		jsonzoom 1.1
+		dtab dtab
+			cube1	color tomato
+			cube1	position	x 1	y .5
+			cube1	rotation	x 30	y 45
+			cube1	click cube.spin()
+	,
+		title Multiline strings
+		note A string can't have children, so lines indented under it become its text. It is also the only way to put a tab in a value.
+		jsonzoom 1
 		dtab dtab
 			cube1	color tomato
 			cube1	position	x 1	y .5
 			cube1	rotation	x 30	y 45
 			cube1	click js
 				cube.emitParticles()
-				cube.makeNoise()
+				await cube.sleep(0.5)
 				cube.spin()
+	,
+		title The tag is for your editor
+		note Change js to txt: the highlighting goes away and the JSON stays the same. The tag is not data.
+		dtab dtab
+			cube1	color tomato
+			cube1	position	x 1	y .5
+			cube1	rotation	x 30	y 45
+			cube1	click txt
+				cube.emitParticles()
+				await cube.sleep(0.5)
+				cube.spin()
+	,
+		title Any language
+		note Each block highlights in its own language. This app ignores keys it doesn't know.
+		zoom 1.2
+		jsonzoom .9
+		lsplit .6
+		dtab dtab
+			cube1	color tomato
+			cube1	position	x 1	y .5
+			cube1	rotation	x 30	y 45
+			cube1	click js
+				cube.emitParticles()
+				await cube.sleep(0.5)
+				cube.spin()
+			cube1	report python
+				for side in range(6):
+					print(side + 1)
+			cube1	query sql
+				SELECT color FROM cubes
 	,
 		title Four cubes
 		note One line per cube.
 		zoom 1.3
+		zoom 1.3
+		jsonzoom 1.1
+		lsplit .5
 		dtab dtab
 			cube1	color tomato	position	x -1	y .7
 			cube2	color seagreen	position	x 1	y .7
@@ -369,8 +376,18 @@ slides
 			cube4	color gold			position	x  1	y -.9
 	,
 		title Commas fan out
-		note One line, twelve values: four cubes times x, y and z.
+		note A comma in a path writes under each name. One line sizes all four cubes.
 		anim type
+		dtab dtab
+			cube1	color tomato		position	x -1	y  .7
+			cube2	color seagreen		position	x  1	y  .7
+			cube3	color mediumpurple	position	x -1	y -.9
+			cube4	color gold			position	x  1	y -.9
+			cube1,cube2,cube3,cube4	size	x .5	y .5	z .5
+	,
+		title Commas in the last key too
+		note x,y,z .5 sets all three at once. One line, twelve values.
+		anim edit
 		dtab dtab
 			cube1	color tomato		position	x -1	y  .7
 			cube2	color seagreen		position	x  1	y  .7
@@ -391,7 +408,6 @@ slides
 	,
 		title The whole language
 		note That is all of it. Everything else is your program deciding what the strings mean.
-		anim edit
 		lsplit 1
 		json expanded
 		zoom 1.4
