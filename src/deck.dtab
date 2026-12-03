@@ -24,7 +24,7 @@
    tabs        show or hide the tab glyphs
    spaces      show or hide the space glyphs
    highlight   on or off: syntax colors in the code panes (off: plain text)
-   preview     json, yaml or toml: the language of the right pane. json is dtab's own output (every value a
+   preview     json, yaml, toml or nestedtext: the language of the right pane. json is dtab's own output (every value a
                string); yaml and toml show the same data the way those languages write it, for comparison.
    scalars     strings or native. JSON preview only: strings is what dtab gives the program; native types
                numbers and booleans, as people write JSON by hand (yaml and toml are always typed).
@@ -77,7 +77,7 @@ slides
 			dtab tabs make the tree, values are strings
 	,
 		title Four special characters
-		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more.
+		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more. YAML and NestedText also use space and enter, and a tab in an indent is an error. NestedText marks line starts with # - > : and its one-line lists with [ ] { } ,
 		tabs show
 		spaces show
 		zoom 1.3
@@ -87,10 +87,16 @@ slides
 				special tab, space, enter, comma
 			json
 				special { } [ ] " : , \
+				whitespace enter and tab break a string
 				types . - + e true false null
 			yaml
 				special : - ? , [ ] { } # & * ! | > ' " % @ `
+				whitespace space, enter; tab breaks an indent
 				types guessed from spelling: NO, 1e3, 0o17, ~
+			nestedtext
+				special # - > : [ ] { } ,
+				whitespace space, enter; tab breaks an indent
+				types all strings, like dtab
 	,
 		section Strings and dictionaries
 		title Key, space, value
@@ -625,10 +631,90 @@ appendix
 		preview toml
 		note Every string quoted, server moved into a [server] table, the message escaped. A key cannot be set twice, so files that share keys do not stack.
 	,
+		title NestedText: all strings, like dtab
+		preview nestedtext
+		note Every value is a string, as in dtab: NO and 1.10 stay as written, no quotes, no escapes. A colon ends a key, > starts a line of text, - a list item.
+	,
+		title NestedText's own example
+		note From nestedtext.org, in dtab. NestedText keys may hold spaces (additional roles); dtab keys cannot, so names are values here.
+		zoom 1.1
+		jsonzoom 1.1
+		dtab dtab
+			 Contact information for our officers
+			katheryn
+				name Katheryn McDaniel
+				position president
+				address txt
+					138 Almond Street
+					Topeka, Kansas 20697
+				phone
+					cell 1-210-555-5297
+					home 1-210-555-8470
+				email KateMcD@aol.com
+				roles
+					, board member
+			margaret
+				name Margaret Hodge
+				position vice president
+				phone 1-470-555-0398
+				roles
+					, new membership task force
+					, accounting task force
+	,
+		title Comments: anywhere, or whole lines only
+		note dtab: a tab and a space start a comment, even after a value. NestedText: only on a line of its own; # after a value is part of the value.
+		dtab dtab
+			 Contact information for our officers
+			katheryn
+				name Katheryn McDaniel
+				position president
+				address txt
+					138 Almond Street
+					Topeka, Kansas 20697
+				phone
+					cell 1-210-555-5297
+					home 1-210-555-8470	 she prefers her cell
+				email KateMcD@aol.com
+				roles
+					, board member
+			margaret
+				name Margaret Hodge
+				position vice president
+				phone 1-470-555-0398
+				roles
+					, new membership task force
+					, accounting task force
+	,
+		title Text you can paste
+		note dtab text is just indented, so code pastes in and out as is. In NestedText every line of text starts with > , so pasted code needs a prefix on each line.
+		zoom 1.6
+		jsonzoom 1.4
+		dtab dtab
+			greet py
+				name = input("Name? ")
+				print(f"Hello, {name}!")
+	,
+		title Files that stack
+		note dtab merges a repeated key: later lines win, so a second file can override the first. NestedText rejects it: Duplicate key 'server'.
+		dtab dtab
+			 defaults
+			server
+				port 8080
+				debug false
+			 local overrides
+			server
+				debug true
+	,
+		title One line, or many
+		note dtab writes a path on one line. NestedText has [alice, bob] and {port: 8080}, but only on a line of their own, and no paths: server and port are always two lines.
+		tabs show
+		dtab dtab
+			server	port 8080	debug true
+			admins	, alice	, bob
+	,
 		title dtab folds branches onto one line
 		preview yaml
 		zoom 1.5
-		tabs show
 		note A tab after a value moves on, so a branch fits on one line without braces. YAML can inline too, with [ ] and { }.
 		dtab dtab
 			 web app settings
