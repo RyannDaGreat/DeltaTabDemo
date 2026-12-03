@@ -463,10 +463,23 @@ slides
 			background sky
 	,
 		section Wrap-up
-		title The whole language
-		note That is all of it. Everything else is your program deciding what the strings mean.
+		title Four special characters
+		note dtab has only four special characters: tab, space, enter and comma. In a value, no other character is special. JSON's are braces, brackets, quote, colon, comma, and backslash for escaping, plus type-specific ones like the period for decimals. YAML has even more.
 		lsplit 1
 		json expanded
+		spaces show
+		dtab dtab
+			dtab
+				special tab, space, enter, comma
+			json
+				special { } [ ] " : , \
+				types . - + e true false null
+			yaml
+				special : - ? , [ ] { } # & * ! | > ' " % @ `
+				types guessed from spelling: NO, 1e3, 0o17, ~
+	,
+		title The whole language
+		note That is all of it. Everything else is your program deciding what the strings mean.
 		zoom 1.4
 		dtab dtab
 			 comments start with a space
