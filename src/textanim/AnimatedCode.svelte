@@ -4,8 +4,9 @@
   A zoom change never happens during an edit: zooming out comes before it, zooming in after it.
   When the text is taller than the pane, it scrolls to keep the changed line in view, and the wheel scrolls it.
 
-  mode "edit":   editSteps, one line per step, top to bottom; each step a short token morph (shiki-magic-move).
-  mode "type":   the same steps, each typed out with a caret.
+  mode "edit":   editSteps, one line per step, top to bottom. New and rewritten lines are typed with a caret;
+                 a deleted line glides away (shiki-magic-move token morph).
+  mode "type":   the same steps, deletions backspaced too.
   mode "retype": typewriter-erase everything, then type the new text from scratch (for unrelated texts).
   mode "move":   one morph of the whole text (when the point is that the same tokens rearrange).
   mode "snap":   no animation (jumps from the slide overview).
@@ -250,11 +251,11 @@
         if (!(await toggleBlock(target, blockComment(shown.code, target), gen))) return;
         onsettle(target);
       } else {
-        const planned = editSteps(shown.code, target, how === "type");
+        const planned = editSteps(shown.code, target, true);
         const steps = cursor ? mergeDeletions(shown.code, planned) : planned;
         const before = (i) => (i ? steps[i - 1] : shown.code);
-        // A step that rewrites one line in place is typed (backspace, then type), as a person would; others glide.
-        const typed = steps.map((text, i) => how === "type" || lineCount(text) === lineCount(before(i)));
+        // New and rewritten lines are typed, as a person would. In edit mode a deleted line is selected and glides away.
+        const typed = steps.map((text, i) => how === "type" || lineCount(text) >= lineCount(before(i)));
         const stepMs = Math.min(stepIntervalMs, maxSequenceMs / steps.length);
         const typedChars = steps.reduce((n, text, i) => n + (typed[i] ? typingFrames(before(i), text).length : 0), 0);
         const msPerChar = Math.min(1000 / typeCharsPerSecond, maxTypeMs / Math.max(1, typedChars));
