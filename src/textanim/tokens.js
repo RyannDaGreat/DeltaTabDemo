@@ -177,3 +177,26 @@ export function paintSpans(lines, spans) {
     });
   });
 }
+
+/**
+ * Pure function. Colored document ranges from per-line tokens (as Shiki gives them: each line's tokens spell the
+ * line exactly). Tokens without a color are skipped; lines are joined by one newline.
+ *
+ * @param {{content: string, color?: string}[][]} lines - Tokens of each line
+ * @returns {{from: number, to: number, color: string}[]} In document order
+ *
+ * @example colorRanges([[{content: "cube", color: "#d787d7"}, {content: "\t"}], [{content: "size", color: "#5fd7ff"}]])
+ * // [{from: 0, to: 4, color: "#d787d7"}, {from: 6, to: 10, color: "#5fd7ff"}]
+ */
+export function colorRanges(lines) {
+  const ranges = [];
+  let offset = 0;
+  for (const line of lines) {
+    for (const token of line) {
+      if (token.color && token.content) ranges.push({ from: offset, to: offset + token.content.length, color: token.color });
+      offset += token.content.length;
+    }
+    offset += 1;
+  }
+  return ranges;
+}

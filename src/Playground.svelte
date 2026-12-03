@@ -52,7 +52,7 @@
   });
 
   function onkeydown(event) {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || event.defaultPrevented) return; // the editor used it (closing find)
     event.preventDefault();
     onback();
   }
