@@ -185,6 +185,12 @@ slides
 		dtab dtab
 			cube	position	x 3	y 2	z 4
 	,
+		title Two tabs for breathing room
+		note Repeated tabs count as one, so add another when the line feels crowded. The JSON doesn't change.
+		zoom 1.8
+		dtab dtab
+			cube	position	x 3		y 2		z 4
+	,
 		title Anything in between
 		note Repeated paths merge into one tree. You trade width for height, line by line.
 		anim move
@@ -223,7 +229,6 @@ slides
 		title Comments
 		note The most common comment turns a line off. Here is a cube to try it on.
 		spaces show
-		zoom 1.8
 		dtab dtab
 			cube
 				color red
